@@ -320,8 +320,31 @@
   const talkSlug = document.body.getAttribute('data-slug');
   if (!isReadonly && pageType === 'reader' && talkSlug) {
     let annotations = [];
-    const openComposers = new Set();
-    let editingId = null;
+    let pendingSelection = null;
+    let activeAnnId = null;
+    let activeAnchorRect = null;
+    let selectionTimer = null;
+    const MAX_QUOTE_LEN = 2000;
+
+    const selPill = document.createElement('div');
+    selPill.className = 'ann-sel-pill';
+    selPill.setAttribute('role', 'toolbar');
+    selPill.setAttribute('aria-label', '选中批注');
+    selPill.hidden = true;
+
+    const selBtn = document.createElement('button');
+    selBtn.type = 'button';
+    selBtn.className = 'ann-sel-btn';
+    selBtn.textContent = '✎ 批注';
+    selPill.appendChild(selBtn);
+    document.body.appendChild(selPill);
+
+    const popover = document.createElement('div');
+    popover.className = 'ann-popover';
+    popover.setAttribute('role', 'dialog');
+    popover.setAttribute('aria-label', '批注');
+    popover.hidden = true;
+    document.body.appendChild(popover);
 
     function formatShortTime(iso) {
       if (!iso) return '';
@@ -335,31 +358,263 @@
       return y + '-' + m + '-' + day + ' ' + hh + ':' + mm;
     }
 
-    function selectedTextWithin(el) {
-      const sel = window.getSelection ? window.getSelection() : null;
-      if (!sel || sel.isCollapsed) return '';
-      const text = sel.toString().trim();
-      if (!text) return '';
-      if (el && sel.anchorNode && !el.contains(sel.anchorNode)) return '';
-      return text.slice(0, 280);
+    function headerBottomOffset() {
+      const bar = document.querySelector('.reader-bar');
+      if (!bar) return 10;
+      const rect = bar.getBoundingClientRect();
+      return Math.max(10, Math.ceil(rect.bottom) + 8);
     }
 
-    function buildComposer(blockId, initialQuote) {
+    function positionFloating(el, anchorRect) {
+      if (!anchorRect) return;
+      const margin = 10;
+      const topLimit = headerBottomOffset();
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const prevVis = el.style.visibility;
+      el.style.visibility = 'hidden';
+      el.hidden = false;
+      const er = el.getBoundingClientRect();
+      let left = anchorRect.left + anchorRect.width / 2 - er.width / 2;
+      left = Math.max(margin, Math.min(vw - er.width - margin, left));
+      let top = anchorRect.top - er.height - 8;
+      if (top < topLimit) {
+        top = anchorRect.bottom + 8;
+      }
+      top = Math.max(margin, Math.min(vh - er.height - margin, top));
+      el.style.left = Math.round(left) + 'px';
+      el.style.top = Math.round(top) + 'px';
+      el.style.visibility = prevVis;
+    }
+
+    function hidePill() {
+      selPill.hidden = true;
+      pendingSelection = null;
+    }
+
+    function setActiveMark(annId) {
+      document.querySelectorAll('.ann-mark.is-active').forEach(function (el) {
+        el.classList.remove('is-active');
+      });
+      if (!annId) return;
+      document
+        .querySelectorAll('.ann-mark[data-ann-id="' + CSS.escape(annId) + '"]')
+        .forEach(function (el) {
+          el.classList.add('is-active');
+        });
+    }
+
+    function hidePopover() {
+      popover.hidden = true;
+      popover.innerHTML = '';
+      activeAnnId = null;
+      activeAnchorRect = null;
+      setActiveMark(null);
+    }
+
+    function closestBlock(node) {
+      if (!node) return null;
+      const el = node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement;
+      return el ? el.closest('[data-block-id]') : null;
+    }
+
+    function getSelectionContext() {
+      const sel = window.getSelection ? window.getSelection() : null;
+      if (!sel || sel.isCollapsed || sel.rangeCount === 0) return null;
+      const range = sel.getRangeAt(0);
+      const startEl =
+        range.startContainer.nodeType === Node.ELEMENT_NODE
+          ? range.startContainer
+          : range.startContainer.parentElement;
+      if (!startEl) return null;
+      if (
+        startEl.closest('.ann-popover, .ann-sel-pill, input, textarea, [contenteditable="true"]')
+      ) {
+        return null;
+      }
+      const startBlock = closestBlock(range.startContainer);
+      const endBlock = closestBlock(range.endContainer);
+      if (!startBlock || (endBlock && endBlock !== startBlock)) return null;
+      const blockId = startBlock.getAttribute('data-block-id');
+      if (!blockId) return null;
+      const quote = sel.toString().trim().slice(0, MAX_QUOTE_LEN);
+      if (!quote) return null;
+      let rect = range.getBoundingClientRect();
+      if (!rect || (rect.width === 0 && rect.height === 0)) {
+        const rects = range.getClientRects();
+        rect = rects && rects.length ? rects[0] : null;
+      }
+      if (!rect || (rect.width === 0 && rect.height === 0)) return null;
+      return {
+        blockId: blockId,
+        quote: quote,
+        rect: {
+          top: rect.top,
+          bottom: rect.bottom,
+          left: rect.left,
+          right: rect.right,
+          width: rect.width,
+          height: rect.height,
+        },
+      };
+    }
+
+    function checkSelectionAndShowPill() {
+      if (!popover.hidden) return;
+      const ctx = getSelectionContext();
+      if (!ctx) {
+        hidePill();
+        return;
+      }
+      pendingSelection = ctx;
+      positionFloating(selPill, ctx.rect);
+    }
+
+    function scheduleSelectionCheck(delayMs) {
+      if (selectionTimer) window.clearTimeout(selectionTimer);
+      selectionTimer = window.setTimeout(function () {
+        selectionTimer = null;
+        checkSelectionAndShowPill();
+      }, delayMs);
+    }
+
+    function unwrapHighlights() {
+      const parents = new Set();
+      document.querySelectorAll('.ann-legacy-dot').forEach(function (dot) {
+        if (dot.parentElement) parents.add(dot.parentElement);
+        dot.remove();
+      });
+      document.querySelectorAll('mark.ann-mark').forEach(function (mark) {
+        const parent = mark.parentNode;
+        if (!parent) return;
+        parents.add(parent);
+        while (mark.firstChild) {
+          parent.insertBefore(mark.firstChild, mark);
+        }
+        parent.removeChild(mark);
+      });
+      parents.forEach(function (p) {
+        if (p && p.normalize) p.normalize();
+      });
+    }
+
+    function wrapQuoteInContainer(container, quote, annId) {
+      if (!container || !quote) return false;
+      const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, {
+        acceptNode: function (node) {
+          const parent = node.parentElement;
+          if (!parent) return NodeFilter.FILTER_REJECT;
+          if (
+            parent.closest('.ann-legacy-dot, .ann-popover, .ann-sel-pill, script, style')
+          ) {
+            return NodeFilter.FILTER_REJECT;
+          }
+          return NodeFilter.FILTER_ACCEPT;
+        },
+      });
+      const segments = [];
+      let fullText = '';
+      let current;
+      while ((current = walker.nextNode())) {
+        const value = current.nodeValue || '';
+        if (!value) continue;
+        segments.push({ node: current, start: fullText.length, end: fullText.length + value.length });
+        fullText += value;
+      }
+      const matchStart = fullText.indexOf(quote);
+      if (matchStart === -1) return false;
+      const matchEnd = matchStart + quote.length;
+
+      for (let i = segments.length - 1; i >= 0; i -= 1) {
+        const seg = segments[i];
+        if (seg.end <= matchStart || seg.start >= matchEnd) continue;
+        const localStart = Math.max(0, matchStart - seg.start);
+        const localEnd = Math.min(seg.node.nodeValue.length, matchEnd - seg.start);
+        if (localEnd <= localStart) continue;
+        let targetNode = seg.node;
+        if (localEnd < targetNode.nodeValue.length) {
+          targetNode.splitText(localEnd);
+        }
+        if (localStart > 0) {
+          targetNode = targetNode.splitText(localStart);
+        }
+        const mark = document.createElement('mark');
+        mark.className = 'ann-mark';
+        mark.setAttribute('data-ann-id', annId);
+        targetNode.parentNode.insertBefore(mark, targetNode);
+        mark.appendChild(targetNode);
+      }
+      return true;
+    }
+
+    function wrapQuoteInBlock(blockEl, quote, annId) {
+      if (!blockEl || !quote) return false;
+      const lang = document.documentElement.getAttribute('data-lang') || 'zh';
+      const zhEl = blockEl.querySelector('.prose-zh, .lang-zh');
+      const enEl = blockEl.querySelector('.prose-en, .lang-en');
+      if (zhEl || enEl) {
+        const ordered =
+          lang === 'en' ? [enEl, zhEl] : [zhEl, enEl];
+        for (let i = 0; i < ordered.length; i += 1) {
+          if (ordered[i] && wrapQuoteInContainer(ordered[i], quote, annId)) {
+            return true;
+          }
+        }
+        return false;
+      }
+      return wrapQuoteInContainer(blockEl, quote, annId);
+    }
+
+    function appendLegacyDot(blockEl, ann) {
+      const target =
+        blockEl.querySelector('.prose-zh p:last-child, .prose-en p:last-child, p:last-child, li:last-child') ||
+        blockEl;
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'ann-legacy-dot';
+      dot.setAttribute('data-ann-id', ann.id);
+      dot.setAttribute('title', '查看批注');
+      dot.setAttribute('aria-label', '查看批注');
+      target.appendChild(dot);
+    }
+
+    function renderHighlights() {
+      unwrapHighlights();
+      annotations.forEach(function (ann) {
+        const blockEl = document.querySelector(
+          '[data-block-id="' + CSS.escape(ann.block_id) + '"]'
+        );
+        if (!blockEl) return;
+        const matched = ann.quote ? wrapQuoteInBlock(blockEl, ann.quote, ann.id) : false;
+        if (!matched) {
+          appendLegacyDot(blockEl, ann);
+        }
+      });
+      if (activeAnnId) {
+        setActiveMark(activeAnnId);
+      }
+    }
+
+    function openComposer(ctx) {
+      hidePill();
+      activeAnnId = null;
+      activeAnchorRect = ctx.rect;
+      popover.innerHTML = '';
+
       const form = document.createElement('form');
       form.className = 'ann-composer';
-      form.setAttribute('data-composer-for', blockId);
 
-      const quoteInput = document.createElement('input');
-      quoteInput.type = 'text';
-      quoteInput.className = 'ann-input';
-      quoteInput.name = 'quote';
-      quoteInput.placeholder = '摘录片段（可选）';
-      quoteInput.value = initialQuote || '';
+      if (ctx.quote) {
+        const q = document.createElement('blockquote');
+        q.className = 'ann-quote';
+        q.textContent = ctx.quote;
+        form.appendChild(q);
+      }
 
       const noteArea = document.createElement('textarea');
       noteArea.className = 'ann-textarea';
       noteArea.name = 'note';
-      noteArea.placeholder = '写下你的段落批注...';
+      noteArea.placeholder = '写下你的批注...';
       noteArea.required = true;
 
       const errEl = document.createElement('p');
@@ -374,22 +629,34 @@
       cancelBtn.className = 'btn-ghost';
       cancelBtn.textContent = '取消';
       cancelBtn.addEventListener('click', function () {
-        openComposers.delete(blockId);
-        renderBlock(blockId);
+        hidePopover();
       });
 
       const saveBtn = document.createElement('button');
       saveBtn.type = 'submit';
       saveBtn.className = 'btn-primary';
-      saveBtn.textContent = '保存批注';
+      saveBtn.textContent = '保存';
 
       actions.append(cancelBtn, saveBtn);
-      form.append(quoteInput, noteArea, errEl, actions);
+      form.append(noteArea, errEl, actions);
+
+      noteArea.addEventListener('keydown', function (e) {
+        if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+          e.preventDefault();
+          if (typeof form.requestSubmit === 'function') {
+            form.requestSubmit();
+          } else {
+            saveBtn.click();
+          }
+        } else if (e.key === 'Escape') {
+          e.preventDefault();
+          hidePopover();
+        }
+      });
 
       form.addEventListener('submit', async function (e) {
         e.preventDefault();
         const note = noteArea.value.trim();
-        const quote = quoteInput.value.trim();
         if (!note) return;
         saveBtn.disabled = true;
         errEl.hidden = true;
@@ -397,115 +664,51 @@
           const resp = await fetch('/api/annotations/' + encodeURIComponent(talkSlug), {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ block_id: blockId, quote: quote, note: note }),
+            body: JSON.stringify({
+              block_id: ctx.blockId,
+              quote: ctx.quote || '',
+              note: note,
+            }),
           });
           const data = await resp.json().catch(function () { return {}; });
           if (!resp.ok || !data.annotation) {
             throw new Error(data.error || '保存失败（HTTP ' + resp.status + '）');
           }
           annotations.push(data.annotation);
-          openComposers.delete(blockId);
-          renderBlock(blockId);
+          renderHighlights();
+          hidePopover();
+          const sel = window.getSelection ? window.getSelection() : null;
+          if (sel) sel.removeAllRanges();
         } catch (err) {
-          saveBtn.disabled = false;
-          errEl.textContent = err && err.message ? err.message : '保存批注失败';
+          errEl.textContent = err && err.message ? err.message : '无法连接本地服务';
           errEl.hidden = false;
+          saveBtn.disabled = false;
         }
       });
 
-      return form;
+      popover.appendChild(form);
+      positionFloating(popover, activeAnchorRect);
+      noteArea.focus();
     }
 
-    function buildAnnotationCard(ann) {
-      const card = document.createElement('div');
-      card.className = 'ann-card';
-      card.setAttribute('data-ann-id', ann.id);
-
-      if (editingId === ann.id) {
-        const form = document.createElement('form');
-        form.className = 'ann-composer';
-
-        const quoteInput = document.createElement('input');
-        quoteInput.type = 'text';
-        quoteInput.className = 'ann-input';
-        quoteInput.placeholder = '摘录片段（可选）';
-        quoteInput.value = ann.quote || '';
-
-        const noteArea = document.createElement('textarea');
-        noteArea.className = 'ann-textarea';
-        noteArea.value = ann.note || '';
-        noteArea.required = true;
-
-        const errEl = document.createElement('p');
-        errEl.className = 'ann-error';
-        errEl.hidden = true;
-
-        const actions = document.createElement('div');
-        actions.className = 'ann-composer-actions';
-
-        const cancelBtn = document.createElement('button');
-        cancelBtn.type = 'button';
-        cancelBtn.className = 'btn-ghost';
-        cancelBtn.textContent = '取消';
-        cancelBtn.addEventListener('click', function () {
-          editingId = null;
-          renderBlock(ann.block_id);
-        });
-
-        const saveBtn = document.createElement('button');
-        saveBtn.type = 'submit';
-        saveBtn.className = 'btn-primary';
-        saveBtn.textContent = '保存修改';
-
-        actions.append(cancelBtn, saveBtn);
-        form.append(quoteInput, noteArea, errEl, actions);
-
-        form.addEventListener('submit', async function (e) {
-          e.preventDefault();
-          const nextNote = noteArea.value.trim();
-          const nextQuote = quoteInput.value.trim();
-          if (!nextNote) return;
-          saveBtn.disabled = true;
-          errEl.hidden = true;
-          try {
-            const resp = await fetch(
-              '/api/annotations/' + encodeURIComponent(talkSlug) + '/' + encodeURIComponent(ann.id),
-              {
-                method: 'PUT',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ note: nextNote, quote: nextQuote }),
-              }
-            );
-            const data = await resp.json().catch(function () { return {}; });
-            if (!resp.ok || !data.annotation) {
-              throw new Error(data.error || '更新失败');
-            }
-            annotations = annotations.map(function (item) {
-              return item.id === ann.id ? data.annotation : item;
-            });
-            editingId = null;
-            renderBlock(ann.block_id);
-          } catch (err) {
-            saveBtn.disabled = false;
-            errEl.textContent = err && err.message ? err.message : '更新批注失败';
-            errEl.hidden = false;
-          }
-        });
-
-        return form;
-      }
+    function openViewer(ann, anchorRect) {
+      hidePill();
+      activeAnnId = ann.id;
+      activeAnchorRect = anchorRect;
+      setActiveMark(ann.id);
+      popover.innerHTML = '';
 
       if (ann.quote) {
-        const quoteEl = document.createElement('blockquote');
-        quoteEl.className = 'ann-quote';
-        quoteEl.textContent = ann.quote;
-        card.appendChild(quoteEl);
+        const q = document.createElement('blockquote');
+        q.className = 'ann-quote';
+        q.textContent = ann.quote;
+        popover.appendChild(q);
       }
 
-      const textEl = document.createElement('p');
-      textEl.className = 'ann-note-text';
-      textEl.textContent = ann.note;
-      card.appendChild(textEl);
+      const body = document.createElement('p');
+      body.className = 'ann-note-text';
+      body.textContent = ann.note || '';
+      popover.appendChild(body);
 
       const foot = document.createElement('div');
       foot.className = 'ann-card-foot';
@@ -518,20 +721,15 @@
 
       const editBtn = document.createElement('button');
       editBtn.type = 'button';
-      editBtn.className = 'ann-action-btn js-ann-edit';
+      editBtn.className = 'ann-action-btn';
       editBtn.textContent = '编辑';
       editBtn.addEventListener('click', function () {
-        editingId = ann.id;
-        renderBlock(ann.block_id);
-        const ta = document.querySelector(
-          '.annotations-slot[data-annotations-for="' + ann.block_id + '"] textarea'
-        );
-        if (ta) ta.focus();
+        openEditor(ann, anchorRect);
       });
 
       const delBtn = document.createElement('button');
       delBtn.type = 'button';
-      delBtn.className = 'ann-action-btn is-danger js-ann-delete';
+      delBtn.className = 'ann-action-btn is-danger';
       delBtn.textContent = '删除';
       delBtn.addEventListener('click', async function () {
         delBtn.disabled = true;
@@ -540,70 +738,202 @@
             '/api/annotations/' + encodeURIComponent(talkSlug) + '/' + encodeURIComponent(ann.id),
             { method: 'DELETE' }
           );
-          if (!resp.ok) throw new Error('删除失败');
+          const data = await resp.json().catch(function () { return {}; });
+          if (!resp.ok) throw new Error(data.error || '删除失败');
           annotations = annotations.filter(function (item) {
             return item.id !== ann.id;
           });
-          renderBlock(ann.block_id);
-        } catch (_) {
+          renderHighlights();
+          hidePopover();
+        } catch (err) {
           delBtn.disabled = false;
+          const errEl = document.createElement('p');
+          errEl.className = 'ann-error';
+          errEl.textContent = err && err.message ? err.message : '删除失败';
+          popover.appendChild(errEl);
         }
       });
 
       actions.append(editBtn, delBtn);
       foot.append(timeEl, actions);
-      card.appendChild(foot);
-      return card;
+      popover.appendChild(foot);
+      positionFloating(popover, activeAnchorRect);
     }
 
-    function renderBlock(blockId, prefillQuote) {
-      const slot = document.querySelector('.annotations-slot[data-annotations-for="' + blockId + '"]');
-      const toggleBtn = document.querySelector('.js-annotate-toggle[data-block-id="' + blockId + '"]');
-      if (!slot || !toggleBtn) return;
+    function openEditor(ann, anchorRect) {
+      activeAnnId = ann.id;
+      activeAnchorRect = anchorRect;
+      popover.innerHTML = '';
 
-      const blockNotes = annotations.filter(function (item) {
-        return item.block_id === blockId;
-      });
-      const countEl = toggleBtn.querySelector('.ann-count');
-      if (countEl) {
-        countEl.textContent = String(blockNotes.length);
-        countEl.hidden = blockNotes.length === 0;
+      const form = document.createElement('form');
+      form.className = 'ann-composer';
+
+      if (ann.quote) {
+        const q = document.createElement('blockquote');
+        q.className = 'ann-quote';
+        q.textContent = ann.quote;
+        form.appendChild(q);
       }
-      toggleBtn.classList.toggle('has-notes', blockNotes.length > 0);
-      toggleBtn.setAttribute('aria-expanded', openComposers.has(blockId) ? 'true' : 'false');
 
-      slot.innerHTML = '';
-      blockNotes.forEach(function (ann) {
-        slot.appendChild(buildAnnotationCard(ann));
+      const noteArea = document.createElement('textarea');
+      noteArea.className = 'ann-textarea';
+      noteArea.value = ann.note || '';
+      noteArea.required = true;
+
+      const errEl = document.createElement('p');
+      errEl.className = 'ann-error';
+      errEl.hidden = true;
+
+      const actions = document.createElement('div');
+      actions.className = 'ann-composer-actions';
+
+      const cancelBtn = document.createElement('button');
+      cancelBtn.type = 'button';
+      cancelBtn.className = 'btn-ghost';
+      cancelBtn.textContent = '取消';
+      cancelBtn.addEventListener('click', function () {
+        openViewer(ann, anchorRect);
       });
-      if (openComposers.has(blockId)) {
-        const composer = buildComposer(blockId, prefillQuote);
-        slot.appendChild(composer);
-        const ta = composer.querySelector('textarea');
-        if (ta) ta.focus();
-      }
-    }
 
-    function renderAllBlocks() {
-      document.querySelectorAll('.annotations-slot[data-annotations-for]').forEach(function (slot) {
-        const blockId = slot.getAttribute('data-annotations-for');
-        if (blockId) renderBlock(blockId);
-      });
-    }
+      const saveBtn = document.createElement('button');
+      saveBtn.type = 'submit';
+      saveBtn.className = 'btn-primary';
+      saveBtn.textContent = '保存';
 
-    document.querySelectorAll('.js-annotate-toggle').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        const blockId = btn.getAttribute('data-block-id');
-        if (!blockId) return;
-        const entry = document.getElementById(blockId);
-        const quote = selectedTextWithin(entry);
-        if (openComposers.has(blockId)) {
-          openComposers.delete(blockId);
-        } else {
-          openComposers.add(blockId);
+      actions.append(cancelBtn, saveBtn);
+      form.append(noteArea, errEl, actions);
+
+      noteArea.addEventListener('keydown', function (e) {
+        if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+          e.preventDefault();
+          if (typeof form.requestSubmit === 'function') {
+            form.requestSubmit();
+          } else {
+            saveBtn.click();
+          }
+        } else if (e.key === 'Escape') {
+          e.preventDefault();
+          openViewer(ann, anchorRect);
         }
-        renderBlock(blockId, quote);
       });
+
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const nextNote = noteArea.value.trim();
+        if (!nextNote) return;
+        saveBtn.disabled = true;
+        errEl.hidden = true;
+        try {
+          const resp = await fetch(
+            '/api/annotations/' + encodeURIComponent(talkSlug) + '/' + encodeURIComponent(ann.id),
+            {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ note: nextNote, quote: ann.quote || '' }),
+            }
+          );
+          const data = await resp.json().catch(function () { return {}; });
+          if (!resp.ok || !data.annotation) {
+            throw new Error(data.error || '更新失败（HTTP ' + resp.status + '）');
+          }
+          annotations = annotations.map(function (item) {
+            return item.id === ann.id ? data.annotation : item;
+          });
+          renderHighlights();
+          openViewer(data.annotation, anchorRect);
+        } catch (err) {
+          errEl.textContent = err && err.message ? err.message : '无法连接本地服务';
+          errEl.hidden = false;
+          saveBtn.disabled = false;
+        }
+      });
+
+      popover.appendChild(form);
+      positionFloating(popover, activeAnchorRect);
+      noteArea.focus();
+      noteArea.setSelectionRange(noteArea.value.length, noteArea.value.length);
+    }
+
+    selBtn.addEventListener('mousedown', function (e) {
+      e.preventDefault();
+    });
+
+    selBtn.addEventListener('click', function () {
+      const ctx = pendingSelection || getSelectionContext();
+      if (!ctx) {
+        hidePill();
+        return;
+      }
+      openComposer(ctx);
+    });
+
+    document.addEventListener('mouseup', function (e) {
+      if (e.target.closest('.ann-sel-pill, .ann-popover')) return;
+      scheduleSelectionCheck(12);
+    });
+
+    document.addEventListener('selectionchange', function () {
+      if (!popover.hidden) return;
+      scheduleSelectionCheck(150);
+    });
+
+    document.addEventListener('mousedown', function (e) {
+      if (e.target.closest('.ann-sel-pill, .ann-popover, .ann-mark, .ann-legacy-dot')) {
+        return;
+      }
+      if (!popover.hidden) hidePopover();
+      if (!selPill.hidden) hidePill();
+    });
+
+    document.addEventListener('click', function (e) {
+      const trigger = e.target.closest('.ann-mark, .ann-legacy-dot');
+      if (!trigger) return;
+      const sel = window.getSelection ? window.getSelection() : null;
+      if (sel && !sel.isCollapsed && sel.toString().trim().length > 0) return;
+      const annId = trigger.getAttribute('data-ann-id');
+      if (!annId) return;
+      const ann = annotations.find(function (item) {
+        return item.id === annId;
+      });
+      if (!ann) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const rect = trigger.getBoundingClientRect();
+      openViewer(ann, rect);
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        if (!popover.hidden) hidePopover();
+        if (!selPill.hidden) hidePill();
+      }
+    });
+
+    window.addEventListener('scroll', function () {
+      if (!selPill.hidden) {
+        const ctx = getSelectionContext();
+        if (ctx) {
+          pendingSelection = ctx;
+          positionFloating(selPill, ctx.rect);
+        } else {
+          hidePill();
+        }
+      }
+    }, { passive: true });
+
+    window.addEventListener('resize', function () {
+      if (!selPill.hidden) {
+        const ctx = getSelectionContext();
+        if (ctx) {
+          pendingSelection = ctx;
+          positionFloating(selPill, ctx.rect);
+        } else {
+          hidePill();
+        }
+      }
+      if (!popover.hidden && activeAnchorRect) {
+        positionFloating(popover, activeAnchorRect);
+      }
     });
 
     if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
@@ -615,7 +945,7 @@
         .then(function (data) {
           if (data && Array.isArray(data.annotations)) {
             annotations = data.annotations;
-            renderAllBlocks();
+            renderHighlights();
           }
         })
         .catch(function () {});
