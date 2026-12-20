@@ -330,7 +330,7 @@ code {
 .card-thumb {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   display: block;
 }
 
@@ -893,6 +893,7 @@ code {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  width: fit-content;
   max-width: 100%;
   padding: 0;
   border: 1px solid var(--rule);
@@ -913,8 +914,17 @@ code {
   width: auto;
   max-width: 100%;
   height: auto;
-  max-height: 75vh;
-  object-fit: contain;
+  max-height: 72vh;
+}
+
+.shot:has(> img[src$=".svg"]) {
+  width: 100%;
+}
+
+.shot img[src$=".svg"] {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
 }
 
 .entry-title {
@@ -1122,9 +1132,13 @@ code {
   max-width: 100%;
   height: auto;
   max-height: 78vh;
-  object-fit: contain;
   border-radius: 6px;
   box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+}
+
+.lb-stage img[src$=".svg"] {
+  max-width: min(92vw, 72rem);
+  height: auto;
 }
 
 .lb-stage figcaption {
