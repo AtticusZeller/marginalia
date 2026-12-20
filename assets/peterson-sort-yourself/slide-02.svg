@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <rect width="960" height="540" fill="#17171a" rx="8"/>
+  <rect x="0" y="0" width="960" height="6" fill="#b45309"/>
+  <text x="48" y="54" fill="#f59e0b" font-family="ui-monospace,SF Mono,monospace" font-size="18" font-weight="600" letter-spacing="1.2">02 · FUTURE AUTHORING (3–5 YEARS)</text>
+  <text x="48" y="96" fill="#f5efe6" font-family="ui-sans-serif,system-ui,sans-serif" font-size="31" font-weight="700">Design a Heaven to Strive For &amp; a Hell to Avoid</text>
+  
+  <rect x="56" y="165" width="405" height="295" rx="10" fill="#1b2620" stroke="#4ade80" stroke-width="2"/>
+            <text x="86" y="212" fill="#4ade80" font-family="ui-sans-serif,sans-serif" font-size="22" font-weight="700">↑ 15 min: Ideal Vision</text>
+            <text x="86" y="258" fill="#f5efe6" font-family="ui-sans-serif,sans-serif" font-size="18">If you cared for yourself properly:</text>
+            <text x="86" y="298" fill="#d4d4d8" font-family="ui-sans-serif,sans-serif" font-size="18">• Physical &amp; mental health</text>
+            <text x="86" y="334" fill="#d4d4d8" font-family="ui-sans-serif,sans-serif" font-size="18">• Relationships &amp; family</text>
+            <text x="86" y="370" fill="#d4d4d8" font-family="ui-sans-serif,sans-serif" font-size="18">• Career, education &amp; habits</text>
+            <text x="86" y="424" fill="#86efac" font-family="ui-sans-serif,sans-serif" font-size="17">→ Gives you a target to pull toward</text>
+
+            <rect x="499" y="165" width="405" height="295" rx="10" fill="#2c1a1a" stroke="#f87171" stroke-width="2"/>
+            <text x="529" y="212" fill="#f87171" font-family="ui-sans-serif,sans-serif" font-size="22" font-weight="700">↓ 15 min: Anti-Vision</text>
+            <text x="529" y="258" fill="#f5efe6" font-family="ui-sans-serif,sans-serif" font-size="18">If bad habits &amp; weaknesses win:</text>
+            <text x="529" y="298" fill="#d4d4d8" font-family="ui-sans-serif,sans-serif" font-size="18">• Where will laziness take you?</text>
+            <text x="529" y="334" fill="#d4d4d8" font-family="ui-sans-serif,sans-serif" font-size="18">• What resentment will fester?</text>
+            <text x="529" y="370" fill="#d4d4d8" font-family="ui-sans-serif,sans-serif" font-size="18">• What hell are you drifting into?</text>
+            <text x="529" y="424" fill="#fca5a5" font-family="ui-sans-serif,sans-serif" font-size="17">→ Gives you urgency to push away from</text>
+</svg>

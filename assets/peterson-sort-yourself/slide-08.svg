@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <rect width="960" height="540" fill="#17171a" rx="8"/>
+  <rect x="0" y="0" width="960" height="6" fill="#b45309"/>
+  <text x="48" y="54" fill="#f59e0b" font-family="ui-monospace,SF Mono,monospace" font-size="18" font-weight="600" letter-spacing="1.2">08 · ORDER &amp; CHAOS</text>
+  <text x="48" y="96" fill="#f5efe6" font-family="ui-sans-serif,system-ui,sans-serif" font-size="31" font-weight="700">Live on the Border Between Order and Chaos (The Dao)</text>
+  
+  <rect x="56" y="180" width="250" height="250" rx="10" fill="#27272a" stroke="#71717a"/>
+            <text x="181" y="238" text-anchor="middle" fill="#a1a1aa" font-family="ui-sans-serif,sans-serif" font-size="22" font-weight="700">Absolute Order</text>
+            <text x="181" y="285" text-anchor="middle" fill="#e4e4e7" font-family="ui-sans-serif,sans-serif" font-size="18">Rigid · Tyranny</text>
+            <text x="181" y="320" text-anchor="middle" fill="#f87171" font-family="ui-sans-serif,sans-serif" font-size="18">"Clones in a prison"</text>
+
+            <rect x="336" y="160" width="288" height="290" rx="12" fill="#1b2620" stroke="#4ade80" stroke-width="3"/>
+            <text x="480" y="220" text-anchor="middle" fill="#4ade80" font-family="ui-sans-serif,sans-serif" font-size="26" font-weight="800">THE BORDER</text>
+            <text x="480" y="256" text-anchor="middle" fill="#86efac" font-family="ui-sans-serif,sans-serif" font-size="19">(Dao / Meaning)</text>
+            <text x="480" y="310" text-anchor="middle" fill="#f5efe6" font-family="ui-sans-serif,sans-serif" font-size="18">Partly stabilized,</text>
+            <text x="480" y="340" text-anchor="middle" fill="#f5efe6" font-family="ui-sans-serif,sans-serif" font-size="18">partly curious &amp; growing</text>
+            <text x="480" y="395" text-anchor="middle" fill="#fde047" font-family="ui-sans-serif,sans-serif" font-size="18" font-weight="700">Pay attention + Speak truth</text>
+
+            <rect x="654" y="180" width="250" height="250" rx="10" fill="#27272a" stroke="#71717a"/>
+            <text x="779" y="238" text-anchor="middle" fill="#a1a1aa" font-family="ui-sans-serif,sans-serif" font-size="22" font-weight="700">Absolute Chaos</text>
+            <text x="779" y="285" text-anchor="middle" fill="#e4e4e7" font-family="ui-sans-serif,sans-serif" font-size="18">Overwhelmed · Anomie</text>
+            <text x="779" y="320" text-anchor="middle" fill="#f87171" font-family="ui-sans-serif,sans-serif" font-size="18">"Drowning alone"</text>
+</svg>

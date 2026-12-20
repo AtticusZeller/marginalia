@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <rect width="960" height="540" fill="#18181b" rx="8"/>
+  <rect x="0" y="0" width="960" height="6" fill="#c08457"/>
+  <text x="48" y="54" fill="#d4a07c" font-family="ui-monospace,SF Mono,monospace" font-size="18" font-weight="600" letter-spacing="1.2">06 · EVOLUTION OF INTERPRETATION</text>
+  <text x="48" y="96" fill="#f5efe6" font-family="ui-sans-serif,system-ui,sans-serif" font-size="31" font-weight="700">Negative Framing  →  Positive Framing  →  Allowing</text>
+  
+  <g font-family="ui-sans-serif,sans-serif" text-anchor="middle">
+              <rect x="56" y="195" width="250" height="210" rx="10" fill="#2c1a1a" stroke="#f87171"/>
+              <text x="181" y="255" fill="#f87171" font-size="22" font-weight="700">Stage 1</text>
+              <text x="181" y="295" fill="#f5efe6" font-size="20">Negative Narrative</text>
+              <text x="181" y="345" fill="#a1a1aa" font-size="16">Default anxious stories</text>
+
+              <text x="333" y="305" fill="#d4a07c" font-size="28">→</text>
+
+              <rect x="358" y="195" width="250" height="210" rx="10" fill="#27272a" stroke="#fde047"/>
+              <text x="483" y="255" fill="#fde047" font-size="22" font-weight="700">Stage 2</text>
+              <text x="483" y="295" fill="#f5efe6" font-size="20">Positive Reframing</text>
+              <text x="483" y="345" fill="#a1a1aa" font-size="16">Still crafting a story</text>
+
+              <text x="635" y="305" fill="#d4a07c" font-size="28">→</text>
+
+              <rect x="660" y="195" width="250" height="210" rx="10" fill="#1e2923" stroke="#4ade80" stroke-width="2.5"/>
+              <text x="785" y="255" fill="#4ade80" font-size="22" font-weight="700">Stage 3 (Now)</text>
+              <text x="785" y="295" fill="#f5efe6" font-size="20">No Interpretation</text>
+              <text x="785" y="345" fill="#86efac" font-size="16">Allow things to be as they are</text>
+            </g>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <rect width="960" height="540" fill="#18181b" rx="8"/>
+  <rect x="0" y="0" width="960" height="6" fill="#c08457"/>
+  <text x="48" y="54" fill="#d4a07c" font-family="ui-monospace,SF Mono,monospace" font-size="18" font-weight="600" letter-spacing="1.2">04 · REDEFINING WASTED TIME</text>
+  <text x="48" y="96" fill="#f5efe6" font-family="ui-sans-serif,system-ui,sans-serif" font-size="31" font-weight="700">Present &amp; Immersed vs. Mentally Absent</text>
+  
+  <rect x="60" y="175" width="400" height="280" rx="10" fill="#1e2923" stroke="#4ade80" stroke-width="2"/>
+            <text x="90" y="222" fill="#4ade80" font-family="ui-sans-serif,sans-serif" font-size="24" font-weight="700">✓ Not Wasted Time</text>
+            <text x="90" y="274" fill="#f5efe6" font-family="ui-sans-serif,sans-serif" font-size="19">• Doing what you genuinely want</text>
+            <text x="90" y="314" fill="#f5efe6" font-family="ui-sans-serif,sans-serif" font-size="19">• Fully immersed in the task at hand</text>
+            <text x="90" y="354" fill="#f5efe6" font-family="ui-sans-serif,sans-serif" font-size="19">• Forgetting about "yourself"</text>
+            <text x="90" y="415" fill="#86efac" font-family="ui-sans-serif,sans-serif" font-size="17">What's in front of you has all the meaning</text>
+
+            <rect x="500" y="175" width="400" height="280" rx="10" fill="#2c1a1a" stroke="#f87171" stroke-width="2"/>
+            <text x="530" y="222" fill="#f87171" font-family="ui-sans-serif,sans-serif" font-size="24" font-weight="700">✕ True Wasted Time</text>
+            <text x="530" y="274" fill="#f5efe6" font-family="ui-sans-serif,sans-serif" font-size="19">• Regretting the past</text>
+            <text x="530" y="314" fill="#f5efe6" font-family="ui-sans-serif,sans-serif" font-size="19">• Anxiously anticipating the future</text>
+            <text x="530" y="354" fill="#f5efe6" font-family="ui-sans-serif,sans-serif" font-size="19">• Wishing you were somewhere else</text>
+            <text x="530" y="415" fill="#fca5a5" font-family="ui-sans-serif,sans-serif" font-size="17">Living in an imagined substitute for reality</text>
+</svg>

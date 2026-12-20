@@ -1,0 +1,113 @@
+[
+  {
+    "slug": "ai-10x-acceleration-in-2027",
+    "title": "AI 10X Acceleration in 2027",
+    "title_zh": "2027 年 AI 十倍加速：指数能力、智能体集群与时间错位",
+    "speaker": "Elad Gil",
+    "kicker": "AI 2027 Outlook",
+    "duration": "约 14 分钟阅读",
+    "source_type": "article",
+    "source_name": "Elad Blog · TechTwitter",
+    "source_url": "https://www.techtwitter.com/articles/ai-10x-acceleration-in-2027-2133665154470683001",
+    "published_at": "2026-12-17",
+    "added_at": "2026-12-20",
+    "tags": [
+      "ai-strategy",
+      "ai-agents",
+      "predictions"
+    ],
+    "visual_kind": "节",
+    "slides": 20,
+    "has_ai_guide": true,
+    "page": "talks/ai-10x-acceleration-in-2027.html",
+    "cover": "assets/ai-10x-acceleration-in-2027/fig-02.webp"
+  },
+  {
+    "slug": "philipp-harness",
+    "title": "I Deleted 90% of My Harness",
+    "title_zh": "我删掉了 90% 的 Agent Harness，结果反而更好",
+    "speaker": "Philipp Schmid · Google DeepMind",
+    "kicker": "AI Engineer Code Summit 2026",
+    "duration": "15:59",
+    "source_type": "youtube",
+    "source_name": "AI Engineer · YouTube",
+    "source_url": "https://www.youtube.com/watch?v=AnUH-wLTizU",
+    "published_at": "2026-12-07",
+    "added_at": "2026-12-20",
+    "tags": [
+      "ai-agents",
+      "engineering"
+    ],
+    "visual_kind": "帧实拍",
+    "slides": 22,
+    "has_ai_guide": true,
+    "page": "talks/philipp-harness.html",
+    "cover": "assets/philipp-harness/slide-01.webp"
+  },
+  {
+    "slug": "lydia-claude-code",
+    "title": "Rethinking Claude Code Best Practices",
+    "title_zh": "重塑 Claude Code 最佳实践：从人工盯盘到云端多会话编排",
+    "speaker": "Lydia Hallie · Anthropic",
+    "kicker": "AI Engineer Code Summit 2026",
+    "duration": "17:31",
+    "source_type": "youtube",
+    "source_name": "AI Engineer · YouTube",
+    "source_url": "https://www.youtube.com/watch?v=vlfCjWuv4es",
+    "published_at": "2026-11-12",
+    "added_at": "2026-12-20",
+    "tags": [
+      "claude-code",
+      "ai-agents"
+    ],
+    "visual_kind": "帧实拍",
+    "slides": 15,
+    "has_ai_guide": true,
+    "page": "talks/lydia-claude-code.html",
+    "cover": "assets/lydia-claude-code/slide-01.webp"
+  },
+  {
+    "slug": "peterson-sort-yourself",
+    "title": "Sort Yourself Out (29 Min)",
+    "title_zh": "Jordan Peterson：自我梳理、未来书写、秩序混沌与真相",
+    "speaker": "Jordan Peterson · JRE #877",
+    "kicker": "Joe Rogan Experience Excerpt",
+    "duration": "28:33",
+    "source_type": "youtube",
+    "source_name": "YouTube · Aerondight (JRE #877)",
+    "source_url": "https://www.youtube.com/watch?v=6uDLao-YRTk",
+    "published_at": "2026-10-17",
+    "added_at": "2026-12-20",
+    "tags": [
+      "psychology",
+      "mindset"
+    ],
+    "visual_kind": "张图解",
+    "slides": 10,
+    "has_ai_guide": true,
+    "page": "talks/peterson-sort-yourself.html",
+    "cover": "assets/peterson-sort-yourself/slide-01.svg"
+  },
+  {
+    "slug": "naval-anxiety",
+    "title": "The Life Lesson Most People Learn Too Late",
+    "title_zh": "Naval Ravikant：压力、焦虑、当下与直觉判断力",
+    "speaker": "Naval Ravikant · Modern Wisdom",
+    "kicker": "Chris Williamson Podcast",
+    "duration": "12:28",
+    "source_type": "youtube",
+    "source_name": "Chris Williamson · YouTube",
+    "source_url": "https://www.youtube.com/watch?v=ugqVaSOfR5g",
+    "published_at": "2025-04-08",
+    "added_at": "2026-12-20",
+    "tags": [
+      "philosophy",
+      "mindset"
+    ],
+    "visual_kind": "张图解",
+    "slides": 8,
+    "has_ai_guide": true,
+    "page": "talks/naval-anxiety.html",
+    "cover": "assets/naval-anxiety/slide-01.svg"
+  }
+]

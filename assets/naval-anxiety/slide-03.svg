@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <rect width="960" height="540" fill="#18181b" rx="8"/>
+  <rect x="0" y="0" width="960" height="6" fill="#c08457"/>
+  <text x="48" y="54" fill="#d4a07c" font-family="ui-monospace,SF Mono,monospace" font-size="18" font-weight="600" letter-spacing="1.2">03 · PERSPECTIVE RESET</text>
+  <text x="48" y="96" fill="#f5efe6" font-family="ui-sans-serif,system-ui,sans-serif" font-size="31" font-weight="700">Ruminate on Death: Everything Goes to Zero</text>
+  
+  <text x="480" y="295" text-anchor="middle" fill="#f5efe6" font-family="Georgia,serif" font-size="34" font-style="italic">“If you keep in front of you at all times</text>
+            <text x="480" y="345" text-anchor="middle" fill="#f5efe6" font-family="Georgia,serif" font-size="34" font-style="italic">that you're going to die and everything</text>
+            <text x="480" y="395" text-anchor="middle" fill="#d4a07c" font-family="Georgia,serif" font-size="34" font-style="italic">goes literally to zero — what's there to stress about?”</text>
+</svg>

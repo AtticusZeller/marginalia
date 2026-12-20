@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <rect width="960" height="540" fill="#17171a" rx="8"/>
+  <rect x="0" y="0" width="960" height="6" fill="#b45309"/>
+  <text x="48" y="54" fill="#f59e0b" font-family="ui-monospace,SF Mono,monospace" font-size="18" font-weight="600" letter-spacing="1.2">07 · MICRO DEATH &amp; REBIRTH</text>
+  <text x="48" y="96" fill="#f5efe6" font-family="ui-sans-serif,system-ui,sans-serif" font-size="31" font-weight="700">Every Real Insight Burns Away an Old Presupposition</text>
+  
+  <rect x="64" y="185" width="832" height="125" rx="10" fill="#27272a" stroke="#f59e0b" stroke-width="2"/>
+            <text x="96" y="232" fill="#f59e0b" font-family="ui-sans-serif,sans-serif" font-size="21" font-weight="700">Piaget's Learning Loop = Micro-Apocalypse</text>
+            <text x="96" y="274" fill="#f5efe6" font-family="ui-sans-serif,sans-serif" font-size="19">New Information  →  Contradicts Old Belief  →  Let Old Self Burn Off  →  Rebirth</text>
+
+            <rect x="64" y="340" width="400" height="120" rx="10" fill="#24201d" stroke="#52525b"/>
+            <text x="92" y="384" fill="#d4a07c" font-family="ui-sans-serif,sans-serif" font-size="19" font-weight="700">Myth: Harry Potter &amp; Pinocchio</text>
+            <text x="92" y="420" fill="#d4d4d8" font-family="ui-sans-serif,sans-serif" font-size="17">Go where you're most afraid → rescue value</text>
+
+            <rect x="496" y="340" width="400" height="120" rx="10" fill="#24201d" stroke="#52525b"/>
+            <text x="524" y="384" fill="#d4a07c" font-family="ui-sans-serif,sans-serif" font-size="19" font-weight="700">Jung vs. Nietzsche</text>
+            <text x="524" y="420" fill="#d4d4d8" font-family="ui-sans-serif,sans-serif" font-size="17">Rediscover deep values, don't invent arbitrarily</text>
+</svg>

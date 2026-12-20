@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <rect width="960" height="540" fill="#18181b" rx="8"/>
+  <rect x="0" y="0" width="960" height="6" fill="#c08457"/>
+  <text x="48" y="54" fill="#d4a07c" font-family="ui-monospace,SF Mono,monospace" font-size="18" font-weight="600" letter-spacing="1.2">05 · BEYOND THE MIND</text>
+  <text x="48" y="96" fill="#f5efe6" font-family="ui-sans-serif,system-ui,sans-serif" font-size="31" font-weight="700">Consciousness Is the Base Layer; Thoughts Are Transient</text>
+  
+  <rect x="80" y="165" width="800" height="300" rx="14" fill="#27272a" stroke="#d4a07c" stroke-width="2.5"/>
+            <text x="115" y="210" fill="#d4a07c" font-family="ui-sans-serif,sans-serif" font-size="20" font-weight="700">BASE LAYER · Consciousness (Static from birth to death)</text>
+            <rect x="130" y="245" width="210" height="145" rx="10" fill="#18181b" stroke="#52525b"/>
+            <text x="235" y="305" text-anchor="middle" fill="#f5efe6" font-family="ui-sans-serif,sans-serif" font-size="22" font-weight="600">Thoughts</text>
+            <text x="235" y="340" text-anchor="middle" fill="#a1a1aa" font-family="ui-sans-serif,sans-serif" font-size="16">Come &amp; go</text>
+            <rect x="375" y="245" width="210" height="145" rx="10" fill="#18181b" stroke="#52525b"/>
+            <text x="480" y="305" text-anchor="middle" fill="#f5efe6" font-family="ui-sans-serif,sans-serif" font-size="22" font-weight="600">Body</text>
+            <text x="480" y="340" text-anchor="middle" fill="#a1a1aa" font-family="ui-sans-serif,sans-serif" font-size="16">Always changing</text>
+            <rect x="620" y="245" width="210" height="145" rx="10" fill="#18181b" stroke="#52525b"/>
+            <text x="725" y="305" text-anchor="middle" fill="#f5efe6" font-family="ui-sans-serif,sans-serif" font-size="22" font-weight="600">External World</text>
+            <text x="725" y="340" text-anchor="middle" fill="#a1a1aa" font-family="ui-sans-serif,sans-serif" font-size="16">Transient events</text>
+            <text x="480" y="435" text-anchor="middle" fill="#a1a1aa" font-family="ui-sans-serif,sans-serif" font-size="17">Seeking permanent stability in transient layers = building a castle on sand</text>
+</svg>

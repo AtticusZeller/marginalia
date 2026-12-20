@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <rect width="960" height="540" fill="#17171a" rx="8"/>
+  <rect x="0" y="0" width="960" height="6" fill="#b45309"/>
+  <text x="48" y="54" fill="#f59e0b" font-family="ui-monospace,SF Mono,monospace" font-size="18" font-weight="600" letter-spacing="1.2">01 · EXPOSURE &amp; COURAGE</text>
+  <text x="48" y="96" fill="#f5efe6" font-family="ui-sans-serif,system-ui,sans-serif" font-size="31" font-weight="700">Don&#x27;t Shrink the World — Expand the Person</text>
+  
+  <rect x="60" y="175" width="400" height="275" rx="10" fill="#27272a" stroke="#f87171" stroke-width="2"/>
+            <text x="90" y="220" fill="#f87171" font-family="ui-sans-serif,sans-serif" font-size="22" font-weight="700">✕ Overprotection</text>
+            <text x="90" y="268" fill="#e4e4e7" font-family="ui-sans-serif,sans-serif" font-size="19">• Try to make the world safer</text>
+            <text x="90" y="308" fill="#e4e4e7" font-family="ui-sans-serif,sans-serif" font-size="19">• Avoid triggers &amp; conflict</text>
+            <text x="90" y="348" fill="#fca5a5" font-family="ui-sans-serif,sans-serif" font-size="19">→ Person shrinks, fear grows</text>
+
+            <rect x="500" y="175" width="400" height="275" rx="10" fill="#1b2620" stroke="#4ade80" stroke-width="2"/>
+            <text x="530" y="220" fill="#4ade80" font-family="ui-sans-serif,sans-serif" font-size="22" font-weight="700">✓ Voluntary Confrontation</text>
+            <text x="530" y="268" fill="#f5efe6" font-family="ui-sans-serif,sans-serif" font-size="19">• Break fear into micro-steps</text>
+            <text x="530" y="308" fill="#f5efe6" font-family="ui-sans-serif,sans-serif" font-size="19">• Build competence step by step</text>
+            <text x="530" y="348" fill="#86efac" font-family="ui-sans-serif,sans-serif" font-size="19">→ You don't get less anxious;</text>
+            <text x="552" y="380" fill="#86efac" font-family="ui-sans-serif,sans-serif" font-size="19" font-weight="700">you get BRAVER.</text>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <rect width="960" height="540" fill="#17171a" rx="8"/>
+  <rect x="0" y="0" width="960" height="6" fill="#b45309"/>
+  <text x="48" y="54" fill="#f59e0b" font-family="ui-monospace,SF Mono,monospace" font-size="18" font-weight="600" letter-spacing="1.2">04 · PAST AUTHORING</text>
+  <text x="48" y="96" fill="#f5efe6" font-family="ui-sans-serif,system-ui,sans-serif" font-size="31" font-weight="700">The 18-Month Rule: Map the Past to Drop Cortisol</text>
+  
+  <rect x="64" y="170" width="832" height="115" rx="10" fill="#2c1a1a" stroke="#f87171"/>
+            <text x="96" y="216" fill="#f87171" font-family="ui-sans-serif,sans-serif" font-size="21" font-weight="700">Signal: Memory &gt; 18 months old still triggers emotional pain</text>
+            <text x="96" y="256" fill="#e4e4e7" font-family="ui-sans-serif,sans-serif" font-size="19">→ Unanalyzed causal chain → Brain flags unresolved threat → Chronic cortisol</text>
+
+            <rect x="64" y="315" width="832" height="150" rx="10" fill="#1b2620" stroke="#4ade80" stroke-width="2"/>
+            <text x="96" y="358" fill="#4ade80" font-family="ui-sans-serif,sans-serif" font-size="21" font-weight="700">Fix: 6-Epoch Structured Autobiography</text>
+            <text x="96" y="398" fill="#f5efe6" font-family="ui-sans-serif,sans-serif" font-size="18">1. Split life into 6 epochs (childhood → school → adulthood)</text>
+            <text x="96" y="432" fill="#f5efe6" font-family="ui-sans-serif,sans-serif" font-size="18">2. Analyze key painful events: What happened? My role? How to act next time?</text>
+</svg>

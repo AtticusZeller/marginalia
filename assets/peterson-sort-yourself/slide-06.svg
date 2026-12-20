@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <rect width="960" height="540" fill="#17171a" rx="8"/>
+  <rect x="0" y="0" width="960" height="6" fill="#b45309"/>
+  <text x="48" y="54" fill="#f59e0b" font-family="ui-monospace,SF Mono,monospace" font-size="18" font-weight="600" letter-spacing="1.2">06 · THE ARCHITECTURE OF MEANING</text>
+  <text x="48" y="96" fill="#f5efe6" font-family="ui-sans-serif,system-ui,sans-serif" font-size="31" font-weight="700">Harmonious Balance Across Space &amp; Time = Meaning</text>
+  
+  <rect x="60" y="165" width="405" height="295" rx="10" fill="#27272a" stroke="#60a5fa" stroke-width="2"/>
+            <text x="90" y="210" fill="#60a5fa" font-family="ui-sans-serif,sans-serif" font-size="22" font-weight="700">Nested Space Layers</text>
+            <text x="90" y="260" fill="#f5efe6" font-family="ui-sans-serif,sans-serif" font-size="20">1. Good for YOU (as someone you care for)</text>
+            <text x="90" y="302" fill="#f5efe6" font-family="ui-sans-serif,sans-serif" font-size="20">2. Good for YOUR FAMILY</text>
+            <text x="90" y="344" fill="#f5efe6" font-family="ui-sans-serif,sans-serif" font-size="20">3. Good for SOCIETY</text>
+            <text x="90" y="386" fill="#f5efe6" font-family="ui-sans-serif,sans-serif" font-size="20">4. Good for THE ENVIRONMENT</text>
+
+            <rect x="495" y="165" width="405" height="295" rx="10" fill="#1b2620" stroke="#4ade80" stroke-width="2"/>
+            <text x="525" y="210" fill="#4ade80" font-family="ui-sans-serif,sans-serif" font-size="22" font-weight="700">Nested Time Horizons</text>
+            <text x="525" y="260" fill="#f5efe6" font-family="ui-sans-serif,sans-serif" font-size="20">• Right now &amp; next week</text>
+            <text x="525" y="302" fill="#f5efe6" font-family="ui-sans-serif,sans-serif" font-size="20">• Next month &amp; next year</text>
+            <text x="525" y="344" fill="#f5efe6" font-family="ui-sans-serif,sans-serif" font-size="20">• 10 years from now</text>
+            <text x="525" y="408" fill="#86efac" font-family="ui-sans-serif,sans-serif" font-size="18" font-weight="700">Like orchestral harmony → signals MEANING</text>
+</svg>
