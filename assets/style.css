@@ -15,11 +15,11 @@
   --ann-mark-bg: rgba(212, 160, 76, 0.28);
   --ann-mark-bg-hover: rgba(212, 160, 76, 0.44);
   --ann-mark-underline: rgba(168, 108, 42, 0.5);
-  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Songti SC", "PingFang SC", serif;
-  --sans: "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", ui-sans-serif, system-ui, sans-serif;
-  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --serif: "Source Serif 4", "Noto Serif SC", "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif;
+  --sans: "Inter", "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", ui-sans-serif, system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --text: clamp(1rem, 0.96rem + 0.22vw, 1.08rem);
-  --lh: 1.74;
+  --lh: 1.76;
 }
 
 html[data-theme="dark"] {
@@ -49,6 +49,20 @@ html[data-lang="en"] .lang-zh {
   display: none;
 }
 
+.lang-zh {
+  font-family: var(--serif);
+  line-height: 1.8;
+  letter-spacing: 0.015em;
+}
+
+.lang-en {
+  font-family: var(--serif);
+  line-height: 1.7;
+  letter-spacing: 0;
+  font-feature-settings: "kern" 1, "liga" 1;
+  text-rendering: optimizeLegibility;
+}
+
 html[data-lang="both"] .lang-en {
   margin-top: 1.15rem;
   padding-top: 1.05rem;
@@ -70,7 +84,16 @@ body {
   font-family: var(--serif);
   font-size: var(--text);
   line-height: var(--lh);
+  font-feature-settings: "kern" 1, "liga" 1;
+  text-rendering: optimizeLegibility;
   -webkit-text-size-adjust: 100%;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--serif);
+  font-weight: 600;
 }
 
 a {
@@ -740,10 +763,11 @@ code {
 
 .article-title-zh {
   margin: 0.55rem 0 0;
-  font-family: var(--sans);
-  font-size: clamp(1.02rem, 0.96rem + 0.3vw, 1.18rem);
-  font-weight: 500;
-  line-height: 1.48;
+  font-family: var(--serif);
+  font-size: clamp(1.04rem, 0.98rem + 0.3vw, 1.2rem);
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
   color: var(--ink-soft);
 }
 
@@ -838,9 +862,9 @@ code {
 
 .ai-guide-label {
   font-family: var(--sans);
-  font-size: 0.82rem;
-  font-weight: 700;
-  letter-spacing: 0.03em;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
   color: var(--accent);
 }
 
@@ -856,9 +880,11 @@ code {
 
 .ai-guide-thesis {
   margin: 0 0 0.85rem;
-  font-size: 1.03rem;
+  font-family: var(--serif);
+  font-size: 1.04rem;
   font-weight: 600;
-  line-height: 1.62;
+  line-height: 1.68;
+  letter-spacing: 0.01em;
   color: var(--ink);
 }
 
@@ -867,10 +893,11 @@ code {
   padding-left: 1.2rem;
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
-  font-family: var(--sans);
-  font-size: 0.9rem;
-  line-height: 1.62;
+  gap: 0.5rem;
+  font-family: var(--serif);
+  font-size: 0.95rem;
+  line-height: 1.76;
+  letter-spacing: 0.012em;
   color: var(--ink-soft);
 }
 
@@ -878,9 +905,10 @@ code {
   margin: 0.95rem 0 0;
   padding-top: 0.75rem;
   border-top: 1px dashed var(--rule);
-  font-family: var(--sans);
-  font-size: 0.84rem;
-  line-height: 1.58;
+  font-family: var(--serif);
+  font-size: 0.9rem;
+  line-height: 1.7;
+  letter-spacing: 0.01em;
   color: var(--ink-muted);
 }
 
@@ -1055,7 +1083,7 @@ code {
 }
 
 .prose p {
-  margin: 0 0 0.76rem;
+  margin: 0 0 1.05em;
   overflow-wrap: anywhere;
 }
 
@@ -1577,7 +1605,7 @@ html[data-theme="dark"] .outline-drawer {
 .outline-title {
   font-family: var(--sans);
   font-size: 0.8rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--ink);
   letter-spacing: 0.02em;
 }
@@ -2109,8 +2137,10 @@ html[data-theme="dark"] .outline-drawer {
 }
 
 .book-prose {
+  font-family: var(--serif);
   font-size: clamp(1.02rem, 0.98rem + 0.22vw, 1.1rem);
-  line-height: 1.86;
+  line-height: 1.8;
+  letter-spacing: 0.015em;
 }
 
 .book-section {
@@ -2144,7 +2174,7 @@ html[data-theme="dark"] .outline-drawer {
 }
 
 .book-block {
-  margin: 0 0 0.95rem;
+  margin: 0 0 1.05em;
   scroll-margin-top: 4.6rem;
 }
 
@@ -2157,9 +2187,16 @@ html[data-theme="dark"] .outline-drawer {
   margin-top: 0.65rem;
 }
 
+blockquote,
+.book-quote {
+  font-family: var(--serif);
+  line-height: 1.78;
+  letter-spacing: 0.012em;
+}
+
 .book-quote {
   margin: 0;
-  padding: 0.68rem 1rem;
+  padding: 0.72rem 1.05rem;
   background: var(--bg-raise);
   border-left: 3px solid var(--accent-soft);
   border-radius: 0 6px 6px 0;
