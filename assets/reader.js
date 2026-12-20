@@ -537,4 +537,125 @@
         .catch(function () {});
     }
   }
+
+  const outlineToggle = document.getElementById('outline-toggle');
+  const outlineDrawer = document.getElementById('outline-drawer');
+  const outlineClose = document.getElementById('outline-close');
+  if (outlineToggle && outlineDrawer) {
+    const outlineLinks = Array.from(outlineDrawer.querySelectorAll('.outline-link'));
+    const readerBar = document.querySelector('.reader-bar');
+    const trackedSections = outlineLinks
+      .map(function (link) {
+        const targetId = link.getAttribute('data-target') || '';
+        const el = targetId ? document.getElementById(targetId) : null;
+        return el ? { id: targetId, el: el, link: link } : null;
+      })
+      .filter(Boolean);
+    let activeOutlineId = '';
+    let scrollTicking = false;
+
+    function setActiveOutline(id, scrollIntoDrawer) {
+      if (!id || id === activeOutlineId) return;
+      activeOutlineId = id;
+      let activeLink = null;
+      outlineLinks.forEach(function (link) {
+        const isCurrent = link.getAttribute('data-target') === id;
+        link.classList.toggle('is-active', isCurrent);
+        if (isCurrent) {
+          link.setAttribute('aria-current', 'location');
+          activeLink = link;
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      });
+      if (scrollIntoDrawer && activeLink && !outlineDrawer.hidden) {
+        activeLink.scrollIntoView({ block: 'nearest' });
+      }
+    }
+
+    function updateActiveOutline() {
+      scrollTicking = false;
+      if (!trackedSections.length) return;
+      const barHeight = readerBar ? readerBar.getBoundingClientRect().height : 56;
+      const triggerY = barHeight + 56;
+      const nearBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40;
+      let currentId = trackedSections[0].id;
+      if (nearBottom) {
+        currentId = trackedSections[trackedSections.length - 1].id;
+      } else {
+        for (let i = 0; i < trackedSections.length; i += 1) {
+          if (trackedSections[i].el.getBoundingClientRect().top <= triggerY) {
+            currentId = trackedSections[i].id;
+          } else {
+            break;
+          }
+        }
+      }
+      setActiveOutline(currentId, false);
+    }
+
+    function scheduleOutlineUpdate() {
+      if (scrollTicking) return;
+      scrollTicking = true;
+      window.requestAnimationFrame(updateActiveOutline);
+    }
+
+    function setOutlineOpen(open) {
+      outlineDrawer.hidden = !open;
+      outlineToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) {
+        updateActiveOutline();
+        const activeLink = outlineDrawer.querySelector('.outline-link.is-active');
+        if (activeLink) activeLink.scrollIntoView({ block: 'nearest' });
+      }
+    }
+
+    outlineToggle.addEventListener('click', function (e) {
+      e.stopPropagation();
+      setOutlineOpen(outlineDrawer.hidden);
+    });
+
+    if (outlineClose) {
+      outlineClose.addEventListener('click', function () {
+        setOutlineOpen(false);
+      });
+    }
+
+    outlineLinks.forEach(function (link) {
+      link.addEventListener('click', function (e) {
+        const targetId = link.getAttribute('data-target') || '';
+        const targetEl = targetId ? document.getElementById(targetId) : null;
+        if (!targetEl) return;
+        e.preventDefault();
+        setActiveOutline(targetId, false);
+        targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        try {
+          window.history.replaceState(null, '', '#' + targetId);
+        } catch (_) {}
+        if (window.innerWidth <= 780) {
+          setOutlineOpen(false);
+        }
+      });
+    });
+
+    document.addEventListener('click', function (e) {
+      if (outlineDrawer.hidden) return;
+      if (!outlineDrawer.contains(e.target) && !outlineToggle.contains(e.target)) {
+        setOutlineOpen(false);
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape' || outlineDrawer.hidden) return;
+      const lb = document.getElementById('lightbox');
+      const dm = document.getElementById('delete-modal');
+      if ((lb && !lb.hidden) || (dm && !dm.hidden)) return;
+      setOutlineOpen(false);
+    });
+
+    window.addEventListener('scroll', scheduleOutlineUpdate, { passive: true });
+    window.addEventListener('resize', scheduleOutlineUpdate, { passive: true });
+    updateActiveOutline();
+  }
 })();
