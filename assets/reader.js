@@ -1655,4 +1655,28 @@
     window.addEventListener('resize', scheduleOutlineUpdate, { passive: true });
     updateActiveOutline();
   }
+
+  function getSiteRootPrefix() {
+    const page = document.body ? document.body.getAttribute('data-page') || '' : '';
+    const bookSlug = document.body ? document.body.getAttribute('data-book-slug') || '' : '';
+    if (page === 'book-toc' || (page === 'reader' && bookSlug)) {
+      return '../../';
+    }
+    if (page === 'reader') {
+      return '../';
+    }
+    return './';
+  }
+
+  if (
+    'serviceWorker' in navigator &&
+    (window.location.protocol === 'https:' || window.location.protocol === 'http:')
+  ) {
+    window.addEventListener('load', function () {
+      const rootPrefix = getSiteRootPrefix();
+      navigator.serviceWorker
+        .register(rootPrefix + 'sw.js', { scope: rootPrefix })
+        .catch(function () {});
+    });
+  }
 })();
