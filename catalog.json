@@ -17,6 +17,9 @@
       "ai-agents",
       "predictions"
     ],
+    "topics": [
+      "ai-agents"
+    ],
     "visual_kind": "节",
     "slides": 20,
     "has_ai_guide": true,
@@ -37,6 +40,10 @@
     "published_at": "2026-12-07",
     "added_at": "2026-12-20",
     "tags": [
+      "ai-agents",
+      "engineering"
+    ],
+    "topics": [
       "ai-agents",
       "engineering"
     ],
@@ -65,6 +72,9 @@
       "science",
       "robotics"
     ],
+    "topics": [
+      "ai-agents"
+    ],
     "visual_kind": "帧实拍",
     "slides": 22,
     "has_ai_guide": true,
@@ -89,6 +99,9 @@
       "sovereign-debt",
       "interest-rates",
       "monetary-policy"
+    ],
+    "topics": [
+      "business"
     ],
     "visual_kind": "帧实拍",
     "slides": 19,
@@ -115,6 +128,10 @@
       "memory",
       "ux"
     ],
+    "topics": [
+      "ai-agents",
+      "engineering"
+    ],
     "visual_kind": "帧实拍",
     "slides": 29,
     "has_ai_guide": true,
@@ -140,6 +157,11 @@
       "mental-health",
       "productivity"
     ],
+    "topics": [
+      "ai-agents",
+      "engineering",
+      "mind-growth"
+    ],
     "visual_kind": "帧实拍",
     "slides": 19,
     "has_ai_guide": true,
@@ -162,6 +184,10 @@
     "tags": [
       "claude-code",
       "ai-agents"
+    ],
+    "topics": [
+      "ai-agents",
+      "engineering"
     ],
     "visual_kind": "帧实拍",
     "slides": 15,
@@ -186,6 +212,10 @@
       "ai-agents",
       "code-quality",
       "verification",
+      "engineering"
+    ],
+    "topics": [
+      "ai-agents",
       "engineering"
     ],
     "visual_kind": "幻灯片",
@@ -213,6 +243,10 @@
       "code-review",
       "product-engineering"
     ],
+    "topics": [
+      "ai-agents",
+      "engineering"
+    ],
     "visual_kind": "帧实拍",
     "slides": 30,
     "has_ai_guide": true,
@@ -235,6 +269,9 @@
     "tags": [
       "psychology",
       "mindset"
+    ],
+    "topics": [
+      "mind-growth"
     ],
     "visual_kind": "张图解",
     "slides": 10,
@@ -261,6 +298,11 @@
       "developer-tools",
       "startups"
     ],
+    "topics": [
+      "ai-agents",
+      "engineering",
+      "business"
+    ],
     "visual_kind": "帧实拍",
     "slides": 26,
     "has_ai_guide": true,
@@ -285,6 +327,9 @@
       "learning",
       "motivation"
     ],
+    "topics": [
+      "mind-growth"
+    ],
     "visual_kind": "概念图",
     "slides": 7,
     "has_ai_guide": true,
@@ -308,6 +353,9 @@
       "artificial-intelligence",
       "history",
       "politics"
+    ],
+    "topics": [
+      "ai-agents"
     ],
     "visual_kind": "张图解",
     "slides": 18,
@@ -334,6 +382,10 @@
       "evals",
       "gemini"
     ],
+    "topics": [
+      "ai-agents",
+      "engineering"
+    ],
     "visual_kind": "帧实拍",
     "slides": 24,
     "has_ai_guide": true,
@@ -357,6 +409,10 @@
       "ai",
       "critical-thinking",
       "creativity"
+    ],
+    "topics": [
+      "ai-agents",
+      "mind-growth"
     ],
     "visual_kind": "帧实拍",
     "slides": 11,
@@ -383,6 +439,9 @@
       "decision-making",
       "learning"
     ],
+    "topics": [
+      "mind-growth"
+    ],
     "visual_kind": "帧实拍",
     "slides": 21,
     "has_ai_guide": true,
@@ -405,6 +464,9 @@
     "tags": [
       "philosophy",
       "mindset"
+    ],
+    "topics": [
+      "mind-growth"
     ],
     "visual_kind": "张图解",
     "slides": 8,
@@ -430,6 +492,9 @@
       "circadian-rhythm",
       "mental-health"
     ],
+    "topics": [
+      "mind-growth"
+    ],
     "visual_kind": "帧实拍",
     "slides": 14,
     "has_ai_guide": true,
@@ -453,6 +518,9 @@
       "learning",
       "neuroscience",
       "study-habits"
+    ],
+    "topics": [
+      "mind-growth"
     ],
     "visual_kind": "概念图",
     "slides": 8,

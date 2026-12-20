@@ -34,17 +34,257 @@
     });
   }
 
-  const talkCards = Array.from(document.querySelectorAll('.talk-card'));
-  const filterChips = Array.from(document.querySelectorAll('.filter-chip'));
-  const catalogEmpty = document.getElementById('catalog-empty');
-  if (talkCards.length && filterChips.length) {
-    let activeTag = 'all';
+  const PROGRESS_STORAGE_KEY = 'talk-library-progress-v1';
 
-    function applyTagFilter() {
+  function readLocalProgressMap() {
+    try {
+      const raw = localStorage.getItem(PROGRESS_STORAGE_KEY);
+      if (!raw) return {};
+      const parsed = JSON.parse(raw);
+      return parsed && typeof parsed === 'object' ? parsed : {};
+    } catch (_) {
+      return {};
+    }
+  }
+
+  function writeLocalProgressMap(map) {
+    try {
+      localStorage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify(map));
+    } catch (_) {}
+  }
+
+  function deriveProgressStatus(progress, chapters) {
+    if (progress >= 90) return 'read';
+    if (progress >= 10) return 'reading';
+    if (chapters && typeof chapters === 'object') {
+      const vals = Object.values(chapters);
+      for (let i = 0; i < vals.length; i += 1) {
+        if (Number(vals[i]) >= 10) return 'reading';
+      }
+    }
+    return 'unread';
+  }
+
+  function mergeLocalProgress(slug, payload) {
+    const map = readLocalProgressMap();
+    const existing = map[slug] && typeof map[slug] === 'object' ? map[slug] : {};
+    const force = Boolean(payload.force);
+    const prevProgress = Number(existing.progress || 0);
+    const prevSeconds = Number(existing.read_seconds || 0);
+    const prevStatus = existing.status || 'unread';
+    let mergedChapters =
+      existing.chapters && typeof existing.chapters === 'object'
+        ? Object.assign({}, existing.chapters)
+        : null;
+
+    let newSeconds = prevSeconds;
+    if (typeof payload.read_seconds_delta === 'number') {
+      newSeconds = prevSeconds + Math.max(0, Math.round(payload.read_seconds_delta));
+    } else if (typeof payload.read_seconds === 'number') {
+      const reqSec = Math.max(0, Math.round(payload.read_seconds));
+      newSeconds = force ? reqSec : Math.max(prevSeconds, reqSec);
+    }
+
+    if (payload.chapters && typeof payload.chapters === 'object') {
+      if (!mergedChapters) mergedChapters = {};
+      Object.keys(payload.chapters).forEach(function (ch) {
+        const val = Math.max(0, Math.min(100, Math.round(Number(payload.chapters[ch]) || 0)));
+        mergedChapters[ch] = force ? val : Math.max(Number(mergedChapters[ch] || 0), val);
+      });
+    } else if (payload.status === 'unread' && mergedChapters) {
+      mergedChapters = {};
+    }
+
+    const totalChapters =
+      payload.total_chapters ||
+      existing.total_chapters ||
+      (mergedChapters ? Object.keys(mergedChapters).length : 0);
+
+    let newProgress = prevProgress;
+    let newStatus = prevStatus;
+
+    if (payload.chapters && !payload.status) {
+      const denom = Math.max(1, totalChapters || Object.keys(mergedChapters || {}).length || 1);
+      let sum = 0;
+      const chVals = Object.values(mergedChapters || {});
+      chVals.forEach(function (v) {
+        const n = Number(v) || 0;
+        sum += n >= 90 ? 100 : n;
+      });
+      let rolled = Math.min(100, Math.round(sum / denom));
+      if (rolled === 0 && chVals.some(function (v) { return Number(v) >= 10; })) {
+        rolled = 1;
+      }
+      if (force) {
+        newProgress = rolled;
+        newStatus = deriveProgressStatus(newProgress, mergedChapters);
+      } else {
+        newProgress = Math.max(prevProgress, rolled);
+        newStatus = prevStatus === 'read' ? 'read' : deriveProgressStatus(newProgress, mergedChapters);
+      }
+    } else if (payload.status) {
+      newStatus = payload.status;
+      if (typeof payload.progress === 'number') {
+        newProgress = Math.max(0, Math.min(100, Math.round(payload.progress)));
+      } else if (payload.status === 'read') {
+        newProgress = 100;
+      } else if (payload.status === 'unread') {
+        newProgress = 0;
+      }
+    } else {
+      if (typeof payload.progress === 'number') {
+        const p = Math.max(0, Math.min(100, Math.round(payload.progress)));
+        newProgress = force ? p : Math.max(prevProgress, p);
+      }
+      newStatus =
+        !force && prevStatus === 'read'
+          ? 'read'
+          : deriveProgressStatus(newProgress, mergedChapters);
+    }
+
+    const record = {
+      status: newStatus,
+      progress: newProgress,
+      read_seconds: newSeconds,
+      last_read_at: new Date().toISOString().replace(/\.\d{3}Z$/, 'Z'),
+    };
+    if (mergedChapters !== null) {
+      record.chapters = mergedChapters;
+      if (totalChapters > 0) record.total_chapters = totalChapters;
+    }
+    map[slug] = record;
+    writeLocalProgressMap(map);
+    return record;
+  }
+
+  async function fetchProgressMap() {
+    if (isReadonly) {
+      return readLocalProgressMap();
+    }
+    try {
+      const resp = await fetch('/api/progress', { cache: 'no-store' });
+      if (!resp.ok) return {};
+      const data = await resp.json();
+      return data && typeof data === 'object' ? data : {};
+    } catch (_) {
+      return {};
+    }
+  }
+
+  async function saveProgress(slug, payload, opts) {
+    if (!slug) return null;
+    if (isReadonly) {
+      return mergeLocalProgress(slug, payload);
+    }
+    try {
+      const fetchOpts = {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      };
+      if (opts && opts.keepalive) {
+        fetchOpts.keepalive = true;
+      }
+      const resp = await fetch('/api/progress/' + encodeURIComponent(slug), fetchOpts);
+      if (!resp.ok) return null;
+      return await resp.json().catch(function () { return null; });
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function formatReadingMinutes(seconds) {
+    const mins = Math.floor((Number(seconds) || 0) / 60);
+    return mins >= 1 ? '已阅读 ' + mins + ' 分钟' : '';
+  }
+
+  const catalogEmpty = document.getElementById('catalog-empty');
+  let refreshCatalogFilters = function () {};
+
+  if (document.body.getAttribute('data-page') === 'index') {
+    const statusTabs = Array.from(document.querySelectorAll('.status-tab[data-status-filter]'));
+    const topicChips = Array.from(document.querySelectorAll('.filter-chip[data-topic-filter]'));
+    let activeStatus = 'all';
+    let activeTopic = 'all';
+    let progressMap = {};
+
+    function applyProgressToCards() {
+      document.querySelectorAll('.talk-card').forEach(function (card) {
+        const slug = card.getAttribute('data-slug') || '';
+        const entry = progressMap[slug];
+        const status =
+          entry && (entry.status === 'reading' || entry.status === 'read')
+            ? entry.status
+            : 'unread';
+        const pct = entry
+          ? Math.max(0, Math.min(100, Math.round(Number(entry.progress) || 0)))
+          : 0;
+
+        card.setAttribute('data-status', status);
+
+        const pill = card.querySelector('.card-status-pill');
+        if (pill) {
+          if (status === 'reading') {
+            pill.hidden = false;
+            pill.className = 'card-status-pill card-status-pill--reading';
+            pill.textContent = '在读 · ' + Math.max(1, pct) + '%';
+          } else if (status === 'read') {
+            pill.hidden = false;
+            pill.className = 'card-status-pill card-status-pill--read';
+            pill.textContent = '已读 ✓';
+          } else {
+            pill.hidden = true;
+            pill.className = 'card-status-pill';
+            pill.textContent = '';
+          }
+        }
+
+        const track = card.querySelector('.card-progress-track');
+        const fill = card.querySelector('.card-progress-fill');
+        if (track && fill) {
+          if (status === 'reading') {
+            track.hidden = false;
+            fill.style.width = Math.max(4, Math.min(99, pct)) + '%';
+          } else {
+            track.hidden = true;
+            fill.style.width = '0%';
+          }
+        }
+      });
+    }
+
+    function cardMatchesTopic(card, topic) {
+      if (topic === 'all') return true;
+      const topics = (card.getAttribute('data-topics') || '').split(',').filter(Boolean);
+      return topics.indexOf(topic) !== -1;
+    }
+
+    function updateStatusCounts() {
+      const counts = { all: 0, unread: 0, reading: 0, read: 0 };
+      document.querySelectorAll('.talk-card').forEach(function (card) {
+        if (!cardMatchesTopic(card, activeTopic)) return;
+        const st = card.getAttribute('data-status') || 'unread';
+        counts.all += 1;
+        if (Object.prototype.hasOwnProperty.call(counts, st)) {
+          counts[st] += 1;
+        } else {
+          counts.unread += 1;
+        }
+      });
+      Object.keys(counts).forEach(function (key) {
+        const el = document.querySelector('[data-status-count="' + key + '"]');
+        if (el) el.textContent = String(counts[key]);
+      });
+    }
+
+    function applyCatalogFilters() {
+      updateStatusCounts();
       let visible = 0;
       document.querySelectorAll('.talk-card').forEach(function (card) {
-        const tags = (card.getAttribute('data-tags') || '').split(',').filter(Boolean);
-        const show = activeTag === 'all' || tags.indexOf(activeTag) !== -1;
+        const st = card.getAttribute('data-status') || 'unread';
+        const show =
+          (activeStatus === 'all' || st === activeStatus) &&
+          cardMatchesTopic(card, activeTopic);
         card.classList.toggle('is-hidden', !show);
         if (show) visible += 1;
       });
@@ -53,15 +293,313 @@
       }
     }
 
-    filterChips.forEach(function (chip) {
-      chip.addEventListener('click', function () {
-        activeTag = chip.getAttribute('data-filter') || 'all';
-        filterChips.forEach(function (c) {
-          c.classList.toggle('is-active', c === chip);
+    refreshCatalogFilters = applyCatalogFilters;
+
+    statusTabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        activeStatus = tab.getAttribute('data-status-filter') || 'all';
+        statusTabs.forEach(function (t) {
+          const isAct = t === tab;
+          t.classList.toggle('is-active', isAct);
+          t.setAttribute('aria-pressed', isAct ? 'true' : 'false');
         });
-        applyTagFilter();
+        applyCatalogFilters();
       });
     });
+
+    topicChips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        activeTopic = chip.getAttribute('data-topic-filter') || 'all';
+        topicChips.forEach(function (c) {
+          const isAct = c === chip;
+          c.classList.toggle('is-active', isAct);
+          c.setAttribute('aria-pressed', isAct ? 'true' : 'false');
+        });
+        applyCatalogFilters();
+      });
+    });
+
+    async function syncIndexProgress() {
+      progressMap = await fetchProgressMap();
+      applyProgressToCards();
+      applyCatalogFilters();
+    }
+
+    syncIndexProgress();
+    window.addEventListener('pageshow', function (e) {
+      if (e.persisted) syncIndexProgress();
+    });
+  }
+
+  const pageKind = document.body.getAttribute('data-page') || '';
+  if (pageKind === 'reader' || pageKind === 'book-toc') {
+    const readToggleBtn = document.getElementById('read-status-toggle');
+    const readTimeNote = document.getElementById('read-time-note');
+    const bookSlug = document.body.getAttribute('data-book-slug') || '';
+    const chapterSlug = document.body.getAttribute('data-chapter-slug') || '';
+    const totalChapters = parseInt(document.body.getAttribute('data-total-chapters') || '0', 10) || 0;
+    const isBookChapter = pageKind === 'reader' && Boolean(bookSlug && chapterSlug);
+    const isBookToc = pageKind === 'book-toc';
+    const progressSlug = isBookChapter
+      ? bookSlug
+      : (document.body.getAttribute('data-slug') || '');
+
+    let currentStatus = 'unread';
+    let currentProgress = 0;
+    let savedSeconds = 0;
+    let pendingSeconds = 0;
+    let dirtyProgress = false;
+    let autoTrackPaused = false;
+    let activeSince =
+      pageKind === 'reader' && document.visibilityState === 'visible' ? Date.now() : null;
+    let scrollSaveTimer = null;
+    let scrollRaf = false;
+
+    function renderReadControls() {
+      if (readToggleBtn) {
+        const isRead = currentStatus === 'read';
+        readToggleBtn.classList.toggle('is-read', isRead);
+        readToggleBtn.setAttribute('aria-pressed', isRead ? 'true' : 'false');
+        if (isBookChapter) {
+          readToggleBtn.textContent = isRead ? '✓ 本章已读 · 标为未读' : '本章标为已读';
+        } else {
+          readToggleBtn.textContent = isRead ? '✓ 已读 · 标为未读' : '标为已读';
+        }
+      }
+      if (readTimeNote) {
+        const label = formatReadingMinutes(savedSeconds + pendingSeconds);
+        if (label) {
+          readTimeNote.textContent = label;
+          readTimeNote.hidden = false;
+        } else {
+          readTimeNote.textContent = '';
+          readTimeNote.hidden = true;
+        }
+      }
+    }
+
+    function renderBookTocChapters(entry) {
+      if (!isBookToc) return;
+      const chaptersMap =
+        entry && entry.chapters && typeof entry.chapters === 'object' ? entry.chapters : {};
+      const wholeBookRead = entry && entry.status === 'read';
+      document.querySelectorAll('.book-toc-item[data-chapter-slug]').forEach(function (item) {
+        const ch = item.getAttribute('data-chapter-slug') || '';
+        const badge = item.querySelector('.book-toc-status');
+        if (!badge) return;
+        const pct = Math.max(0, Math.min(100, Math.round(Number(chaptersMap[ch]) || 0)));
+        if (pct >= 90 || wholeBookRead) {
+          badge.hidden = false;
+          badge.className = 'book-toc-status book-toc-status--read';
+          badge.textContent = '已读 ✓';
+        } else if (pct >= 10) {
+          badge.hidden = false;
+          badge.className = 'book-toc-status book-toc-status--reading';
+          badge.textContent = pct + '%';
+        } else {
+          badge.hidden = true;
+          badge.className = 'book-toc-status';
+          badge.textContent = '';
+        }
+      });
+    }
+
+    function harvestActiveSeconds() {
+      if (pageKind !== 'reader' || activeSince === null) return;
+      const now = Date.now();
+      const elapsed = Math.floor((now - activeSince) / 1000);
+      if (elapsed > 0) {
+        pendingSeconds += elapsed;
+        activeSince += elapsed * 1000;
+      }
+    }
+
+    function computeScrollProgress() {
+      const article = document.querySelector('.editorial-article');
+      if (!article) return 0;
+      const rect = article.getBoundingClientRect();
+      const articleTop = rect.top + window.scrollY;
+      const articleHeight = article.offsetHeight;
+      const vh = window.innerHeight;
+      if (articleHeight <= vh) {
+        return window.scrollY > 0 ? 100 : 0;
+      }
+      const startY = Math.max(0, articleTop - 80);
+      const endY = Math.max(startY + 1, articleTop + articleHeight - vh);
+      const pct = Math.round(((window.scrollY - startY) / (endY - startY)) * 100);
+      return Math.max(0, Math.min(100, pct));
+    }
+
+    async function flushProgress(useKeepalive) {
+      if (!progressSlug) return;
+      harvestActiveSeconds();
+      if (!dirtyProgress && pendingSeconds <= 0) return;
+
+      const delta = pendingSeconds;
+      const payload = { read_seconds_delta: delta };
+      if (dirtyProgress) {
+        if (isBookChapter) {
+          payload.chapters = {};
+          payload.chapters[chapterSlug] = currentProgress;
+          if (totalChapters > 0) payload.total_chapters = totalChapters;
+        } else {
+          payload.progress = currentProgress;
+        }
+      }
+      pendingSeconds = 0;
+      dirtyProgress = false;
+
+      const res = await saveProgress(progressSlug, payload, { keepalive: Boolean(useKeepalive) });
+      if (res && typeof res.read_seconds === 'number') {
+        savedSeconds = res.read_seconds;
+        renderReadControls();
+      } else {
+        savedSeconds += delta;
+      }
+    }
+
+    function scheduleProgressFlush(delayMs) {
+      if (scrollSaveTimer) clearTimeout(scrollSaveTimer);
+      scrollSaveTimer = setTimeout(function () {
+        scrollSaveTimer = null;
+        flushProgress(false);
+      }, delayMs);
+    }
+
+    function handleReaderScroll() {
+      scrollRaf = false;
+      if (autoTrackPaused || window.scrollY <= 24) return;
+      const pct = computeScrollProgress();
+      if (pct <= currentProgress) return;
+      const prevStatus = currentStatus;
+      currentProgress = pct;
+      if (pct >= 90) {
+        currentStatus = 'read';
+      } else if (pct >= 10 && currentStatus !== 'read') {
+        currentStatus = 'reading';
+      }
+      dirtyProgress = true;
+      if (currentStatus !== prevStatus) {
+        renderReadControls();
+        scheduleProgressFlush(250);
+      } else {
+        scheduleProgressFlush(2000);
+      }
+    }
+
+    async function initReaderProgress() {
+      if (!progressSlug) return;
+      const map = await fetchProgressMap();
+      const entry = map[progressSlug] || {};
+      savedSeconds = Number(entry.read_seconds || 0);
+      if (isBookChapter) {
+        const chMap =
+          entry.chapters && typeof entry.chapters === 'object' ? entry.chapters : {};
+        currentProgress = Math.max(0, Math.min(100, Math.round(Number(chMap[chapterSlug]) || 0)));
+        currentStatus =
+          currentProgress >= 90 ? 'read' : currentProgress >= 10 ? 'reading' : 'unread';
+      } else {
+        currentProgress = Math.max(0, Math.min(100, Math.round(Number(entry.progress) || 0)));
+        currentStatus =
+          entry.status === 'read' || entry.status === 'reading' ? entry.status : 'unread';
+      }
+      renderReadControls();
+      renderBookTocChapters(entry);
+    }
+
+    if (readToggleBtn && progressSlug) {
+      readToggleBtn.addEventListener('click', async function () {
+        harvestActiveSeconds();
+        const markRead = currentStatus !== 'read';
+        const delta = pendingSeconds;
+        pendingSeconds = 0;
+        dirtyProgress = false;
+        if (scrollSaveTimer) {
+          clearTimeout(scrollSaveTimer);
+          scrollSaveTimer = null;
+        }
+
+        if (markRead) {
+          autoTrackPaused = false;
+          currentProgress = 100;
+          currentStatus = 'read';
+        } else {
+          autoTrackPaused = true;
+          currentProgress = 0;
+          currentStatus = 'unread';
+        }
+        renderReadControls();
+
+        let payload;
+        if (isBookChapter) {
+          payload = {
+            chapters: {},
+            total_chapters: totalChapters || undefined,
+            read_seconds_delta: delta,
+            force: true,
+          };
+          payload.chapters[chapterSlug] = currentProgress;
+        } else {
+          payload = {
+            status: currentStatus,
+            progress: currentProgress,
+            read_seconds_delta: delta,
+            force: true,
+          };
+          if (isBookToc && totalChapters > 0) {
+            payload.total_chapters = totalChapters;
+          }
+        }
+        const updated = await saveProgress(progressSlug, payload);
+        if (updated) {
+          if (typeof updated.read_seconds === 'number') {
+            savedSeconds = updated.read_seconds;
+          }
+          renderReadControls();
+          if (isBookToc) {
+            renderBookTocChapters(updated);
+          }
+        }
+      });
+    }
+
+    if (pageKind === 'reader' && progressSlug) {
+      window.addEventListener(
+        'scroll',
+        function () {
+          if (scrollRaf) return;
+          scrollRaf = true;
+          window.requestAnimationFrame(handleReaderScroll);
+        },
+        { passive: true }
+      );
+
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'hidden') {
+          harvestActiveSeconds();
+          flushProgress(true);
+          activeSince = null;
+        } else {
+          activeSince = Date.now();
+        }
+      });
+
+      window.addEventListener('pagehide', function () {
+        harvestActiveSeconds();
+        flushProgress(true);
+      });
+
+      setInterval(function () {
+        if (document.visibilityState !== 'visible') return;
+        harvestActiveSeconds();
+        renderReadControls();
+        if (pendingSeconds >= 10 || dirtyProgress) {
+          flushProgress(false);
+        }
+      }, 10000);
+    }
+
+    initReaderProgress();
   }
 
   const langBtns = Array.from(document.querySelectorAll('.lang-btn[data-lang-set]'));
@@ -198,9 +736,7 @@
           countBadge.textContent = data.remaining + ' 篇';
         }
         updateArchiveNavCount(data.archived_count);
-        if (catalogEmpty && document.querySelectorAll('.talk-card:not(.is-hidden)').length === 0) {
-          catalogEmpty.style.display = 'block';
-        }
+        refreshCatalogFilters();
       } catch (err) {
         btn.disabled = false;
         btn.textContent = origLabel;
