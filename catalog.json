@@ -273,11 +273,11 @@
     "topics": [
       "mind-growth"
     ],
-    "visual_kind": "张图解",
+    "visual_kind": "帧实拍",
     "slides": 10,
     "has_ai_guide": true,
     "page": "talks/peterson-sort-yourself.html",
-    "cover": "assets/peterson-sort-yourself/slide-01.svg"
+    "cover": "assets/peterson-sort-yourself/slide-01.webp"
   },
   {
     "slug": "orca-managing-agents",
@@ -468,11 +468,11 @@
     "topics": [
       "mind-growth"
     ],
-    "visual_kind": "张图解",
+    "visual_kind": "帧实拍",
     "slides": 8,
     "has_ai_guide": true,
     "page": "talks/naval-anxiety.html",
-    "cover": "assets/naval-anxiety/slide-01.svg"
+    "cover": "assets/naval-anxiety/slide-01.webp"
   },
   {
     "slug": "bbc-enough-sleep",

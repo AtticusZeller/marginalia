@@ -923,6 +923,51 @@
       el.style.visibility = prevVis;
     }
 
+    function positionSelectionPill(anchorRect) {
+      if (!anchorRect) return;
+      const margin = 12;
+      const topLimit = headerBottomOffset();
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const isTouchOrNarrow =
+        vw <= 780 ||
+        (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+      const gap = isTouchOrNarrow ? 12 : 10;
+      const prevVis = selPill.style.visibility;
+      selPill.style.visibility = 'hidden';
+      selPill.hidden = false;
+      const er = selPill.getBoundingClientRect();
+      let left = anchorRect.left + anchorRect.width / 2 - er.width / 2;
+      left = Math.max(margin, Math.min(vw - er.width - margin, left));
+      const overflowsBottom = anchorRect.bottom + er.height + 16 > vh;
+      let top = overflowsBottom
+        ? anchorRect.top - er.height - 10
+        : anchorRect.bottom + gap;
+      if (top < topLimit) {
+        top = overflowsBottom
+          ? topLimit
+          : Math.min(vh - er.height - margin, anchorRect.bottom + gap);
+      }
+      top = Math.max(margin, Math.min(vh - er.height - margin, top));
+
+      if (vw <= 780) {
+        const outlineBtn = document.getElementById('outline-toggle');
+        if (outlineBtn && !outlineBtn.hidden) {
+          const or = outlineBtn.getBoundingClientRect();
+          const pad = 8;
+          const overlapsX = left + er.width + pad > or.left && left < or.right + pad;
+          const overlapsY = top + er.height + pad > or.top && top < or.bottom + pad;
+          if (overlapsX && overlapsY) {
+            left = Math.max(margin, or.left - er.width - pad);
+          }
+        }
+      }
+
+      selPill.style.left = Math.round(left) + 'px';
+      selPill.style.top = Math.round(top) + 'px';
+      selPill.style.visibility = prevVis;
+    }
+
     function hidePill() {
       selPill.hidden = true;
       pendingSelection = null;
@@ -1003,7 +1048,7 @@
         return;
       }
       pendingSelection = ctx;
-      positionFloating(selPill, ctx.rect);
+      positionSelectionPill(ctx.rect);
     }
 
     function scheduleSelectionCheck(delayMs) {
@@ -1450,7 +1495,7 @@
         const ctx = getSelectionContext();
         if (ctx) {
           pendingSelection = ctx;
-          positionFloating(selPill, ctx.rect);
+          positionSelectionPill(ctx.rect);
         } else {
           hidePill();
         }
@@ -1462,7 +1507,7 @@
         const ctx = getSelectionContext();
         if (ctx) {
           pendingSelection = ctx;
-          positionFloating(selPill, ctx.rect);
+          positionSelectionPill(ctx.rect);
         } else {
           hidePill();
         }
