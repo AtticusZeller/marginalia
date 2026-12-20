@@ -559,9 +559,9 @@ code {
 }
 
 .article-header {
-  padding-bottom: 1.65rem;
+  padding-bottom: 1.35rem;
   border-bottom: 1px solid var(--rule);
-  margin-bottom: 1.75rem;
+  margin-bottom: 1.45rem;
 }
 
 .article-eyebrow {
@@ -669,8 +669,8 @@ code {
 
 /* AI Guide Editorial Callout */
 .ai-guide {
-  margin: 0 0 2.4rem;
-  padding: 1.25rem 1.4rem;
+  margin: 0 0 1.85rem;
+  padding: 1.15rem 1.35rem;
   background: var(--bg-raise);
   border: 1px solid var(--rule);
   border-left: 3px solid var(--accent);
@@ -740,32 +740,69 @@ code {
   flex-direction: column;
 }
 
-.entry {
+.chapter-group {
   display: grid;
-  grid-template-columns: minmax(320px, 44%) minmax(0, 1fr);
-  grid-template-rows: auto auto 1fr;
-  column-gap: clamp(1.75rem, 3vw, 2.75rem);
+  grid-template-columns: minmax(300px, 42%) minmax(0, 1fr);
+  column-gap: clamp(1.5rem, 2.8vw, 2.5rem);
   align-items: start;
-  padding: 2.1rem 0;
+  padding: 1.6rem 0;
   border-bottom: 1px solid var(--rule);
 }
 
-.entry:first-child {
-  padding-top: 0.2rem;
+.chapter-group:first-child {
+  padding-top: 0.25rem;
 }
 
-.entry:last-child {
+.chapter-group:last-child {
   border-bottom: 0;
+  padding-bottom: 0.4rem;
+}
+
+.chapter-media {
+  position: sticky;
+  top: 4.5rem;
+  align-self: start;
+  min-width: 0;
+}
+
+.chapter-entries {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.chapter-text-only {
+  max-width: 48rem;
+  padding: 1.4rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.chapter-text-only:first-child {
+  padding-top: 0.25rem;
+}
+
+.chapter-text-only:last-child {
+  border-bottom: 0;
+  padding-bottom: 0.4rem;
+}
+
+.entry {
+  min-width: 0;
+}
+
+.chapter-entries .entry + .entry,
+.chapter-text-only .entry + .entry {
+  margin-top: 1.35rem;
+  padding-top: 1.3rem;
+  border-top: 1px dashed var(--rule);
 }
 
 .entry-head {
-  grid-column: 2;
-  grid-row: 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.5rem;
   min-width: 0;
 }
 
@@ -841,23 +878,22 @@ code {
 }
 
 .entry-figure {
-  grid-column: 1;
-  grid-row: 1 / -1;
-  position: sticky;
-  top: 4.5rem;
   margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   min-width: 0;
 }
 
 .entry-prose {
-  grid-column: 2;
-  grid-row: 2;
   min-width: 0;
 }
 
 .shot {
-  display: block;
-  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
   padding: 0;
   border: 1px solid var(--rule);
   border-radius: 8px;
@@ -874,12 +910,15 @@ code {
 
 .shot img {
   display: block;
-  width: 100%;
+  width: auto;
+  max-width: 100%;
   height: auto;
+  max-height: 75vh;
+  object-fit: contain;
 }
 
 .entry-title {
-  margin: 0 0 0.7rem;
+  margin: 0 0 0.55rem;
   font-family: var(--serif);
   font-size: clamp(1.18rem, 1.08rem + 0.42vw, 1.42rem);
   font-weight: 600;
@@ -888,7 +927,7 @@ code {
 }
 
 .entry-title-en {
-  margin: 0 0 0.55rem;
+  margin: 0 0 0.42rem;
   font-family: var(--serif);
   font-size: 1.04rem;
   font-weight: 600;
@@ -897,7 +936,7 @@ code {
 }
 
 .prose p {
-  margin: 0 0 0.9rem;
+  margin: 0 0 0.76rem;
   overflow-wrap: anywhere;
 }
 
@@ -916,9 +955,7 @@ code {
 
 /* Paragraph Marginalia / Annotations */
 .annotations-slot {
-  grid-column: 2;
-  grid-row: 3;
-  margin-top: 1.05rem;
+  margin-top: 0.9rem;
   display: flex;
   flex-direction: column;
   gap: 0.65rem;
@@ -1044,8 +1081,8 @@ code {
 }
 
 .article-footer {
-  margin-top: 2.6rem;
-  padding-top: 1.5rem;
+  margin-top: 2rem;
+  padding-top: 1.35rem;
   border-top: 1px solid var(--rule);
   display: flex;
   align-items: center;
@@ -1081,8 +1118,11 @@ code {
 }
 
 .lb-stage img {
+  width: auto;
   max-width: 100%;
+  height: auto;
   max-height: 78vh;
+  object-fit: contain;
   border-radius: 6px;
   box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
 }
@@ -1188,18 +1228,24 @@ code {
 }
 
 @media (max-width: 780px) {
-  .entry {
+  .chapter-group {
     display: block;
-    padding: 1.65rem 0;
+    padding: 1.35rem 0;
+  }
+
+  .chapter-media {
+    position: static;
+    margin: 0 0 0.95rem;
+  }
+
+  .chapter-entries .entry + .entry,
+  .chapter-text-only .entry + .entry {
+    margin-top: 1.2rem;
+    padding-top: 1.15rem;
   }
 
   .entry-head {
-    margin-bottom: 0.8rem;
-  }
-
-  .entry-figure {
-    position: static;
-    margin: 0 0 1.15rem;
+    margin-bottom: 0.45rem;
   }
 }
 
