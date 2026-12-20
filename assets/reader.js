@@ -144,6 +144,98 @@
     });
   }
 
+  function updateArchiveNavCount(count) {
+    const link = document.getElementById('archive-link');
+    if (!link) return;
+    let badge = document.getElementById('archive-count');
+    if (typeof count === 'number' && count > 0) {
+      if (!badge) {
+        link.appendChild(document.createTextNode(' '));
+        badge = document.createElement('span');
+        badge.className = 'archive-count';
+        badge.id = 'archive-count';
+        link.appendChild(badge);
+      }
+      badge.textContent = String(count);
+    } else if (badge) {
+      badge.remove();
+    }
+  }
+
+  function updateArchivePageState(count) {
+    const pageCount = document.getElementById('archive-page-count');
+    if (pageCount && typeof count === 'number') {
+      pageCount.textContent = count + ' 篇';
+    }
+    const emptyEl = document.getElementById('archive-empty');
+    if (emptyEl && document.querySelectorAll('.archive-item').length === 0) {
+      emptyEl.style.display = 'block';
+    }
+  }
+
+  if (!isReadonly) {
+    document.addEventListener('click', async function (e) {
+      const btn = e.target.closest('.js-archive-item');
+      if (!btn || btn.disabled) return;
+      e.preventDefault();
+      const slug = btn.getAttribute('data-slug') || '';
+      if (!slug) return;
+      const origLabel = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = '归档中...';
+      try {
+        const resp = await fetch('/api/archive/' + encodeURIComponent(slug), {
+          method: 'POST',
+        });
+        const data = await resp.json().catch(function () { return {}; });
+        if (!resp.ok) {
+          throw new Error(data.error || '归档失败（HTTP ' + resp.status + '）');
+        }
+        const card = document.querySelector('.talk-card[data-slug="' + CSS.escape(slug) + '"]');
+        if (card) card.remove();
+        const countBadge = document.getElementById('talk-count');
+        if (countBadge && typeof data.remaining === 'number') {
+          countBadge.textContent = data.remaining + ' 篇';
+        }
+        updateArchiveNavCount(data.archived_count);
+        if (catalogEmpty && document.querySelectorAll('.talk-card:not(.is-hidden)').length === 0) {
+          catalogEmpty.style.display = 'block';
+        }
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = origLabel;
+        window.alert(err && err.message ? err.message : '无法连接本地服务');
+      }
+    });
+
+    document.addEventListener('click', async function (e) {
+      const btn = e.target.closest('.js-restore-item');
+      if (!btn || btn.disabled) return;
+      e.preventDefault();
+      const slug = btn.getAttribute('data-slug') || '';
+      if (!slug) return;
+      const origLabel = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = '还原中...';
+      try {
+        const resp = await fetch('/api/archive/' + encodeURIComponent(slug) + '/restore', {
+          method: 'POST',
+        });
+        const data = await resp.json().catch(function () { return {}; });
+        if (!resp.ok) {
+          throw new Error(data.error || '还原失败（HTTP ' + resp.status + '）');
+        }
+        const row = document.querySelector('.archive-item[data-slug="' + CSS.escape(slug) + '"]');
+        if (row) row.remove();
+        updateArchivePageState(data.archived_count);
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = origLabel;
+        window.alert(err && err.message ? err.message : '无法连接本地服务');
+      }
+    });
+  }
+
   const deleteModal = document.getElementById('delete-modal');
   const deleteBody = document.getElementById('delete-modal-body');
   const deleteError = document.getElementById('delete-modal-error');
@@ -153,15 +245,16 @@
   if (!isReadonly && deleteModal && deleteBody && deleteConfirm) {
     let pendingDelete = null;
 
-    function openDeleteModal(slug, title, redirect) {
-      pendingDelete = { slug: slug, title: title, redirect: redirect };
-      deleteBody.textContent = '确认删除《' + title + '》？删除后资料将移至回收站并立即更新目录。';
+    function openDeleteModal(slug, title) {
+      pendingDelete = { slug: slug, title: title };
+      deleteBody.textContent =
+        '确认永久删除《' + title + '》？删除后资料将移至回收站并从归档列表移除。';
       if (deleteError) {
         deleteError.hidden = true;
         deleteError.textContent = '';
       }
       deleteConfirm.disabled = false;
-      deleteConfirm.textContent = '确认删除';
+      deleteConfirm.textContent = '永久删除';
       deleteModal.hidden = false;
     }
 
@@ -171,13 +264,12 @@
     }
 
     document.addEventListener('click', function (e) {
-      const btn = e.target.closest('.js-delete-talk');
+      const btn = e.target.closest('.js-perm-delete-item');
       if (!btn) return;
       e.preventDefault();
       openDeleteModal(
         btn.getAttribute('data-slug') || '',
-        btn.getAttribute('data-title') || '',
-        btn.getAttribute('data-redirect') || ''
+        btn.getAttribute('data-title') || ''
       );
     });
 
@@ -200,7 +292,7 @@
       }
 
       try {
-        const resp = await fetch('/api/talks/' + encodeURIComponent(target.slug), {
+        const resp = await fetch('/api/archive/' + encodeURIComponent(target.slug), {
           method: 'DELETE',
         });
         const data = await resp.json().catch(function () { return {}; });
@@ -208,22 +300,14 @@
           throw new Error(data.error || '删除失败（HTTP ' + resp.status + '）');
         }
         closeDeleteModal();
-        if (target.redirect) {
-          window.location.href = target.redirect;
-          return;
-        }
-        const card = document.querySelector('.talk-card[data-slug="' + CSS.escape(target.slug) + '"]');
-        if (card) card.remove();
-        const countBadge = document.getElementById('talk-count');
-        if (countBadge && typeof data.remaining === 'number') {
-          countBadge.textContent = data.remaining + ' 篇';
-        }
-        if (catalogEmpty && document.querySelectorAll('.talk-card:not(.is-hidden)').length === 0) {
-          catalogEmpty.style.display = 'block';
-        }
+        const row = document.querySelector(
+          '.archive-item[data-slug="' + CSS.escape(target.slug) + '"]'
+        );
+        if (row) row.remove();
+        updateArchivePageState(data.archived_count);
       } catch (err) {
         deleteConfirm.disabled = false;
-        deleteConfirm.textContent = '确认删除';
+        deleteConfirm.textContent = '永久删除';
         if (deleteError) {
           deleteError.textContent = err && err.message ? err.message : '无法连接本地服务';
           deleteError.hidden = false;
@@ -606,7 +690,9 @@
       outlineToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
       if (open) {
         updateActiveOutline();
-        const activeLink = outlineDrawer.querySelector('.outline-link.is-active');
+        const activeLink =
+          outlineDrawer.querySelector('.outline-link.is-active') ||
+          outlineDrawer.querySelector('.outline-chapter-link.is-current');
         if (activeLink) activeLink.scrollIntoView({ block: 'nearest' });
       }
     }

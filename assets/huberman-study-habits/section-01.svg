@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" font-family="Noto Sans CJK SC, sans-serif">
+<title>问卷能看见关联</title>
+<rect x="0" y="0" width="960" height="500" rx="14" fill="#faf7ed"/>
+<text x="55" y="53" fill="#ae4d32" font-size="18" font-weight="700" text-anchor="start">01   /   ASSOCIATION</text>
+<text x="55" y="111" fill="#183e43" font-size="37" font-weight="700" text-anchor="start">问卷能看见关联</text>
+<path d="M55 401H905" stroke="#d7e9e1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="480" y="457" fill="#183e43" font-size="23" font-weight="500" text-anchor="middle">近 700 名医学生自报 ｜ 单靠问卷无法确认因果方向</text>
+<circle cx="220" cy="257" r="109" fill="#d7e9e1"/>
+<text x="220" y="249" fill="#183e43" font-size="31" font-weight="700" text-anchor="middle">学习习惯</text>
+<text x="220" y="291" fill="#247265" font-size="21" font-weight="500" text-anchor="middle">Study habits</text>
+<circle cx="740" cy="257" r="109" fill="#d7e9e1"/>
+<text x="740" y="249" fill="#183e43" font-size="31" font-weight="700" text-anchor="middle">学业表现</text>
+<text x="740" y="291" fill="#247265" font-size="21" font-weight="500" text-anchor="middle">Performance</text>
+<path d="M330 258H630" stroke="#ae4d32" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="421" y="226" width="118" height="62" rx="14" fill="#faf7ed"/>
+<text x="480" y="268" fill="#ae4d32" font-size="27" font-weight="500" text-anchor="middle">相关</text>
+</svg>

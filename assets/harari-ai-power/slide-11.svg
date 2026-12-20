@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Noto Sans CJK SC,Microsoft YaHei,system-ui,sans-serif" role="img">
+<title>买到设备，是否也买到了控制权？ · Who controls the off switch?</title>
+<rect x="0" y="0" width="960" height="540" rx="0" fill="#102139" stroke="none"/>
+<rect x="0" y="0" width="960" height="5" rx="0" fill="#85e2c8" stroke="none"/>
+<text x="46" y="48" text-anchor="start" fill="#85e2c8" font-size="17" font-weight="600">YUVAL NOAH HARARI    /    AI + POWER</text>
+<text x="914" y="48" text-anchor="end" fill="#85e2c8" font-size="17" font-weight="600">11    /    26:27</text>
+<text x="46" y="111" text-anchor="start" fill="#f1f5ef" font-size="39" font-weight="700">所有权与控制权</text>
+<text x="914" y="110" text-anchor="end" fill="#b3c6d7" font-size="21" font-weight="400">Ownership and control</text>
+<path d="M46 139H914 M46 447H914" stroke="#365168" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="152" y="219" text-anchor="middle" fill="#85e2c8" font-size="26" font-weight="600">一把剑</text>
+<text x="152" y="251" text-anchor="middle" fill="#b3c6d7" font-size="18" font-weight="400">A sword</text>
+<path d="M264 180v80" stroke="#85e2c8" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="300" y="163" width="270" height="114" rx="14" fill="#192f49" stroke="#365168"/>
+<text x="435" y="219" text-anchor="middle" fill="#f1f5ef" font-size="26" font-weight="600">交付给买方</text>
+<text x="435" y="251" text-anchor="middle" fill="#b3c6d7" font-size="18" font-weight="400">Delivered</text>
+<path d="M586 220H627m-10 -8l10 8 -10 8" stroke="#85e2c8" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="644" y="163" width="270" height="114" rx="14" fill="#192f49" stroke="#85e2c8"/>
+<text x="779" y="219" text-anchor="middle" fill="#85e2c8" font-size="26" font-weight="600">买方控制</text>
+<text x="779" y="251" text-anchor="middle" fill="#b3c6d7" font-size="18" font-weight="400">Buyer controls</text>
+<text x="152" y="364" text-anchor="middle" fill="#ffc777" font-size="26" font-weight="600">联网设备</text>
+<text x="152" y="396" text-anchor="middle" fill="#b3c6d7" font-size="18" font-weight="400">Networked device</text>
+<path d="M264 325v80" stroke="#ffc777" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="300" y="308" width="270" height="114" rx="14" fill="#192f49" stroke="#365168"/>
+<text x="435" y="364" text-anchor="middle" fill="#f1f5ef" font-size="26" font-weight="600">依赖远端服务</text>
+<text x="435" y="396" text-anchor="middle" fill="#b3c6d7" font-size="18" font-weight="400">Service needed</text>
+<path d="M586 365H627m-10 -8l10 8 -10 8" stroke="#85e2c8" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="644" y="308" width="270" height="114" rx="14" fill="#192f49" stroke="#ffc777"/>
+<text x="779" y="364" text-anchor="middle" fill="#ffc777" font-size="26" font-weight="600">可能被停用</text>
+<text x="779" y="396" text-anchor="middle" fill="#b3c6d7" font-size="18" font-weight="400">Access revocable</text>
+<text x="480" y="501" text-anchor="middle" fill="#f1f5ef" font-size="24" font-weight="500">供应方能否远程停止服务，取决于系统架构</text>
+</svg>

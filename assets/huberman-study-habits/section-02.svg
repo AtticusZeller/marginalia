@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" font-family="Noto Sans CJK SC, sans-serif">
+<title>把学习拆成几段</title>
+<rect x="0" y="0" width="960" height="500" rx="14" fill="#faf7ed"/>
+<text x="55" y="53" fill="#ae4d32" font-size="18" font-weight="700" text-anchor="start">02   /   SCHEDULING</text>
+<text x="55" y="111" fill="#183e43" font-size="37" font-weight="700" text-anchor="start">把学习拆成几段</text>
+<path d="M55 401H905" stroke="#d7e9e1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="480" y="457" fill="#183e43" font-size="23" font-weight="500" text-anchor="middle">受访高分学生的常见安排：每天共 3–4 小时，每周至少 5 天</text>
+<text x="106" y="221" fill="#183e43" font-size="25" font-weight="500" text-anchor="middle">2 段</text>
+<rect x="205.0" y="180" width="265.0" height="66" rx="14" fill="#247265"/>
+<text x="337.5" y="222" fill="#faf7ed" font-size="23" font-weight="500" text-anchor="middle">学习</text>
+<text x="501.0" y="220" fill="#ae4d32" font-size="18" font-weight="500" text-anchor="middle">休息</text>
+<rect x="532.0" y="180" width="265.0" height="66" rx="14" fill="#247265"/>
+<text x="664.5" y="222" fill="#faf7ed" font-size="23" font-weight="500" text-anchor="middle">学习</text>
+<text x="106" y="327" fill="#183e43" font-size="25" font-weight="500" text-anchor="middle">3 段</text>
+<rect x="205.0" y="286" width="176.66666666666666" height="66" rx="14" fill="#247265"/>
+<text x="293.3333333333333" y="328" fill="#faf7ed" font-size="23" font-weight="500" text-anchor="middle">学习</text>
+<text x="412.66666666666663" y="326" fill="#ae4d32" font-size="18" font-weight="500" text-anchor="middle">休息</text>
+<rect x="443.66666666666663" y="286" width="176.66666666666666" height="66" rx="14" fill="#247265"/>
+<text x="532.0" y="328" fill="#faf7ed" font-size="23" font-weight="500" text-anchor="middle">学习</text>
+<text x="651.3333333333333" y="326" fill="#ae4d32" font-size="18" font-weight="500" text-anchor="middle">休息</text>
+<rect x="682.3333333333333" y="286" width="176.66666666666666" height="66" rx="14" fill="#247265"/>
+<text x="770.6666666666666" y="328" fill="#faf7ed" font-size="23" font-weight="500" text-anchor="middle">学习</text>
+</svg>

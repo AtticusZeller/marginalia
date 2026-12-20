@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 630" width="1000" height="630" role="img">
+<title>把偏好和熟练程度分开看</title>
+<rect width="1000" height="630" rx="18" fill="#faf7ef"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<text x="60" y="87" fill="#233b3b" font-size="45" text-anchor="start">把偏好和熟练程度分开看</text>
+<path d="M60 125H940M60 522H940" stroke="#c4cec5" stroke-width="2"/>
+<circle cx="201" cy="266" r="95" stroke="#147466" stroke-width="4" fill="#faf7ef"/><text x="201" y="260" fill="#147466" font-size="33" text-anchor="middle">喜欢</text><text x="201" y="305" fill="#147466" font-size="22" text-anchor="middle">YUM</text><circle cx="500" cy="266" r="95" stroke="#546c68" stroke-width="4" fill="#faf7ef"/><text x="500" y="260" fill="#546c68" font-size="33" text-anchor="middle">没感觉</text><text x="500" y="305" fill="#546c68" font-size="22" text-anchor="middle">MEH</text><circle cx="799" cy="266" r="95" stroke="#b9512a" stroke-width="4" fill="#faf7ef"/><text x="799" y="260" fill="#b9512a" font-size="33" text-anchor="middle">不喜欢</text><text x="799" y="305" fill="#b9512a" font-size="22" text-anchor="middle">YUCK</text><path d="M170 405H830" fill="none" stroke="#bdcfc8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="500" y="474" fill="#233b3b" font-size="42" text-anchor="middle">做起来很难   ≠   我不喜欢</text>
+<text x="60" y="575" fill="#147466" font-size="30" text-anchor="start">先弄清楚：我厌恶它，还是还没学会？</text><text x="940" y="571" fill="#546c68" font-size="20" text-anchor="end">HUBERMAN  /  Q&amp;A</text>
+</g></svg>

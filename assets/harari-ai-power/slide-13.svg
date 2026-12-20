@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Noto Sans CJK SC,Microsoft YaHei,system-ui,sans-serif" role="img">
+<title>知道的事越来越多，生活却越来越难懂 · More knowledge, less understanding?</title>
+<rect x="0" y="0" width="960" height="540" rx="0" fill="#102139" stroke="none"/>
+<rect x="0" y="0" width="960" height="5" rx="0" fill="#85e2c8" stroke="none"/>
+<text x="46" y="48" text-anchor="start" fill="#85e2c8" font-size="17" font-weight="600">YUVAL NOAH HARARI    /    AI + POWER</text>
+<text x="914" y="48" text-anchor="end" fill="#85e2c8" font-size="17" font-weight="600">13    /    32:35</text>
+<text x="46" y="111" text-anchor="start" fill="#f1f5ef" font-size="39" font-weight="700">知识的悖论</text>
+<text x="914" y="110" text-anchor="end" fill="#b3c6d7" font-size="21" font-weight="400">A paradox of knowledge</text>
+<path d="M46 139H914 M46 447H914" stroke="#365168" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="44" y="228" width="248" height="138" rx="14" fill="#192f49" stroke="#365168"/>
+<text x="168" y="296" text-anchor="middle" fill="#f1f5ef" font-size="26" font-weight="600">新发现</text>
+<text x="168" y="328" text-anchor="middle" fill="#b3c6d7" font-size="18" font-weight="400">Discoveries</text>
+<text x="168" y="207" text-anchor="middle" fill="#b3c6d7" font-size="18" font-weight="400">01</text>
+<path d="M303 297H345m-10 -8l10 8 -10 8" stroke="#85e2c8" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="356" y="228" width="248" height="138" rx="14" fill="#192f49" stroke="#85e2c8"/>
+<text x="480" y="296" text-anchor="middle" fill="#85e2c8" font-size="26" font-weight="600">更复杂的系统</text>
+<text x="480" y="328" text-anchor="middle" fill="#b3c6d7" font-size="18" font-weight="400">Complex systems</text>
+<text x="480" y="207" text-anchor="middle" fill="#b3c6d7" font-size="18" font-weight="400">02</text>
+<path d="M615 297H657m-10 -8l10 8 -10 8" stroke="#85e2c8" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="668" y="228" width="248" height="138" rx="14" fill="#192f49" stroke="#ffc777"/>
+<text x="792" y="296" text-anchor="middle" fill="#ffc777" font-size="26" font-weight="600">更难看清全局</text>
+<text x="792" y="328" text-anchor="middle" fill="#b3c6d7" font-size="18" font-weight="400">Less visibility</text>
+<text x="792" y="207" text-anchor="middle" fill="#b3c6d7" font-size="18" font-weight="400">03</text>
+<text x="480" y="501" text-anchor="middle" fill="#f1f5ef" font-size="24" font-weight="500">知道更多事实，是否就更了解自己的处境？</text>
+</svg>

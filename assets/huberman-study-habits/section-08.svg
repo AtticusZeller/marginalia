@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" font-family="Noto Sans CJK SC, sans-serif">
+<title>先回忆，再核对</title>
+<rect x="0" y="0" width="960" height="500" rx="14" fill="#faf7ed"/>
+<text x="55" y="53" fill="#ae4d32" font-size="18" font-weight="700" text-anchor="start">08   /   RETRIEVAL</text>
+<text x="55" y="111" fill="#183e43" font-size="37" font-weight="700" text-anchor="start">先回忆，再核对</text>
+<path d="M55 401H905" stroke="#d7e9e1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="480" y="457" fill="#183e43" font-size="23" font-weight="500" text-anchor="middle">试着说出三种学习习惯，再回到材料中检查遗漏</text>
+<rect x="68" y="197" width="224" height="135" rx="14" fill="#d7e9e1"/>
+<text x="180" y="258" fill="#183e43" font-size="30" font-weight="700" text-anchor="middle">合上材料</text>
+<text x="180" y="297" fill="#247265" font-size="20" font-weight="500" text-anchor="middle">Close the book</text>
+<path d="M304 264h50m-13 -12l13 12 -13 12" stroke="#ae4d32" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="368" y="197" width="224" height="135" rx="14" fill="#d7e9e1"/>
+<text x="480" y="258" fill="#183e43" font-size="30" font-weight="700" text-anchor="middle">回忆三点</text>
+<text x="480" y="297" fill="#247265" font-size="20" font-weight="500" text-anchor="middle">Recall three</text>
+<path d="M604 264h50m-13 -12l13 12 -13 12" stroke="#ae4d32" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="668" y="197" width="224" height="135" rx="14" fill="#183e43"/>
+<text x="780" y="258" fill="#faf7ed" font-size="30" font-weight="700" text-anchor="middle">核对遗漏</text>
+<text x="780" y="297" fill="#d7e9e1" font-size="20" font-weight="500" text-anchor="middle">Check</text>
+<path d="M780 333V365H480V341m-9 9 9 -9 9 9" stroke="#ae4d32" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>

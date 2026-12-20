@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" font-family="Noto Sans CJK SC, sans-serif">
+<title>同一时段，反复练习</title>
+<rect x="0" y="0" width="960" height="500" rx="14" fill="#faf7ed"/>
+<text x="55" y="53" fill="#ae4d32" font-size="18" font-weight="700" text-anchor="start">05   /   ROUTINE</text>
+<text x="55" y="111" fill="#183e43" font-size="37" font-weight="700" text-anchor="start">同一时段，反复练习</text>
+<path d="M55 401H905" stroke="#d7e9e1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="480" y="457" fill="#183e43" font-size="23" font-weight="500" text-anchor="middle">允许两三天适应；每次走神，都把注意力拉回来</text>
+<text x="123" y="202" fill="#183e43" font-size="22" font-weight="500" text-anchor="middle">第 1 天</text>
+<path d="M220 193H860" stroke="#d7e9e1" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="288" y="170" width="142" height="46" rx="14" fill="#247265"/>
+<text x="359" y="201" fill="#faf7ed" font-size="20" font-weight="500" text-anchor="middle">专注</text>
+<rect x="636" y="170" width="142" height="46" rx="14" fill="#247265"/>
+<text x="707" y="201" fill="#faf7ed" font-size="20" font-weight="500" text-anchor="middle">专注</text>
+<text x="123" y="278" fill="#183e43" font-size="22" font-weight="500" text-anchor="middle">第 2 天</text>
+<path d="M220 269H860" stroke="#d7e9e1" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="288" y="246" width="142" height="46" rx="14" fill="#247265"/>
+<text x="359" y="277" fill="#faf7ed" font-size="20" font-weight="500" text-anchor="middle">专注</text>
+<rect x="636" y="246" width="142" height="46" rx="14" fill="#247265"/>
+<text x="707" y="277" fill="#faf7ed" font-size="20" font-weight="500" text-anchor="middle">专注</text>
+<text x="123" y="354" fill="#183e43" font-size="22" font-weight="500" text-anchor="middle">第 3 天</text>
+<path d="M220 345H860" stroke="#d7e9e1" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="288" y="322" width="142" height="46" rx="14" fill="#247265"/>
+<text x="359" y="353" fill="#faf7ed" font-size="20" font-weight="500" text-anchor="middle">专注</text>
+<rect x="636" y="322" width="142" height="46" rx="14" fill="#247265"/>
+<text x="707" y="353" fill="#faf7ed" font-size="20" font-weight="500" text-anchor="middle">专注</text>
+</svg>

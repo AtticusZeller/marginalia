@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Noto Sans CJK SC,Microsoft YaHei,system-ui,sans-serif" role="img">
+<title>印刷机不会决定明天印什么 · A press cannot choose its next book</title>
+<rect x="0" y="0" width="960" height="540" rx="0" fill="#102139" stroke="none"/>
+<rect x="0" y="0" width="960" height="5" rx="0" fill="#85e2c8" stroke="none"/>
+<text x="46" y="48" text-anchor="start" fill="#85e2c8" font-size="17" font-weight="600">YUVAL NOAH HARARI    /    AI + POWER</text>
+<text x="914" y="48" text-anchor="end" fill="#85e2c8" font-size="17" font-weight="600">05    /    8:30</text>
+<text x="46" y="111" text-anchor="start" fill="#f1f5ef" font-size="39" font-weight="700">从复制到决策</text>
+<text x="914" y="110" text-anchor="end" fill="#b3c6d7" font-size="21" font-weight="400">Tools and agents</text>
+<path d="M46 139H914 M46 447H914" stroke="#365168" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="152" y="219" text-anchor="middle" fill="#85e2c8" font-size="26" font-weight="600">印刷机</text>
+<text x="152" y="251" text-anchor="middle" fill="#b3c6d7" font-size="18" font-weight="400">Printing press</text>
+<path d="M264 180v80" stroke="#85e2c8" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="300" y="163" width="270" height="114" rx="14" fill="#192f49" stroke="#365168"/>
+<text x="435" y="219" text-anchor="middle" fill="#f1f5ef" font-size="26" font-weight="600">人来选书</text>
+<text x="435" y="251" text-anchor="middle" fill="#b3c6d7" font-size="18" font-weight="400">Human chooses</text>
+<path d="M586 220H627m-10 -8l10 8 -10 8" stroke="#85e2c8" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="644" y="163" width="270" height="114" rx="14" fill="#192f49" stroke="#85e2c8"/>
+<text x="779" y="219" text-anchor="middle" fill="#85e2c8" font-size="26" font-weight="600">机器复制</text>
+<text x="779" y="251" text-anchor="middle" fill="#b3c6d7" font-size="18" font-weight="400">Press copies</text>
+<text x="152" y="364" text-anchor="middle" fill="#ffc777" font-size="26" font-weight="600">智能体</text>
+<text x="152" y="396" text-anchor="middle" fill="#b3c6d7" font-size="18" font-weight="400">Agent</text>
+<path d="M264 325v80" stroke="#ffc777" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="300" y="308" width="270" height="114" rx="14" fill="#192f49" stroke="#365168"/>
+<text x="435" y="364" text-anchor="middle" fill="#f1f5ef" font-size="26" font-weight="600">自主选择</text>
+<text x="435" y="396" text-anchor="middle" fill="#b3c6d7" font-size="18" font-weight="400">Can choose</text>
+<path d="M586 365H627m-10 -8l10 8 -10 8" stroke="#85e2c8" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="644" y="308" width="270" height="114" rx="14" fill="#192f49" stroke="#ffc777"/>
+<text x="779" y="364" text-anchor="middle" fill="#ffc777" font-size="26" font-weight="600">提出新想法</text>
+<text x="779" y="396" text-anchor="middle" fill="#b3c6d7" font-size="18" font-weight="400">Can invent</text>
+<text x="480" y="501" text-anchor="middle" fill="#f1f5ef" font-size="24" font-weight="500">区别在于谁决定下一步做什么</text>
+</svg>

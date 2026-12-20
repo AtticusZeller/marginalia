@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" font-family="Noto Sans CJK SC, sans-serif">
+<title>兴趣不足时，什么能让人继续？</title>
+<rect x="0" y="0" width="960" height="500" rx="14" fill="#faf7ed"/>
+<text x="55" y="53" fill="#ae4d32" font-size="18" font-weight="700" text-anchor="start">07   /   EFFORT</text>
+<text x="55" y="111" fill="#183e43" font-size="37" font-weight="700" text-anchor="start">兴趣不足时，什么能让人继续？</text>
+<path d="M55 401H905" stroke="#d7e9e1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="480" y="457" fill="#183e43" font-size="23" font-weight="500" text-anchor="middle">无论从哪里获得动力，学习都需要主动投入</text>
+<rect x="85" y="164" width="292" height="88" rx="14" fill="#d7e9e1"/>
+<text x="231" y="201" fill="#183e43" font-size="25" font-weight="500" text-anchor="middle">对内容好奇</text>
+<text x="231" y="233" fill="#247265" font-size="20" font-weight="500" text-anchor="middle">Curiosity</text>
+<rect x="85" y="287" width="292" height="88" rx="14" fill="#d7e9e1"/>
+<text x="231" y="324" fill="#183e43" font-size="25" font-weight="500" text-anchor="middle">有长远目标</text>
+<text x="231" y="356" fill="#247265" font-size="20" font-weight="500" text-anchor="middle">Ambition</text>
+<path d="M377 208C480 208 458 269 585 269M377 331C480 331 458 269 585 269M570 254L585 269 570 284" stroke="#ae4d32" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="603" y="202" width="250" height="134" rx="14" fill="#183e43"/>
+<text x="728" y="260" fill="#faf7ed" font-size="30" font-weight="500" text-anchor="middle">投入练习</text>
+<text x="728" y="302" fill="#d7e9e1" font-size="22" font-weight="500" text-anchor="middle">Practice</text>
+</svg>

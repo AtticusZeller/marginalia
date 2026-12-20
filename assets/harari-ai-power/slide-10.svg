@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Noto Sans CJK SC,Microsoft YaHei,system-ui,sans-serif" role="img">
+<title>田地搬不走，数据和代码却能集中 · Land stays put. Code can move.</title>
+<rect x="0" y="0" width="960" height="540" rx="0" fill="#102139" stroke="none"/>
+<rect x="0" y="0" width="960" height="5" rx="0" fill="#85e2c8" stroke="none"/>
+<text x="46" y="48" text-anchor="start" fill="#85e2c8" font-size="17" font-weight="600">YUVAL NOAH HARARI    /    AI + POWER</text>
+<text x="914" y="48" text-anchor="end" fill="#85e2c8" font-size="17" font-weight="600">10    /    21:56</text>
+<text x="46" y="111" text-anchor="start" fill="#f1f5ef" font-size="39" font-weight="700">资源能搬多远？</text>
+<text x="914" y="110" text-anchor="end" fill="#b3c6d7" font-size="21" font-weight="400">Concentrating power</text>
+<path d="M46 139H914 M46 447H914" stroke="#365168" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="152" y="219" text-anchor="middle" fill="#85e2c8" font-size="26" font-weight="600">土地与资源</text>
+<text x="152" y="251" text-anchor="middle" fill="#b3c6d7" font-size="18" font-weight="400">Physical assets</text>
+<path d="M264 180v80" stroke="#85e2c8" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="300" y="163" width="270" height="114" rx="14" fill="#192f49" stroke="#365168"/>
+<text x="435" y="219" text-anchor="middle" fill="#f1f5ef" font-size="26" font-weight="600">麦田、油田</text>
+<text x="435" y="251" text-anchor="middle" fill="#b3c6d7" font-size="18" font-weight="400">Fields, oil wells</text>
+<path d="M586 220H627m-10 -8l10 8 -10 8" stroke="#85e2c8" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="644" y="163" width="270" height="114" rx="14" fill="#192f49" stroke="#85e2c8"/>
+<text x="779" y="219" text-anchor="middle" fill="#85e2c8" font-size="26" font-weight="600">留在原地</text>
+<text x="779" y="251" text-anchor="middle" fill="#b3c6d7" font-size="18" font-weight="400">Bound to place</text>
+<text x="152" y="364" text-anchor="middle" fill="#ffc777" font-size="26" font-weight="600">数字资源</text>
+<text x="152" y="396" text-anchor="middle" fill="#b3c6d7" font-size="18" font-weight="400">Digital assets</text>
+<path d="M264 325v80" stroke="#ffc777" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="300" y="308" width="270" height="114" rx="14" fill="#192f49" stroke="#365168"/>
+<text x="435" y="364" text-anchor="middle" fill="#f1f5ef" font-size="26" font-weight="600">信息、代码</text>
+<text x="435" y="396" text-anchor="middle" fill="#b3c6d7" font-size="18" font-weight="400">Data, code</text>
+<path d="M586 365H627m-10 -8l10 8 -10 8" stroke="#85e2c8" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="644" y="308" width="270" height="114" rx="14" fill="#192f49" stroke="#ffc777"/>
+<text x="779" y="364" text-anchor="middle" fill="#ffc777" font-size="26" font-weight="600">可跨境集中</text>
+<text x="779" y="396" text-anchor="middle" fill="#b3c6d7" font-size="18" font-weight="400">Can centralise</text>
+<text x="480" y="501" text-anchor="middle" fill="#f1f5ef" font-size="24" font-weight="500">权力能集中到什么程度，取决于什么可以移动</text>
+</svg>

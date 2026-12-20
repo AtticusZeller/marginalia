@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" font-family="Noto Sans CJK SC, sans-serif">
+<title>今天的行动，长远的目标</title>
+<rect x="0" y="0" width="960" height="500" rx="14" fill="#faf7ed"/>
+<text x="55" y="53" fill="#ae4d32" font-size="18" font-weight="700" text-anchor="start">06   /   MOTIVATION</text>
+<text x="55" y="111" fill="#183e43" font-size="37" font-weight="700" text-anchor="start">今天的行动，长远的目标</text>
+<path d="M55 401H905" stroke="#d7e9e1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="480" y="457" fill="#183e43" font-size="23" font-weight="500" text-anchor="middle">从一小段具体材料，想到自己和家人今后的生活</text>
+<rect x="68" y="197" width="224" height="135" rx="14" fill="#d7e9e1"/>
+<text x="180" y="258" fill="#183e43" font-size="30" font-weight="700" text-anchor="middle">今天的一节课</text>
+<text x="180" y="297" fill="#247265" font-size="20" font-weight="500" text-anchor="middle">Today</text>
+<path d="M304 264h50m-13 -12l13 12 -13 12" stroke="#ae4d32" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="368" y="197" width="224" height="135" rx="14" fill="#d7e9e1"/>
+<text x="480" y="258" fill="#183e43" font-size="30" font-weight="700" text-anchor="middle">完成学业</text>
+<text x="480" y="297" fill="#247265" font-size="20" font-weight="500" text-anchor="middle">Graduation</text>
+<path d="M604 264h50m-13 -12l13 12 -13 12" stroke="#ae4d32" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="668" y="197" width="224" height="135" rx="14" fill="#183e43"/>
+<text x="780" y="258" fill="#faf7ed" font-size="30" font-weight="700" text-anchor="middle">想过的生活</text>
+<text x="780" y="297" fill="#d7e9e1" font-size="20" font-weight="500" text-anchor="middle">Long-term aim</text>
+</svg>
