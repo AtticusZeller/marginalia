@@ -1223,17 +1223,6 @@ html[data-theme="dark"] .ann-sel-pill {
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
 }
 
-.ann-sel-divider {
-  width: 1px;
-  height: 0.95em;
-  background: rgba(255, 255, 255, 0.24);
-  flex: 0 0 auto;
-}
-
-html[data-theme="dark"] .ann-sel-divider {
-  background: var(--rule);
-}
-
 html[data-theme="dark"] .ann-sel-btn:hover {
   background: var(--active);
 }

@@ -924,24 +924,15 @@
     const selPill = document.createElement('div');
     selPill.className = 'ann-sel-pill';
     selPill.setAttribute('role', 'toolbar');
-    selPill.setAttribute('aria-label', '选中高亮或批注');
+    selPill.setAttribute('aria-label', '选中批注');
     selPill.hidden = true;
-
-    const highlightBtn = document.createElement('button');
-    highlightBtn.type = 'button';
-    highlightBtn.className = 'ann-sel-btn';
-    highlightBtn.textContent = '高亮';
-
-    const selDivider = document.createElement('span');
-    selDivider.className = 'ann-sel-divider';
-    selDivider.setAttribute('aria-hidden', 'true');
 
     const selBtn = document.createElement('button');
     selBtn.type = 'button';
     selBtn.className = 'ann-sel-btn';
     selBtn.textContent = '批注';
 
-    selPill.append(highlightBtn, selDivider, selBtn);
+    selPill.appendChild(selBtn);
     document.body.appendChild(selPill);
 
     const popover = document.createElement('div');
@@ -1266,7 +1257,7 @@
       const noteArea = document.createElement('textarea');
       noteArea.className = 'ann-textarea';
       noteArea.name = 'note';
-      noteArea.placeholder = hasQuote ? '写下批注（可留空，仅保存高亮）...' : '写下你的批注...';
+      noteArea.placeholder = hasQuote ? '写下批注（可留空直接保存）…' : '写下你的批注…';
       noteArea.required = !hasQuote;
 
       const errEl = document.createElement('p');
@@ -1386,7 +1377,7 @@
       const delBtn = document.createElement('button');
       delBtn.type = 'button';
       delBtn.className = 'ann-action-btn is-danger';
-      delBtn.textContent = isHighlightOnly ? '移除高亮' : '删除';
+      delBtn.textContent = '删除';
       delBtn.addEventListener('click', async function () {
         delBtn.disabled = true;
         try {
@@ -1435,7 +1426,7 @@
       const noteArea = document.createElement('textarea');
       noteArea.className = 'ann-textarea';
       noteArea.value = ann.note || '';
-      noteArea.placeholder = hasQuote ? '写下批注（清空保存即仅保留高亮）...' : '写下你的批注...';
+      noteArea.placeholder = hasQuote ? '写下批注（可留空直接保存）…' : '写下你的批注…';
       noteArea.required = !hasQuote;
 
       const errEl = document.createElement('p');
@@ -1511,49 +1502,6 @@
       noteArea.focus();
       noteArea.setSelectionRange(noteArea.value.length, noteArea.value.length);
     }
-
-    highlightBtn.addEventListener('mousedown', function (e) {
-      e.preventDefault();
-    });
-
-    highlightBtn.addEventListener('click', async function () {
-      const ctx = pendingSelection || getSelectionContext();
-      const quote = ctx && ctx.quote ? ctx.quote.trim() : '';
-      if (!ctx || !quote) {
-        hidePill();
-        return;
-      }
-      highlightBtn.disabled = true;
-      try {
-        const resp = await fetch('/api/annotations/' + encodeURIComponent(talkSlug), {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            block_id: ctx.blockId,
-            quote: quote,
-            note: '',
-          }),
-        });
-        const data = await resp.json().catch(function () { return {}; });
-        if (!resp.ok || !data.annotation) {
-          throw new Error(data.error || '高亮保存失败（HTTP ' + resp.status + '）');
-        }
-        annotations.push(data.annotation);
-        renderHighlights();
-        hidePill();
-        const sel = window.getSelection ? window.getSelection() : null;
-        if (sel) sel.removeAllRanges();
-      } catch (err) {
-        openComposer(ctx);
-        const errEl = popover.querySelector('.ann-error');
-        if (errEl) {
-          errEl.textContent = err && err.message ? err.message : '无法连接本地服务';
-          errEl.hidden = false;
-        }
-      } finally {
-        highlightBtn.disabled = false;
-      }
-    });
 
     selBtn.addEventListener('mousedown', function (e) {
       e.preventDefault();
