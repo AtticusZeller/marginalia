@@ -12,9 +12,6 @@
   --danger: #9b362b;
   --danger-bg: rgba(155, 54, 43, 0.08);
   --active: #e8dac9;
-  --ann-mark-bg: rgba(212, 160, 76, 0.28);
-  --ann-mark-bg-hover: rgba(212, 160, 76, 0.44);
-  --ann-mark-underline: rgba(168, 108, 42, 0.5);
   --serif: "Source Serif 4", "Noto Serif SC", "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif;
   --sans: "Inter", "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", ui-sans-serif, system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -36,9 +33,6 @@ html[data-theme="dark"] {
   --danger: #e2786c;
   --danger-bg: rgba(226, 120, 108, 0.14);
   --active: #3a3129;
-  --ann-mark-bg: rgba(212, 160, 100, 0.24);
-  --ann-mark-bg-hover: rgba(212, 160, 100, 0.38);
-  --ann-mark-underline: rgba(212, 160, 124, 0.55);
 }
 
 html[data-lang="zh"] .lang-en {
@@ -1134,23 +1128,30 @@ html[data-theme="dark"] #theme-toggle .icon-sun {
 
 /* Selection-based Marginalia / Annotations */
 .ann-mark {
-  background: var(--ann-mark-bg);
+  background: transparent;
   color: inherit;
-  border-bottom: 1.5px solid var(--ann-mark-underline);
   border-radius: 2px;
-  padding: 0.04em 0.02em;
+  padding: 0.02em 0;
   cursor: pointer;
-  transition: background-color 0.15s, border-color 0.15s;
+  text-decoration-line: underline;
+  text-decoration-style: solid;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1.75px;
+  text-underline-offset: 0.24em;
+  text-decoration-skip-ink: auto;
+  transition: background-color 0.15s, text-decoration-color 0.15s;
 }
 
 .ann-mark.is-highlight-only {
-  border-bottom-color: transparent;
+  text-decoration-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  text-decoration-thickness: 1.5px;
 }
 
 .ann-mark:hover,
+.ann-mark:focus-visible,
 .ann-mark.is-active {
-  background: var(--ann-mark-bg-hover);
-  border-bottom-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  text-decoration-color: var(--accent);
 }
 
 .ann-legacy-dot {
