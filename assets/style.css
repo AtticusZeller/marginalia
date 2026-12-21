@@ -142,6 +142,38 @@ code {
   border-color: var(--accent);
 }
 
+.btn-icon {
+  width: 2.05rem;
+  height: 2.05rem;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.btn-icon svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+
+#theme-toggle .icon-sun,
+html[data-theme="dark"] #theme-toggle .icon-moon {
+  display: none;
+}
+
+html[data-theme="dark"] #theme-toggle .icon-sun {
+  display: block;
+}
+
+#copy-ai-link .icon-check,
+#copy-ai-link.is-copied .icon-share {
+  display: none;
+}
+
+#copy-ai-link.is-copied .icon-check {
+  display: block;
+  color: var(--accent);
+}
+
 .btn-primary {
   display: inline-flex;
   align-items: center;
@@ -1823,6 +1855,12 @@ html[data-theme="dark"] .outline-drawer {
     min-height: 2.05rem;
     padding: 0.3rem 0.5rem;
     font-size: 0.74rem;
+  }
+
+  .btn-icon {
+    width: 2.05rem;
+    height: 2.05rem;
+    padding: 0;
   }
 
   .article-footer {

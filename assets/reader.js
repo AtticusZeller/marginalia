@@ -12,7 +12,9 @@
       root.removeAttribute('data-theme');
     }
     if (themeBtn) {
-      themeBtn.textContent = mode === 'dark' ? '浅色模式' : '深色模式';
+      const label = mode === 'dark' ? '切换浅色模式' : '切换深色模式';
+      themeBtn.setAttribute('aria-label', label);
+      themeBtn.setAttribute('title', label);
     }
     if (persist) {
       try {
@@ -31,6 +33,63 @@
     themeBtn.addEventListener('click', function () {
       const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       applyTheme(next, true);
+    });
+  }
+
+  const copyAiLinkBtn = document.getElementById('copy-ai-link');
+  if (copyAiLinkBtn) {
+    let copyResetTimer = null;
+    const defaultAriaLabel =
+      copyAiLinkBtn.getAttribute('aria-label') || '分享链接（复制 AI 可读 Markdown 链接）';
+    const defaultTitle = copyAiLinkBtn.getAttribute('title') || '复制分享链接 (Markdown)';
+    function fallbackCopyText(text) {
+      return new Promise(function (resolve, reject) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '-9999px';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          if (ok) {
+            resolve();
+          } else {
+            reject(new Error('copy failed'));
+          }
+        } catch (err) {
+          reject(err);
+        }
+      });
+    }
+    function copyText(text) {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        return navigator.clipboard.writeText(text).catch(function () {
+          return fallbackCopyText(text);
+        });
+      }
+      return fallbackCopyText(text);
+    }
+    copyAiLinkBtn.addEventListener('click', function () {
+      const url = copyAiLinkBtn.getAttribute('data-ai-url');
+      if (!url) return;
+      copyText(url)
+        .then(function () {
+          copyAiLinkBtn.classList.add('is-copied');
+          copyAiLinkBtn.setAttribute('aria-label', '已复制分享链接');
+          copyAiLinkBtn.setAttribute('title', '已复制');
+          if (copyResetTimer) clearTimeout(copyResetTimer);
+          copyResetTimer = setTimeout(function () {
+            copyAiLinkBtn.classList.remove('is-copied');
+            copyAiLinkBtn.setAttribute('aria-label', defaultAriaLabel);
+            copyAiLinkBtn.setAttribute('title', defaultTitle);
+            copyResetTimer = null;
+          }, 1500);
+        })
+        .catch(function () {});
     });
   }
 
