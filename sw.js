@@ -1,4 +1,4 @@
-const CACHE_NAME = 'marginalia-v4';
+const CACHE_NAME = 'marginalia-v5';
 
 self.addEventListener('install', function (event) {
   event.waitUntil(self.skipWaiting());

@@ -914,6 +914,33 @@ html[data-theme="dark"] #theme-toggle .icon-sun {
   color: var(--ink);
 }
 
+.ai-guide-context {
+  margin: 0 0 0.95rem;
+  padding: 0.68rem 0.95rem;
+  background: var(--bg-tint);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+}
+
+.ai-guide-context-label {
+  display: block;
+  margin: 0 0 0.25rem;
+  font-family: var(--sans);
+  font-size: 0.73rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+}
+
+.ai-guide-context-body {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 0.9rem;
+  line-height: 1.72;
+  letter-spacing: 0.01em;
+  color: var(--ink-soft);
+}
+
 .ai-guide-list {
   margin: 0;
   padding-left: 1.2rem;
@@ -1843,6 +1870,11 @@ html[data-theme="dark"] .outline-drawer {
 
   .ai-guide {
     padding: 1.05rem 1rem;
+  }
+
+  .ai-guide-context {
+    margin-bottom: 0.85rem;
+    padding: 0.62rem 0.78rem;
   }
 
   .meta-grid {
