@@ -1143,6 +1143,10 @@ html[data-theme="dark"] #theme-toggle .icon-sun {
   transition: background-color 0.15s, border-color 0.15s;
 }
 
+.ann-mark.is-highlight-only {
+  border-bottom-color: transparent;
+}
+
 .ann-mark:hover,
 .ann-mark.is-active {
   background: var(--ann-mark-bg-hover);
@@ -1176,6 +1180,7 @@ html[data-theme="dark"] #theme-toggle .icon-sun {
   z-index: 60;
   display: inline-flex;
   align-items: center;
+  gap: 0.1rem;
   padding: 0.2rem;
   background: var(--ink);
   color: var(--bg-raise);
@@ -1215,6 +1220,17 @@ html[data-theme="dark"] .ann-sel-pill {
   color: var(--ink);
   border-color: var(--accent-soft);
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+
+.ann-sel-divider {
+  width: 1px;
+  height: 0.95em;
+  background: rgba(255, 255, 255, 0.24);
+  flex: 0 0 auto;
+}
+
+html[data-theme="dark"] .ann-sel-divider {
+  background: var(--rule);
 }
 
 html[data-theme="dark"] .ann-sel-btn:hover {
@@ -1891,6 +1907,10 @@ html[data-theme="dark"] .outline-drawer {
     min-height: 2.35rem;
     padding: 0.42rem 0.95rem;
     margin-left: auto;
+  }
+
+  .ann-sel-btn {
+    padding: 0.48rem 0.84rem;
   }
 
   .ann-popover {

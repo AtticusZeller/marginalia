@@ -924,14 +924,24 @@
     const selPill = document.createElement('div');
     selPill.className = 'ann-sel-pill';
     selPill.setAttribute('role', 'toolbar');
-    selPill.setAttribute('aria-label', '选中批注');
+    selPill.setAttribute('aria-label', '选中高亮或批注');
     selPill.hidden = true;
+
+    const highlightBtn = document.createElement('button');
+    highlightBtn.type = 'button';
+    highlightBtn.className = 'ann-sel-btn';
+    highlightBtn.textContent = '高亮';
+
+    const selDivider = document.createElement('span');
+    selDivider.className = 'ann-sel-divider';
+    selDivider.setAttribute('aria-hidden', 'true');
 
     const selBtn = document.createElement('button');
     selBtn.type = 'button';
     selBtn.className = 'ann-sel-btn';
-    selBtn.textContent = '✎ 批注';
-    selPill.appendChild(selBtn);
+    selBtn.textContent = '批注';
+
+    selPill.append(highlightBtn, selDivider, selBtn);
     document.body.appendChild(selPill);
 
     const popover = document.createElement('div');
@@ -1138,7 +1148,7 @@
       });
     }
 
-    function wrapQuoteInContainer(container, quote, annId) {
+    function wrapQuoteInContainer(container, quote, annId, isHighlightOnly) {
       if (!container || !quote) return false;
       const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, {
         acceptNode: function (node) {
@@ -1179,7 +1189,7 @@
           targetNode = targetNode.splitText(localStart);
         }
         const mark = document.createElement('mark');
-        mark.className = 'ann-mark';
+        mark.className = isHighlightOnly ? 'ann-mark is-highlight-only' : 'ann-mark';
         mark.setAttribute('data-ann-id', annId);
         targetNode.parentNode.insertBefore(mark, targetNode);
         mark.appendChild(targetNode);
@@ -1187,7 +1197,7 @@
       return true;
     }
 
-    function wrapQuoteInBlock(blockEl, quote, annId) {
+    function wrapQuoteInBlock(blockEl, quote, annId, isHighlightOnly) {
       if (!blockEl || !quote) return false;
       const lang = document.documentElement.getAttribute('data-lang') || 'zh';
       const zhEl = blockEl.querySelector('.prose-zh, .lang-zh');
@@ -1196,13 +1206,13 @@
         const ordered =
           lang === 'en' ? [enEl, zhEl] : [zhEl, enEl];
         for (let i = 0; i < ordered.length; i += 1) {
-          if (ordered[i] && wrapQuoteInContainer(ordered[i], quote, annId)) {
+          if (ordered[i] && wrapQuoteInContainer(ordered[i], quote, annId, isHighlightOnly)) {
             return true;
           }
         }
         return false;
       }
-      return wrapQuoteInContainer(blockEl, quote, annId);
+      return wrapQuoteInContainer(blockEl, quote, annId, isHighlightOnly);
     }
 
     function appendLegacyDot(blockEl, ann) {
@@ -1225,7 +1235,8 @@
           '[data-block-id="' + CSS.escape(ann.block_id) + '"]'
         );
         if (!blockEl) return;
-        const matched = ann.quote ? wrapQuoteInBlock(blockEl, ann.quote, ann.id) : false;
+        const isHighlightOnly = !(ann.note || '').trim();
+        const matched = ann.quote ? wrapQuoteInBlock(blockEl, ann.quote, ann.id, isHighlightOnly) : false;
         if (!matched) {
           appendLegacyDot(blockEl, ann);
         }
@@ -1251,11 +1262,12 @@
         form.appendChild(q);
       }
 
+      const hasQuote = Boolean((ctx.quote || '').trim());
       const noteArea = document.createElement('textarea');
       noteArea.className = 'ann-textarea';
       noteArea.name = 'note';
-      noteArea.placeholder = '写下你的批注...';
-      noteArea.required = true;
+      noteArea.placeholder = hasQuote ? '写下批注（可留空，仅保存高亮）...' : '写下你的批注...';
+      noteArea.required = !hasQuote;
 
       const errEl = document.createElement('p');
       errEl.className = 'ann-error';
@@ -1297,7 +1309,8 @@
       form.addEventListener('submit', async function (e) {
         e.preventDefault();
         const note = noteArea.value.trim();
-        if (!note) return;
+        const quote = (ctx.quote || '').trim();
+        if (!note && !quote) return;
         saveBtn.disabled = true;
         errEl.hidden = true;
         try {
@@ -1345,10 +1358,13 @@
         popover.appendChild(q);
       }
 
-      const body = document.createElement('p');
-      body.className = 'ann-note-text';
-      body.textContent = ann.note || '';
-      popover.appendChild(body);
+      const isHighlightOnly = !(ann.note || '').trim();
+      if (!isHighlightOnly) {
+        const body = document.createElement('p');
+        body.className = 'ann-note-text';
+        body.textContent = ann.note;
+        popover.appendChild(body);
+      }
 
       const foot = document.createElement('div');
       foot.className = 'ann-card-foot';
@@ -1362,7 +1378,7 @@
       const editBtn = document.createElement('button');
       editBtn.type = 'button';
       editBtn.className = 'ann-action-btn';
-      editBtn.textContent = '编辑';
+      editBtn.textContent = isHighlightOnly ? '添加批注' : '编辑';
       editBtn.addEventListener('click', function () {
         openEditor(ann, anchorRect);
       });
@@ -1370,7 +1386,7 @@
       const delBtn = document.createElement('button');
       delBtn.type = 'button';
       delBtn.className = 'ann-action-btn is-danger';
-      delBtn.textContent = '删除';
+      delBtn.textContent = isHighlightOnly ? '移除高亮' : '删除';
       delBtn.addEventListener('click', async function () {
         delBtn.disabled = true;
         try {
@@ -1415,10 +1431,12 @@
         form.appendChild(q);
       }
 
+      const hasQuote = Boolean((ann.quote || '').trim());
       const noteArea = document.createElement('textarea');
       noteArea.className = 'ann-textarea';
       noteArea.value = ann.note || '';
-      noteArea.required = true;
+      noteArea.placeholder = hasQuote ? '写下批注（清空保存即仅保留高亮）...' : '写下你的批注...';
+      noteArea.required = !hasQuote;
 
       const errEl = document.createElement('p');
       errEl.className = 'ann-error';
@@ -1460,7 +1478,7 @@
       form.addEventListener('submit', async function (e) {
         e.preventDefault();
         const nextNote = noteArea.value.trim();
-        if (!nextNote) return;
+        if (!nextNote && !hasQuote) return;
         saveBtn.disabled = true;
         errEl.hidden = true;
         try {
@@ -1493,6 +1511,49 @@
       noteArea.focus();
       noteArea.setSelectionRange(noteArea.value.length, noteArea.value.length);
     }
+
+    highlightBtn.addEventListener('mousedown', function (e) {
+      e.preventDefault();
+    });
+
+    highlightBtn.addEventListener('click', async function () {
+      const ctx = pendingSelection || getSelectionContext();
+      const quote = ctx && ctx.quote ? ctx.quote.trim() : '';
+      if (!ctx || !quote) {
+        hidePill();
+        return;
+      }
+      highlightBtn.disabled = true;
+      try {
+        const resp = await fetch('/api/annotations/' + encodeURIComponent(talkSlug), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            block_id: ctx.blockId,
+            quote: quote,
+            note: '',
+          }),
+        });
+        const data = await resp.json().catch(function () { return {}; });
+        if (!resp.ok || !data.annotation) {
+          throw new Error(data.error || '高亮保存失败（HTTP ' + resp.status + '）');
+        }
+        annotations.push(data.annotation);
+        renderHighlights();
+        hidePill();
+        const sel = window.getSelection ? window.getSelection() : null;
+        if (sel) sel.removeAllRanges();
+      } catch (err) {
+        openComposer(ctx);
+        const errEl = popover.querySelector('.ann-error');
+        if (errEl) {
+          errEl.textContent = err && err.message ? err.message : '无法连接本地服务';
+          errEl.hidden = false;
+        }
+      } finally {
+        highlightBtn.disabled = false;
+      }
+    });
 
     selBtn.addEventListener('mousedown', function (e) {
       e.preventDefault();
