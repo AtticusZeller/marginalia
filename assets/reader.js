@@ -913,7 +913,7 @@
 
   const pageType = document.body.getAttribute('data-page');
   const talkSlug = document.body.getAttribute('data-slug');
-  if (!isReadonly && pageType === 'reader' && talkSlug) {
+  if (!isReadonly && (pageType === 'reader' || pageType === 'book-toc') && talkSlug) {
     let annotations = [];
     let pendingSelection = null;
     let activeAnnId = null;
