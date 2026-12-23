@@ -1,31 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Noto Sans CJK SC,Microsoft YaHei,system-ui,sans-serif" role="img">
-<title>印刷机不会决定明天印什么 · A press cannot choose its next book</title>
-<rect x="0" y="0" width="960" height="540" rx="0" fill="#102139" stroke="none"/>
-<rect x="0" y="0" width="960" height="5" rx="0" fill="#85e2c8" stroke="none"/>
-<text x="46" y="48" text-anchor="start" fill="#85e2c8" font-size="17" font-weight="600">YUVAL NOAH HARARI    /    AI + POWER</text>
-<text x="914" y="48" text-anchor="end" fill="#85e2c8" font-size="17" font-weight="600">05    /    8:30</text>
-<text x="46" y="111" text-anchor="start" fill="#f1f5ef" font-size="39" font-weight="700">从复制到决策</text>
-<text x="914" y="110" text-anchor="end" fill="#b3c6d7" font-size="21" font-weight="400">Tools and agents</text>
-<path d="M46 139H914 M46 447H914" stroke="#365168" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="152" y="219" text-anchor="middle" fill="#85e2c8" font-size="26" font-weight="600">印刷机</text>
-<text x="152" y="251" text-anchor="middle" fill="#b3c6d7" font-size="18" font-weight="400">Printing press</text>
-<path d="M264 180v80" stroke="#85e2c8" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="300" y="163" width="270" height="114" rx="14" fill="#192f49" stroke="#365168"/>
-<text x="435" y="219" text-anchor="middle" fill="#f1f5ef" font-size="26" font-weight="600">人来选书</text>
-<text x="435" y="251" text-anchor="middle" fill="#b3c6d7" font-size="18" font-weight="400">Human chooses</text>
-<path d="M586 220H627m-10 -8l10 8 -10 8" stroke="#85e2c8" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="644" y="163" width="270" height="114" rx="14" fill="#192f49" stroke="#85e2c8"/>
-<text x="779" y="219" text-anchor="middle" fill="#85e2c8" font-size="26" font-weight="600">机器复制</text>
-<text x="779" y="251" text-anchor="middle" fill="#b3c6d7" font-size="18" font-weight="400">Press copies</text>
-<text x="152" y="364" text-anchor="middle" fill="#ffc777" font-size="26" font-weight="600">智能体</text>
-<text x="152" y="396" text-anchor="middle" fill="#b3c6d7" font-size="18" font-weight="400">Agent</text>
-<path d="M264 325v80" stroke="#ffc777" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="300" y="308" width="270" height="114" rx="14" fill="#192f49" stroke="#365168"/>
-<text x="435" y="364" text-anchor="middle" fill="#f1f5ef" font-size="26" font-weight="600">自主选择</text>
-<text x="435" y="396" text-anchor="middle" fill="#b3c6d7" font-size="18" font-weight="400">Can choose</text>
-<path d="M586 365H627m-10 -8l10 8 -10 8" stroke="#85e2c8" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="644" y="308" width="270" height="114" rx="14" fill="#192f49" stroke="#ffc777"/>
-<text x="779" y="364" text-anchor="middle" fill="#ffc777" font-size="26" font-weight="600">提出新想法</text>
-<text x="779" y="396" text-anchor="middle" fill="#b3c6d7" font-size="18" font-weight="400">Can invent</text>
-<text x="480" y="501" text-anchor="middle" fill="#f1f5ef" font-size="24" font-weight="500">区别在于谁决定下一步做什么</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-labelledby="title desc" fill="#2b2723" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif">
+  <title id="title">明天印什么，谁说了算？</title>
+  <desc id="desc">印刷机复制人选定的书；智能体可以自主选择，还能提出新的想法。</desc>
+  <rect width="960" height="600" fill="#f4efe6"/>
+  <g fill="#8a4b2a" font-size="22" font-weight="600" letter-spacing="2">
+    <text x="48" y="48">AI AND POWER  /  TOOLS AND AGENTS</text>
+    <text x="912" y="48" text-anchor="end">05 / 18</text>
+  </g>
+  <text x="46" y="108" font-family="Noto Serif CJK SC, Songti SC, serif" font-size="46" font-weight="700">明天印什么，谁说了算？</text>
+  <path d="M48 136H912M48 506H912" stroke="#ddd4c7" stroke-width="3"/>
+  <path d="M48 321H912" fill="none" stroke="#ddd4c7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="48" y="223" font-size="33" font-weight="700">印刷机</text>
+  <text x="48" y="265" font-size="26" fill="#5f5850">Printing press</text>
+  <rect x="270" y="168" width="236" height="122" rx="10" fill="#fbf7f0" stroke="#ddd4c7" stroke-width="3"/>
+  <text x="388" y="221" font-size="32" text-anchor="middle" font-weight="700">人来选书</text>
+  <text x="388" y="264" font-size="26" text-anchor="middle" fill="#5f5850">Human choice</text>
+  <path d="M516 229H610m-11 -10 11 10-11 10" fill="none" stroke="#8a4b2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="624" y="168" width="288" height="122" rx="10" fill="#fbf7f0" stroke="#8a4b2a" stroke-width="3"/>
+  <text x="768" y="221" font-size="32" text-anchor="middle" fill="#8a4b2a" font-weight="700">机器复制</text>
+  <text x="768" y="264" font-size="26" text-anchor="middle" fill="#5f5850">Reproduction</text>
+  <text x="48" y="407" font-size="33" font-weight="700">智能体</text>
+  <text x="48" y="449" font-size="26" fill="#5f5850">AI agent</text>
+  <rect x="270" y="352" width="236" height="122" rx="10" fill="#fbf7f0" stroke="#ddd4c7" stroke-width="3"/>
+  <text x="388" y="405" font-size="32" text-anchor="middle" font-weight="700">自主决定</text>
+  <text x="388" y="448" font-size="26" text-anchor="middle" fill="#5f5850">Decisions</text>
+  <path d="M516 413H610m-11 -10 11 10-11 10" fill="none" stroke="#8a4b2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="624" y="352" width="288" height="122" rx="10" fill="#fbf7f0" stroke="#8a4b2a" stroke-width="3"/>
+  <text x="768" y="405" font-size="32" text-anchor="middle" fill="#8a4b2a" font-weight="700">提出新想法</text>
+  <text x="768" y="448" font-size="26" text-anchor="middle" fill="#5f5850">Invention</text>
+  <text x="480" y="565" font-size="31" text-anchor="middle" font-weight="600">哈拉里用自主决策和创造力来区分工具与行动主体。</text>
 </svg>

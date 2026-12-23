@@ -1,24 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Noto Sans CJK SC,Microsoft YaHei,system-ui,sans-serif" role="img">
-<title>如果能穿越，为什么想回到石器时代？ · A ticket to the cognitive revolution</title>
-<rect x="0" y="0" width="960" height="540" rx="0" fill="#102139" stroke="none"/>
-<rect x="0" y="0" width="960" height="5" rx="0" fill="#85e2c8" stroke="none"/>
-<text x="46" y="48" text-anchor="start" fill="#85e2c8" font-size="17" font-weight="600">YUVAL NOAH HARARI    /    AI + POWER</text>
-<text x="914" y="48" text-anchor="end" fill="#85e2c8" font-size="17" font-weight="600">02    /    2:09</text>
-<text x="46" y="111" text-anchor="start" fill="#f1f5ef" font-size="39" font-weight="700">文字搭起的制度</text>
-<text x="914" y="110" text-anchor="end" fill="#b3c6d7" font-size="21" font-weight="400">Institutions made of words</text>
-<path d="M46 139H914 M46 447H914" stroke="#365168" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M480 255V279 M174 306V279H786V306 M480 279V306" stroke="#85e2c8" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="345" y="161" width="270" height="94" rx="14" fill="#192f49" stroke="#85e2c8"/>
-<text x="480" y="207" text-anchor="middle" fill="#85e2c8" font-size="26" font-weight="600">复杂语言</text>
-<text x="480" y="239" text-anchor="middle" fill="#b3c6d7" font-size="18" font-weight="400">Language</text>
-<rect x="42" y="306" width="264" height="110" rx="14" fill="#192f49" stroke="#365168"/>
-<text x="174" y="360" text-anchor="middle" fill="#f1f5ef" font-size="26" font-weight="600">经书 → 教会</text>
-<text x="174" y="392" text-anchor="middle" fill="#b3c6d7" font-size="18" font-weight="400">Scriptures &amp; churches</text>
-<rect x="348" y="306" width="264" height="110" rx="14" fill="#192f49" stroke="#365168"/>
-<text x="480" y="360" text-anchor="middle" fill="#f1f5ef" font-size="26" font-weight="600">法典 → 国家</text>
-<text x="480" y="392" text-anchor="middle" fill="#b3c6d7" font-size="18" font-weight="400">Laws &amp; states</text>
-<rect x="654" y="306" width="264" height="110" rx="14" fill="#192f49" stroke="#365168"/>
-<text x="786" y="360" text-anchor="middle" fill="#f1f5ef" font-size="26" font-weight="600">账簿 → 市场</text>
-<text x="786" y="392" text-anchor="middle" fill="#b3c6d7" font-size="18" font-weight="400">Ledgers &amp; markets</text>
-<text x="480" y="501" text-anchor="middle" fill="#f1f5ef" font-size="24" font-weight="500">Harari 对认知革命的一种解释</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-labelledby="title desc" fill="#2b2723" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif">
+  <title id="title">人们用文字维系哪些制度？</title>
+  <desc id="desc">经书维系教会，法典支撑国家，账簿记录市场交易。这些制度都依赖复杂语言。</desc>
+  <rect width="960" height="600" fill="#f4efe6"/>
+  <g fill="#8a4b2a" font-size="22" font-weight="600" letter-spacing="2">
+    <text x="48" y="48">AI AND POWER  /  LANGUAGE</text>
+    <text x="912" y="48" text-anchor="end">02 / 18</text>
+  </g>
+  <text x="46" y="108" font-family="Noto Serif CJK SC, Songti SC, serif" font-size="46" font-weight="700">人们用文字维系哪些制度？</text>
+  <path d="M48 136H912M48 506H912" stroke="#ddd4c7" stroke-width="3"/>
+  <rect x="330" y="159" width="300" height="108" rx="10" fill="#fbf7f0" stroke="#8a4b2a" stroke-width="3"/>
+  <text x="480" y="205" font-size="32" text-anchor="middle" fill="#8a4b2a" font-weight="700">复杂语言</text>
+  <text x="480" y="248" font-size="26" text-anchor="middle" fill="#5f5850">Language</text>
+  <path d="M480 268V307M179 307H781M179 307V348M480 307V348M781 307V348" fill="none" stroke="#8a4b2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="48" y="349" width="262" height="124" rx="10" fill="#fbf7f0" stroke="#ddd4c7" stroke-width="3"/>
+  <text x="179" y="403" font-size="32" text-anchor="middle" font-weight="700">经书与教会</text>
+  <text x="179" y="446" font-size="26" text-anchor="middle" fill="#5f5850">Scriptures</text>
+  <rect x="349" y="349" width="262" height="124" rx="10" fill="#fbf7f0" stroke="#ddd4c7" stroke-width="3"/>
+  <text x="480" y="403" font-size="32" text-anchor="middle" font-weight="700">法典与国家</text>
+  <text x="480" y="446" font-size="26" text-anchor="middle" fill="#5f5850">Laws</text>
+  <rect x="650" y="349" width="262" height="124" rx="10" fill="#fbf7f0" stroke="#ddd4c7" stroke-width="3"/>
+  <text x="781" y="403" font-size="32" text-anchor="middle" font-weight="700">账簿与市场</text>
+  <text x="781" y="446" font-size="26" text-anchor="middle" fill="#5f5850">Ledgers</text>
+  <text x="480" y="565" font-size="31" text-anchor="middle" font-weight="600">哈拉里认为，复杂语言或许是认知革命的关键。</text>
 </svg>

@@ -1,9 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 630" width="1000" height="630" role="img">
-<title>还没找到志业时，先站稳脚跟</title>
-<rect width="1000" height="630" rx="18" fill="#faf7ef"/>
-<g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">
-<text x="60" y="87" fill="#233b3b" font-size="45" text-anchor="start">还没找到志业时，先站稳脚跟</text>
-<path d="M60 125H940M60 522H940" stroke="#c4cec5" stroke-width="2"/>
-<path d="M120 426H880M180 391V281H410V391M410 281V232H640V391M640 232V183H865V391" fill="none" stroke="#147466" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><text x="295" y="327" fill="#233b3b" font-size="35" text-anchor="middle">生活节律</text><text x="295" y="371" fill="#546c68" font-size="23" text-anchor="middle">睡眠 · 日光 · 运动</text><text x="525" y="279" fill="#233b3b" font-size="35" text-anchor="middle">日常责任</text><text x="525" y="323" fill="#546c68" font-size="23" text-anchor="middle">上学 · 工作</text><text x="752" y="230" fill="#233b3b" font-size="35" text-anchor="middle">能力积累</text><text x="752" y="274" fill="#546c68" font-size="23" text-anchor="middle">练习 · 做熟</text>
-<text x="60" y="575" fill="#147466" font-size="30" text-anchor="start">手上的工作也能练出可迁移的本领。</text><text x="940" y="571" fill="#546c68" font-size="20" text-anchor="end">HUBERMAN  /  Q&amp;A</text>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-labelledby="title desc" fill="#2b2723" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif">
+  <title id="title">还没找到志业，先过好今天</title>
+  <desc id="desc">先稳住作息，再把每天的学业或工作做好，逐步练出能带到下一份工作的本领。</desc>
+  <rect width="960" height="600" fill="#f4efe6"/>
+  <g fill="#8a4b2a" font-size="22" font-weight="600" letter-spacing="2">
+    <text x="48" y="48">FINDING YOUR PASSION  /  DAILY PRACTICE</text>
+    <text x="912" y="48" text-anchor="end">02 / 07</text>
+  </g>
+  <text x="46" y="108" font-family="Noto Serif CJK SC, Songti SC, serif" font-size="46" font-weight="700">还没找到志业，先过好今天</text>
+  <path d="M48 136H912M48 506H912" stroke="#ddd4c7" stroke-width="3"/>
+  <path d="M48 468H912" fill="none" stroke="#5f5850" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="48" y="320" width="288" height="147" rx="0" fill="#fbf7f0"/>
+  <path d="M48 466V320H336" fill="none" stroke="#8a4b2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="192" y="375" font-size="33" text-anchor="middle" fill="#8a4b2a" font-weight="700">生活节律</text>
+  <text x="192" y="423" font-size="28" text-anchor="middle">睡眠、晨光、活动</text>
+  <rect x="336" y="250" width="288" height="217" rx="0" fill="#fbf7f0"/>
+  <path d="M336 466V250H624" fill="none" stroke="#8a4b2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="480" y="305" font-size="33" text-anchor="middle" fill="#8a4b2a" font-weight="700">日常责任</text>
+  <text x="480" y="353" font-size="28" text-anchor="middle">上学或上班</text>
+  <rect x="624" y="180" width="288" height="287" rx="0" fill="#fbf7f0"/>
+  <path d="M624 466V180H912" fill="none" stroke="#8a4b2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="768" y="235" font-size="33" text-anchor="middle" fill="#8a4b2a" font-weight="700">积累本领</text>
+  <text x="768" y="283" font-size="28" text-anchor="middle">把手头的事做熟</text>
+  <path d="M912 180V466" fill="none" stroke="#8a4b2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M336 323V465M624 253V465" fill="none" stroke="#ddd4c7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="480" y="565" font-size="31" text-anchor="middle" font-weight="600">眼前的工作里学到的本领，将来可能正好派上用场。</text>
+</svg>

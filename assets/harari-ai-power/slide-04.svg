@@ -1,25 +1,56 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Noto Sans CJK SC,Microsoft YaHei,system-ui,sans-serif" role="img">
-<title>从城邦广场到社交平台，民主靠什么扩展？ · From the public square to the social feed</title>
-<rect x="0" y="0" width="960" height="540" rx="0" fill="#102139" stroke="none"/>
-<rect x="0" y="0" width="960" height="5" rx="0" fill="#85e2c8" stroke="none"/>
-<text x="46" y="48" text-anchor="start" fill="#85e2c8" font-size="17" font-weight="600">YUVAL NOAH HARARI    /    AI + POWER</text>
-<text x="914" y="48" text-anchor="end" fill="#85e2c8" font-size="17" font-weight="600">04    /    5:09</text>
-<text x="46" y="111" text-anchor="start" fill="#f1f5ef" font-size="39" font-weight="700">公共讨论的尺度</text>
-<text x="914" y="110" text-anchor="end" fill="#b3c6d7" font-size="21" font-weight="400">The scale of public debate</text>
-<path d="M46 139H914 M46 447H914" stroke="#365168" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="44" y="228" width="248" height="138" rx="14" fill="#192f49" stroke="#365168"/>
-<text x="168" y="296" text-anchor="middle" fill="#f1f5ef" font-size="26" font-weight="600">城邦广场</text>
-<text x="168" y="328" text-anchor="middle" fill="#b3c6d7" font-size="18" font-weight="400">City square</text>
-<text x="168" y="207" text-anchor="middle" fill="#b3c6d7" font-size="18" font-weight="400">01</text>
-<path d="M303 297H345m-10 -8l10 8 -10 8" stroke="#85e2c8" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="356" y="228" width="248" height="138" rx="14" fill="#192f49" stroke="#85e2c8"/>
-<text x="480" y="296" text-anchor="middle" fill="#85e2c8" font-size="26" font-weight="600">大众传媒</text>
-<text x="480" y="328" text-anchor="middle" fill="#b3c6d7" font-size="18" font-weight="400">Mass media</text>
-<text x="480" y="207" text-anchor="middle" fill="#b3c6d7" font-size="18" font-weight="400">02</text>
-<path d="M615 297H657m-10 -8l10 8 -10 8" stroke="#85e2c8" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="668" y="228" width="248" height="138" rx="14" fill="#192f49" stroke="#ffc777"/>
-<text x="792" y="296" text-anchor="middle" fill="#ffc777" font-size="26" font-weight="600">社交平台</text>
-<text x="792" y="328" text-anchor="middle" fill="#b3c6d7" font-size="18" font-weight="400">Social platforms</text>
-<text x="792" y="207" text-anchor="middle" fill="#b3c6d7" font-size="18" font-weight="400">03</text>
-<text x="480" y="501" text-anchor="middle" fill="#f1f5ef" font-size="24" font-weight="500">从当面议事到数百万人同时参与</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-labelledby="title desc" fill="#2b2723" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif">
+  <title id="title">从城邦广场到社交平台</title>
+  <desc id="desc">广场上的人当面交谈，广播把同一条消息传到各地，社交平台则对发言排序。</desc>
+  <rect width="960" height="600" fill="#f4efe6"/>
+  <g fill="#8a4b2a" font-size="22" font-weight="600" letter-spacing="2">
+    <text x="48" y="48">AI AND POWER  /  PUBLIC DEBATE</text>
+    <text x="912" y="48" text-anchor="end">04 / 18</text>
+  </g>
+  <text x="46" y="108" font-family="Noto Serif CJK SC, Songti SC, serif" font-size="46" font-weight="700">从城邦广场到社交平台</text>
+  <path d="M48 136H912M48 506H912" stroke="#ddd4c7" stroke-width="3"/>
+  <path d="M330 167V475M630 167V475" fill="none" stroke="#ddd4c7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="180" y="403" font-size="34" text-anchor="middle" fill="#8a4b2a" font-weight="700">城邦广场</text>
+  <text x="180" y="452" font-size="27" text-anchor="middle" fill="#5f5850">当面议事</text>
+  <text x="480" y="403" font-size="34" text-anchor="middle" fill="#8a4b2a" font-weight="700">大众媒体</text>
+  <text x="480" y="452" font-size="27" text-anchor="middle" fill="#5f5850">向各地广播</text>
+  <text x="780" y="403" font-size="34" text-anchor="middle" fill="#8a4b2a" font-weight="700">社交平台</text>
+  <text x="780" y="452" font-size="27" text-anchor="middle" fill="#5f5850">算法筛选发言</text>
+  <path d="M259 263 236 319 180 342 124 319 101 263 124 207 180 184 236 207Z" fill="none" stroke="#5f5850" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="259" cy="263" r="11" fill="#fbf7f0" stroke="#8a4b2a" stroke-width="4"/>
+  <circle cx="236" cy="319" r="11" fill="#fbf7f0" stroke="#8a4b2a" stroke-width="4"/>
+  <circle cx="180" cy="342" r="11" fill="#fbf7f0" stroke="#8a4b2a" stroke-width="4"/>
+  <circle cx="124" cy="319" r="11" fill="#fbf7f0" stroke="#8a4b2a" stroke-width="4"/>
+  <circle cx="101" cy="263" r="11" fill="#fbf7f0" stroke="#8a4b2a" stroke-width="4"/>
+  <circle cx="124" cy="207" r="11" fill="#fbf7f0" stroke="#8a4b2a" stroke-width="4"/>
+  <circle cx="180" cy="184" r="11" fill="#fbf7f0" stroke="#8a4b2a" stroke-width="4"/>
+  <circle cx="236" cy="207" r="11" fill="#fbf7f0" stroke="#8a4b2a" stroke-width="4"/>
+  <path d="M480 263L559 263" fill="none" stroke="#5f5850" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M480 263L536 319" fill="none" stroke="#5f5850" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M480 263L480 342" fill="none" stroke="#5f5850" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M480 263L424 319" fill="none" stroke="#5f5850" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M480 263L401 263" fill="none" stroke="#5f5850" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M480 263L424 207" fill="none" stroke="#5f5850" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M480 263L480 184" fill="none" stroke="#5f5850" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M480 263L536 207" fill="none" stroke="#5f5850" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="480" cy="263" r="17" fill="#8a4b2a"/>
+  <circle cx="559" cy="263" r="11" fill="#fbf7f0" stroke="#8a4b2a" stroke-width="4"/>
+  <circle cx="536" cy="319" r="11" fill="#fbf7f0" stroke="#8a4b2a" stroke-width="4"/>
+  <circle cx="480" cy="342" r="11" fill="#fbf7f0" stroke="#8a4b2a" stroke-width="4"/>
+  <circle cx="424" cy="319" r="11" fill="#fbf7f0" stroke="#8a4b2a" stroke-width="4"/>
+  <circle cx="401" cy="263" r="11" fill="#fbf7f0" stroke="#8a4b2a" stroke-width="4"/>
+  <circle cx="424" cy="207" r="11" fill="#fbf7f0" stroke="#8a4b2a" stroke-width="4"/>
+  <circle cx="480" cy="184" r="11" fill="#fbf7f0" stroke="#8a4b2a" stroke-width="4"/>
+  <circle cx="536" cy="207" r="11" fill="#fbf7f0" stroke="#8a4b2a" stroke-width="4"/>
+  <circle cx="683" cy="193" r="11" fill="#fbf7f0" stroke="#2b2723" stroke-width="4"/>
+  <path d="M695 193Q724 193 753 263" fill="none" stroke="#5f5850" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="683" cy="263" r="11" fill="#fbf7f0" stroke="#2b2723" stroke-width="4"/>
+  <path d="M695 263Q724 263 753 263" fill="none" stroke="#5f5850" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="683" cy="333" r="11" fill="#fbf7f0" stroke="#2b2723" stroke-width="4"/>
+  <path d="M695 333Q724 333 753 263" fill="none" stroke="#5f5850" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M753 263Q786 207 822 207M753 263H822M753 263Q786 319 822 319" fill="none" stroke="#8a4b2a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="753" cy="263" r="15" fill="#8a4b2a"/>
+  <rect x="822" y="195" width="60" height="24" rx="3" fill="#8a4b2a"/>
+  <rect x="822" y="251" width="44" height="24" rx="3" fill="#5f5850"/>
+  <rect x="822" y="307" width="28" height="24" rx="3" fill="#ddd4c7"/>
+  <text x="480" y="565" font-size="31" text-anchor="middle" font-weight="600">讨论的规模变了，决定谁能被听见的机制也变了。</text>
 </svg>

@@ -1,25 +1,51 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Noto Sans CJK SC,Microsoft YaHei,system-ui,sans-serif" role="img">
-<title>知道的事越来越多，生活却越来越难懂 · More knowledge, less understanding?</title>
-<rect x="0" y="0" width="960" height="540" rx="0" fill="#102139" stroke="none"/>
-<rect x="0" y="0" width="960" height="5" rx="0" fill="#85e2c8" stroke="none"/>
-<text x="46" y="48" text-anchor="start" fill="#85e2c8" font-size="17" font-weight="600">YUVAL NOAH HARARI    /    AI + POWER</text>
-<text x="914" y="48" text-anchor="end" fill="#85e2c8" font-size="17" font-weight="600">13    /    32:35</text>
-<text x="46" y="111" text-anchor="start" fill="#f1f5ef" font-size="39" font-weight="700">知识的悖论</text>
-<text x="914" y="110" text-anchor="end" fill="#b3c6d7" font-size="21" font-weight="400">A paradox of knowledge</text>
-<path d="M46 139H914 M46 447H914" stroke="#365168" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="44" y="228" width="248" height="138" rx="14" fill="#192f49" stroke="#365168"/>
-<text x="168" y="296" text-anchor="middle" fill="#f1f5ef" font-size="26" font-weight="600">新发现</text>
-<text x="168" y="328" text-anchor="middle" fill="#b3c6d7" font-size="18" font-weight="400">Discoveries</text>
-<text x="168" y="207" text-anchor="middle" fill="#b3c6d7" font-size="18" font-weight="400">01</text>
-<path d="M303 297H345m-10 -8l10 8 -10 8" stroke="#85e2c8" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="356" y="228" width="248" height="138" rx="14" fill="#192f49" stroke="#85e2c8"/>
-<text x="480" y="296" text-anchor="middle" fill="#85e2c8" font-size="26" font-weight="600">更复杂的系统</text>
-<text x="480" y="328" text-anchor="middle" fill="#b3c6d7" font-size="18" font-weight="400">Complex systems</text>
-<text x="480" y="207" text-anchor="middle" fill="#b3c6d7" font-size="18" font-weight="400">02</text>
-<path d="M615 297H657m-10 -8l10 8 -10 8" stroke="#85e2c8" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="668" y="228" width="248" height="138" rx="14" fill="#192f49" stroke="#ffc777"/>
-<text x="792" y="296" text-anchor="middle" fill="#ffc777" font-size="26" font-weight="600">更难看清全局</text>
-<text x="792" y="328" text-anchor="middle" fill="#b3c6d7" font-size="18" font-weight="400">Less visibility</text>
-<text x="792" y="207" text-anchor="middle" fill="#b3c6d7" font-size="18" font-weight="400">03</text>
-<text x="480" y="501" text-anchor="middle" fill="#f1f5ef" font-size="24" font-weight="500">知道更多事实，是否就更了解自己的处境？</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-labelledby="title desc" fill="#2b2723" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif">
+  <title id="title">知道得更多，为什么反而看不清？</title>
+  <desc id="desc">放大镜能看清网络的一角，却看不见全貌。新知识也可能让支配生活的系统更复杂。</desc>
+  <rect width="960" height="600" fill="#f4efe6"/>
+  <g fill="#8a4b2a" font-size="22" font-weight="600" letter-spacing="2">
+    <text x="48" y="48">AI AND POWER  /  A PARADOX OF KNOWLEDGE</text>
+    <text x="912" y="48" text-anchor="end">13 / 18</text>
+  </g>
+  <text x="46" y="108" font-family="Noto Serif CJK SC, Songti SC, serif" font-size="46" font-weight="700">知道得更多，为什么反而看不清？</text>
+  <path d="M48 136H912M48 506H912" stroke="#ddd4c7" stroke-width="3"/>
+  <rect x="48" y="164" width="455" height="314" rx="10" fill="#fbf7f0"/>
+  <path d="M395 318 369 397 302 445 220 445 153 397 127 318 153 239 220 191 302 191 369 239Z" fill="none" stroke="#5f5850" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="395" cy="318" r="11" fill="#fbf7f0" stroke="#8a4b2a" stroke-width="4"/>
+  <circle cx="369" cy="397" r="11" fill="#fbf7f0" stroke="#8a4b2a" stroke-width="4"/>
+  <circle cx="302" cy="445" r="11" fill="#fbf7f0" stroke="#8a4b2a" stroke-width="4"/>
+  <circle cx="220" cy="445" r="11" fill="#fbf7f0" stroke="#8a4b2a" stroke-width="4"/>
+  <circle cx="153" cy="397" r="11" fill="#fbf7f0" stroke="#8a4b2a" stroke-width="4"/>
+  <circle cx="127" cy="318" r="11" fill="#fbf7f0" stroke="#8a4b2a" stroke-width="4"/>
+  <circle cx="153" cy="239" r="11" fill="#fbf7f0" stroke="#8a4b2a" stroke-width="4"/>
+  <circle cx="220" cy="191" r="11" fill="#fbf7f0" stroke="#8a4b2a" stroke-width="4"/>
+  <circle cx="302" cy="191" r="11" fill="#fbf7f0" stroke="#8a4b2a" stroke-width="4"/>
+  <circle cx="369" cy="239" r="11" fill="#fbf7f0" stroke="#8a4b2a" stroke-width="4"/>
+  <path d="M261 318L339 318" fill="none" stroke="#5f5850" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M261 318L300 386" fill="none" stroke="#5f5850" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M261 318L222 386" fill="none" stroke="#5f5850" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M261 318L183 318" fill="none" stroke="#5f5850" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M261 318L222 250" fill="none" stroke="#5f5850" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M261 318L300 250" fill="none" stroke="#5f5850" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="261" cy="318" r="17" fill="#8a4b2a"/>
+  <circle cx="339" cy="318" r="11" fill="#fbf7f0" stroke="#8a4b2a" stroke-width="4"/>
+  <circle cx="300" cy="386" r="11" fill="#fbf7f0" stroke="#8a4b2a" stroke-width="4"/>
+  <circle cx="222" cy="386" r="11" fill="#fbf7f0" stroke="#8a4b2a" stroke-width="4"/>
+  <circle cx="183" cy="318" r="11" fill="#fbf7f0" stroke="#8a4b2a" stroke-width="4"/>
+  <circle cx="222" cy="250" r="11" fill="#fbf7f0" stroke="#8a4b2a" stroke-width="4"/>
+  <circle cx="300" cy="250" r="11" fill="#fbf7f0" stroke="#8a4b2a" stroke-width="4"/>
+  <path d="M127 318H183M153 239L222 250M302 191L300 250M369 397L300 386M220 445L222 386M395 318H339" fill="none" stroke="#5f5850" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="351" cy="258" r="86" fill="#fbf7f0" stroke="#8a4b2a" stroke-width="5"/>
+  <path d="M414 321L468 375" fill="none" stroke="#8a4b2a" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M350 257L306 229M350 257L393 221M350 257L367 308" fill="none" stroke="#5f5850" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="350" cy="257" r="16" fill="#8a4b2a"/>
+  <circle cx="306" cy="229" r="13" fill="#fbf7f0" stroke="#2b2723" stroke-width="4"/>
+  <circle cx="393" cy="221" r="13" fill="#fbf7f0" stroke="#2b2723" stroke-width="4"/>
+  <circle cx="367" cy="308" r="13" fill="#fbf7f0" stroke="#2b2723" stroke-width="4"/>
+  <text x="552" y="206" font-size="33" fill="#8a4b2a" font-weight="700">新发现</text>
+  <text x="552" y="250" font-size="28" fill="#5f5850">我们知道更多事实</text>
+  <text x="552" y="317" font-size="33" fill="#8a4b2a" font-weight="700">新系统</text>
+  <text x="552" y="361" font-size="28" fill="#5f5850">金融和法律更加复杂</text>
+  <text x="552" y="428" font-size="33" fill="#8a4b2a" font-weight="700">新难题</text>
+  <text x="552" y="472" font-size="28" fill="#5f5850">谁能看清整个系统？</text>
+  <text x="480" y="565" font-size="31" text-anchor="middle" font-weight="600">AI 揭示新事实的同时，也可能给生活再添一层复杂性。</text>
 </svg>

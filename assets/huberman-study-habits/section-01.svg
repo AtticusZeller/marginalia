@@ -1,17 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" font-family="Noto Sans CJK SC, sans-serif">
-<title>问卷能看见关联</title>
-<rect x="0" y="0" width="960" height="500" rx="14" fill="#faf7ed"/>
-<text x="55" y="53" fill="#ae4d32" font-size="18" font-weight="700" text-anchor="start">01   /   ASSOCIATION</text>
-<text x="55" y="111" fill="#183e43" font-size="37" font-weight="700" text-anchor="start">问卷能看见关联</text>
-<path d="M55 401H905" stroke="#d7e9e1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-<text x="480" y="457" fill="#183e43" font-size="23" font-weight="500" text-anchor="middle">近 700 名医学生自报 ｜ 单靠问卷无法确认因果方向</text>
-<circle cx="220" cy="257" r="109" fill="#d7e9e1"/>
-<text x="220" y="249" fill="#183e43" font-size="31" font-weight="700" text-anchor="middle">学习习惯</text>
-<text x="220" y="291" fill="#247265" font-size="21" font-weight="500" text-anchor="middle">Study habits</text>
-<circle cx="740" cy="257" r="109" fill="#d7e9e1"/>
-<text x="740" y="249" fill="#183e43" font-size="31" font-weight="700" text-anchor="middle">学业表现</text>
-<text x="740" y="291" fill="#247265" font-size="21" font-weight="500" text-anchor="middle">Performance</text>
-<path d="M330 258H630" stroke="#ae4d32" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-<rect x="421" y="226" width="118" height="62" rx="14" fill="#faf7ed"/>
-<text x="480" y="268" fill="#ae4d32" font-size="27" font-weight="500" text-anchor="middle">相关</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-labelledby="title desc" fill="#2b2723" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif">
+  <title id="title">问卷能告诉我们什么？</title>
+  <desc id="desc">近七百名医学生自报的学习习惯与成绩存在关联，但问卷无法判定因果方向。</desc>
+  <rect width="960" height="600" fill="#f4efe6"/>
+  <g fill="#8a4b2a" font-size="22" font-weight="600" letter-spacing="2">
+    <text x="48" y="48">STUDY HABITS  /  ASSOCIATION</text>
+    <text x="912" y="48" text-anchor="end">01 / 08</text>
+  </g>
+  <text x="46" y="108" font-family="Noto Serif CJK SC, Songti SC, serif" font-size="46" font-weight="700">问卷能告诉我们什么？</text>
+  <path d="M48 136H912M48 506H912" stroke="#ddd4c7" stroke-width="3"/>
+  <rect x="48" y="165" width="310" height="310" rx="10" fill="#fbf7f0"/>
+  <g transform="translate(201 294) scale(0.96)">
+    <path d="M-65 -80H33L65 -48V80H-65Z" fill="#fbf7f0" stroke="#2b2723" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M33 -80V-48H65" fill="#ddd4c7" stroke="#2b2723" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M-42 -42H6" fill="none" stroke="#8a4b2a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M-42 -14H42M-42 8H42M-42 30H42M-42 52H11" fill="none" stroke="#5f5850" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <path d="M199 343L214 359L252 311" fill="none" stroke="#8a4b2a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="203" y="436" font-size="31" text-anchor="middle" font-weight="600">近 700 名医学生</text>
+  <circle cx="517" cy="292" r="106" fill="#fbf7f0" stroke="#ddd4c7" stroke-width="3"/>
+  <text x="517" y="289" font-size="32" text-anchor="middle" font-weight="700">学习习惯</text>
+  <text x="517" y="334" font-size="26" text-anchor="middle" fill="#5f5850">Habits</text>
+  <circle cx="801" cy="292" r="106" fill="#fbf7f0" stroke="#ddd4c7" stroke-width="3"/>
+  <text x="801" y="289" font-size="32" text-anchor="middle" font-weight="700">学业表现</text>
+  <text x="801" y="334" font-size="26" text-anchor="middle" fill="#5f5850">Grades</text>
+  <path d="M622 292H695" fill="none" stroke="#8a4b2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="659" y="449" font-size="29" text-anchor="middle" fill="#8a4b2a" font-weight="600">两者相关，因果方向未知</text>
+  <text x="480" y="565" font-size="31" text-anchor="middle" font-weight="600">单凭问卷，不能断言多学几小时就能提高成绩。</text>
 </svg>

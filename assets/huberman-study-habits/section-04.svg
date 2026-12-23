@@ -1,16 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" font-family="Noto Sans CJK SC, sans-serif">
-<title>注意力可以恢复</title>
-<rect x="0" y="0" width="960" height="500" rx="14" fill="#faf7ed"/>
-<text x="55" y="53" fill="#ae4d32" font-size="18" font-weight="700" text-anchor="start">04   /   ATTENTION</text>
-<text x="55" y="111" fill="#183e43" font-size="37" font-weight="700" text-anchor="start">注意力可以恢复</text>
-<path d="M55 401H905" stroke="#d7e9e1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-<text x="480" y="457" fill="#183e43" font-size="23" font-weight="500" text-anchor="middle">清醒时腺苷逐渐积累，睡眠时回落 ｜ 趋势示意，非测量值</text>
-<rect x="595" y="156" width="282" height="216" rx="14" fill="#d7e9e1"/>
-<text x="310" y="192" fill="#183e43" font-size="22" font-weight="500" text-anchor="middle">清醒 · Awake</text>
-<text x="734" y="192" fill="#183e43" font-size="22" font-weight="500" text-anchor="middle">睡眠 · Sleep</text>
-<path d="M85 349C270 343 377 242 595 216" stroke="#ae4d32" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-<path d="M595 216C672 315 728 341 870 349" stroke="#247265" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-<circle cx="595" cy="216" r="8" fill="#183e43"/>
-<text x="260" y="271" fill="#ae4d32" font-size="24" font-weight="500" text-anchor="middle">腺苷 ↑</text>
-<text x="790" y="277" fill="#247265" font-size="24" font-weight="500" text-anchor="middle">腺苷 ↓</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-labelledby="title desc" fill="#2b2723" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif">
+  <title id="title">醒得越久，为什么越难专注？</title>
+  <desc id="desc">清醒时腺苷逐渐累积，睡眠时回落。曲线只示意趋势，不代表实际测量值。</desc>
+  <rect width="960" height="600" fill="#f4efe6"/>
+  <g fill="#8a4b2a" font-size="22" font-weight="600" letter-spacing="2">
+    <text x="48" y="48">STUDY HABITS  /  ATTENTION</text>
+    <text x="912" y="48" text-anchor="end">04 / 08</text>
+  </g>
+  <text x="46" y="108" font-family="Noto Serif CJK SC, Songti SC, serif" font-size="46" font-weight="700">醒得越久，为什么越难专注？</text>
+  <path d="M48 136H912M48 506H912" stroke="#ddd4c7" stroke-width="3"/>
+  <rect x="596" y="165" width="316" height="286" rx="10" fill="#fbf7f0"/>
+  <path d="M596 167V446" fill="none" stroke="#ddd4c7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 7"/>
+  <path d="M66 444H899M66 444V173" fill="none" stroke="#5f5850" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M66 178l-9 11m9 -11 9 11M896 444l-11 -9m11 9-11 9" fill="none" stroke="#5f5850" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M85 414C261 409 389 257 596 251" fill="none" stroke="#8a4b2a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M596 251C651 366 713 403 870 414" fill="none" stroke="#2b2723" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="596" cy="251" r="9" fill="#8a4b2a"/>
+  <text x="322" y="215" font-size="31" text-anchor="middle" font-weight="700">清醒  ·  Awake</text>
+  <text x="754" y="215" font-size="31" text-anchor="middle" font-weight="700">睡眠  ·  Sleep</text>
+  <text x="237" y="321" font-size="30" text-anchor="middle" fill="#8a4b2a" font-weight="600">腺苷累积</text>
+  <text x="781" y="316" font-size="30" text-anchor="middle" fill="#5f5850" font-weight="600">腺苷回落</text>
+  <text x="480" y="484" font-size="25" text-anchor="middle" fill="#5f5850">趋势示意，非实测曲线</text>
+  <text x="480" y="565" font-size="31" text-anchor="middle" font-weight="600">睡眠有助于恢复专注力。学习时间可以因人而异。</text>
 </svg>

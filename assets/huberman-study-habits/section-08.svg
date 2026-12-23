@@ -1,20 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" font-family="Noto Sans CJK SC, sans-serif">
-<title>先回忆，再核对</title>
-<rect x="0" y="0" width="960" height="500" rx="14" fill="#faf7ed"/>
-<text x="55" y="53" fill="#ae4d32" font-size="18" font-weight="700" text-anchor="start">08   /   RETRIEVAL</text>
-<text x="55" y="111" fill="#183e43" font-size="37" font-weight="700" text-anchor="start">先回忆，再核对</text>
-<path d="M55 401H905" stroke="#d7e9e1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-<text x="480" y="457" fill="#183e43" font-size="23" font-weight="500" text-anchor="middle">试着说出三种学习习惯，再回到材料中检查遗漏</text>
-<rect x="68" y="197" width="224" height="135" rx="14" fill="#d7e9e1"/>
-<text x="180" y="258" fill="#183e43" font-size="30" font-weight="700" text-anchor="middle">合上材料</text>
-<text x="180" y="297" fill="#247265" font-size="20" font-weight="500" text-anchor="middle">Close the book</text>
-<path d="M304 264h50m-13 -12l13 12 -13 12" stroke="#ae4d32" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-<rect x="368" y="197" width="224" height="135" rx="14" fill="#d7e9e1"/>
-<text x="480" y="258" fill="#183e43" font-size="30" font-weight="700" text-anchor="middle">回忆三点</text>
-<text x="480" y="297" fill="#247265" font-size="20" font-weight="500" text-anchor="middle">Recall three</text>
-<path d="M604 264h50m-13 -12l13 12 -13 12" stroke="#ae4d32" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-<rect x="668" y="197" width="224" height="135" rx="14" fill="#183e43"/>
-<text x="780" y="258" fill="#faf7ed" font-size="30" font-weight="700" text-anchor="middle">核对遗漏</text>
-<text x="780" y="297" fill="#d7e9e1" font-size="20" font-weight="500" text-anchor="middle">Check</text>
-<path d="M780 333V365H480V341m-9 9 9 -9 9 9" stroke="#ae4d32" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-labelledby="title desc" fill="#2b2723" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif">
+  <title id="title">先别回看，你能说出哪三种习惯？</title>
+  <desc id="desc">合上材料，试着说出三种学习习惯，再核对遗漏，回到回忆这一步。</desc>
+  <rect width="960" height="600" fill="#f4efe6"/>
+  <g fill="#8a4b2a" font-size="22" font-weight="600" letter-spacing="2">
+    <text x="48" y="48">STUDY HABITS  /  RETRIEVAL</text>
+    <text x="912" y="48" text-anchor="end">08 / 08</text>
+  </g>
+  <text x="46" y="108" font-family="Noto Serif CJK SC, Songti SC, serif" font-size="46" font-weight="700">先别回看，你能说出哪三种习惯？</text>
+  <path d="M48 136H912M48 506H912" stroke="#ddd4c7" stroke-width="3"/>
+  <rect x="48" y="210" width="232" height="148" rx="10" fill="#fbf7f0" stroke="#ddd4c7" stroke-width="3"/>
+  <text x="164" y="276" font-size="32" text-anchor="middle" font-weight="700">合上材料</text>
+  <text x="164" y="319" font-size="26" text-anchor="middle" fill="#5f5850">Close the book</text>
+  <rect x="364" y="210" width="232" height="148" rx="10" fill="#fbf7f0" stroke="#8a4b2a" stroke-width="3"/>
+  <text x="480" y="276" font-size="32" text-anchor="middle" fill="#8a4b2a" font-weight="700">回忆三点</text>
+  <text x="480" y="319" font-size="26" text-anchor="middle" fill="#5f5850">Recall three</text>
+  <rect x="680" y="210" width="232" height="148" rx="10" fill="#fbf7f0" stroke="#ddd4c7" stroke-width="3"/>
+  <text x="796" y="276" font-size="32" text-anchor="middle" font-weight="700">核对遗漏</text>
+  <text x="796" y="319" font-size="26" text-anchor="middle" fill="#5f5850">Check</text>
+  <path d="M292 284H352m-11 -10 11 10-11 10" fill="none" stroke="#8a4b2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M608 284H668m-11 -10 11 10-11 10" fill="none" stroke="#8a4b2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M796 359V435H480V371M470 382L480 371L490 382" fill="none" stroke="#8a4b2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="636" y="411" font-size="27" text-anchor="middle" fill="#8a4b2a" font-weight="600">再试一次</text>
+  <text x="480" y="565" font-size="31" text-anchor="middle" font-weight="600">主动回忆本身就是练习，能帮助记忆抵抗遗忘。</text>
 </svg>

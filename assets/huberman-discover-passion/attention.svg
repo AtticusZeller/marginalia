@@ -1,9 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 630" width="1000" height="630" role="img">
-<title>同样是被触动，之后发生了什么？</title>
-<rect width="1000" height="630" rx="18" fill="#faf7ef"/>
-<g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">
-<text x="60" y="87" fill="#233b3b" font-size="45" text-anchor="start">同样是被触动，之后发生了什么？</text>
-<path d="M60 125H940M60 522H940" stroke="#c4cec5" stroke-width="2"/>
-<path d="M155 325H362Q400 325 440 217H847M362 325H847M362 325Q400 325 440 432H847" fill="none" stroke="#147466" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><text x="520" y="198" fill="#147466" font-size="28" text-anchor="middle">关切</text><text x="733" y="198" fill="#147466" font-size="30" text-anchor="middle">倡议与行动</text><circle cx="847" cy="217" r="9" stroke="#147466" stroke-width="4" fill="#147466"/><text x="520" y="306" fill="#b9512a" font-size="28" text-anchor="middle">纠缠</text><text x="733" y="306" fill="#b9512a" font-size="30" text-anchor="middle">无谓的纷争</text><circle cx="847" cy="325" r="9" stroke="#b9512a" stroke-width="4" fill="#b9512a"/><text x="520" y="413" fill="#546c68" font-size="28" text-anchor="middle">麻木</text><text x="733" y="413" fill="#546c68" font-size="30" text-anchor="middle">失去感受</text><circle cx="847" cy="432" r="9" stroke="#546c68" stroke-width="4" fill="#546c68"/><circle cx="167" cy="325" r="94" stroke="#147466" stroke-width="4" fill="#faf7ef"/><text x="167" y="337" fill="#233b3b" font-size="36" text-anchor="middle">注意力</text>
-<text x="60" y="575" fill="#147466" font-size="30" text-anchor="start">留意这份情绪会把你带向哪里。</text><text x="940" y="571" fill="#546c68" font-size="20" text-anchor="end">HUBERMAN  /  Q&amp;A</text>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-labelledby="title desc" fill="#2b2723" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif">
+  <title id="title">同样是愤怒，接下来会做什么？</title>
+  <desc id="desc">关切可能促使人采取行动，注意力也可能消耗在无谓的争执中，甚至变得麻木。</desc>
+  <rect width="960" height="600" fill="#f4efe6"/>
+  <g fill="#8a4b2a" font-size="22" font-weight="600" letter-spacing="2">
+    <text x="48" y="48">FINDING YOUR PASSION  /  ATTENTION</text>
+    <text x="912" y="48" text-anchor="end">04 / 07</text>
+  </g>
+  <text x="46" y="108" font-family="Noto Serif CJK SC, Songti SC, serif" font-size="46" font-weight="700">同样是愤怒，接下来会做什么？</text>
+  <path d="M48 136H912M48 506H912" stroke="#ddd4c7" stroke-width="3"/>
+  <circle cx="168" cy="321" r="112" fill="#fbf7f0" stroke="#2b2723" stroke-width="3"/>
+  <text x="168" y="311" font-size="34" text-anchor="middle" font-weight="700">注意力</text>
+  <text x="168" y="357" font-size="26" text-anchor="middle" fill="#5f5850">Attention</text>
+  <path d="M281 321H335C384 321 359 207 416 207M335 321C384 321 359 435 416 435M335 321H417" fill="none" stroke="#5f5850" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="418" cy="207" r="9" fill="#8a4b2a"/>
+  <text x="456" y="218" font-size="33" fill="#8a4b2a" font-weight="700">关切</text>
+  <text x="600" y="217" font-size="29" fill="#5f5850">为在意的事发声</text>
+  <circle cx="418" cy="321" r="9" fill="#5f5850"/>
+  <text x="456" y="332" font-size="33" font-weight="700">纠缠</text>
+  <text x="600" y="331" font-size="29" fill="#5f5850">卷入别人的纷争</text>
+  <circle cx="418" cy="435" r="9" fill="#5f5850"/>
+  <text x="456" y="446" font-size="33" font-weight="700">麻木</text>
+  <text x="600" y="445" font-size="29" fill="#5f5850">渐渐失去感受</text>
+  <path d="M452 264H912M452 378H912" fill="none" stroke="#ddd4c7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="480" y="565" font-size="31" text-anchor="middle" font-weight="600">看一看，这份激动会把你带向什么行动。</text>
+</svg>

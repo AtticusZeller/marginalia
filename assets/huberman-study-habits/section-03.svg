@@ -1,19 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" font-family="Noto Sans CJK SC, sans-serif">
-<title>把学到的讲给别人听</title>
-<rect x="0" y="0" width="960" height="500" rx="14" fill="#faf7ed"/>
-<text x="55" y="53" fill="#ae4d32" font-size="18" font-weight="700" text-anchor="start">03   /   PEER TEACHING</text>
-<text x="55" y="111" fill="#183e43" font-size="37" font-weight="700" text-anchor="start">把学到的讲给别人听</text>
-<path d="M55 401H905" stroke="#d7e9e1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-<text x="480" y="457" fill="#183e43" font-size="23" font-weight="500" text-anchor="middle">先独立学习，再向同伴解释，用讲解检验理解</text>
-<rect x="68" y="197" width="224" height="135" rx="14" fill="#d7e9e1"/>
-<text x="180" y="258" fill="#183e43" font-size="30" font-weight="700" text-anchor="middle">观察</text>
-<text x="180" y="297" fill="#247265" font-size="20" font-weight="500" text-anchor="middle">Watch</text>
-<path d="M304 264h50m-13 -12l13 12 -13 12" stroke="#ae4d32" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-<rect x="368" y="197" width="224" height="135" rx="14" fill="#d7e9e1"/>
-<text x="480" y="258" fill="#183e43" font-size="30" font-weight="700" text-anchor="middle">练习</text>
-<text x="480" y="297" fill="#247265" font-size="20" font-weight="500" text-anchor="middle">Do</text>
-<path d="M604 264h50m-13 -12l13 12 -13 12" stroke="#ae4d32" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-<rect x="668" y="197" width="224" height="135" rx="14" fill="#183e43"/>
-<text x="780" y="258" fill="#faf7ed" font-size="30" font-weight="700" text-anchor="middle">讲解</text>
-<text x="780" y="297" fill="#d7e9e1" font-size="20" font-weight="500" text-anchor="middle">Teach</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-labelledby="title desc" fill="#2b2723" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif">
+  <title id="title">看一遍，做一遍，教一遍</title>
+  <desc id="desc">从观察到亲自练习，再把学到的内容讲给同学听。整个练习要以安全为前提。</desc>
+  <rect width="960" height="600" fill="#f4efe6"/>
+  <g fill="#8a4b2a" font-size="22" font-weight="600" letter-spacing="2">
+    <text x="48" y="48">STUDY HABITS  /  PEER TEACHING</text>
+    <text x="912" y="48" text-anchor="end">03 / 08</text>
+  </g>
+  <text x="46" y="108" font-family="Noto Serif CJK SC, Songti SC, serif" font-size="46" font-weight="700">看一遍，做一遍，教一遍</text>
+  <path d="M48 136H912M48 506H912" stroke="#ddd4c7" stroke-width="3"/>
+  <path d="M292 266H359m-11 -10 11 10-11 10" fill="none" stroke="#8a4b2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M601 266H668m-11 -10 11 10-11 10" fill="none" stroke="#8a4b2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="180" y="403" font-size="34" text-anchor="middle" fill="#8a4b2a" font-weight="700">观察</text>
+  <text x="180" y="452" font-size="27" text-anchor="middle" fill="#5f5850">Watch</text>
+  <text x="480" y="403" font-size="34" text-anchor="middle" fill="#8a4b2a" font-weight="700">练习</text>
+  <text x="480" y="452" font-size="27" text-anchor="middle" fill="#5f5850">Do</text>
+  <text x="780" y="403" font-size="34" text-anchor="middle" fill="#8a4b2a" font-weight="700">讲解</text>
+  <text x="780" y="452" font-size="27" text-anchor="middle" fill="#5f5850">Teach</text>
+  <path d="M79 265Q180 147 281 265Q180 383 79 265Z" fill="#fbf7f0" stroke="#2b2723" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="180" cy="265" r="44" fill="#ddd4c7" stroke="#2b2723" stroke-width="4"/>
+  <circle cx="180" cy="265" r="21" fill="#8a4b2a"/>
+  <circle cx="191" cy="253" r="6" fill="#fbf7f0"/>
+  <g transform="translate(467 265) scale(0.91)">
+    <path d="M-65 -80H33L65 -48V80H-65Z" fill="#fbf7f0" stroke="#2b2723" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M33 -80V-48H65" fill="#ddd4c7" stroke="#2b2723" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M-42 -42H6" fill="none" stroke="#8a4b2a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M-42 -14H42M-42 8H42M-42 30H42M-42 52H11" fill="none" stroke="#5f5850" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <path d="M468 286L542 212L562 232L488 306L457 317Z" fill="#ddd4c7" stroke="#2b2723" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M469 287L488 306M528 226L548 246" fill="none" stroke="#2b2723" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M458 315L471 309L464 302Z" fill="#8a4b2a" stroke="#8a4b2a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(735 297) scale(1.45)">
+    <circle cx="0" cy="-17" r="14" fill="#fbf7f0" stroke="#2b2723" stroke-width="4"/>
+    <path d="M-26 26V18Q-26 3 0 3T26 18V26Z" fill="#ddd4c7" stroke="#2b2723" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(843 297) scale(1.45)">
+    <circle cx="0" cy="-17" r="14" fill="#fbf7f0" stroke="#2b2723" stroke-width="4"/>
+    <path d="M-26 26V18Q-26 3 0 3T26 18V26Z" fill="#ddd4c7" stroke="#2b2723" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <path d="M702 178H867V240H760L734 257V240H702Z" fill="#fbf7f0" stroke="#2b2723" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M722 199H843M722 220H803" fill="none" stroke="#8a4b2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="480" y="565" font-size="31" text-anchor="middle" font-weight="600">先确保练习安全，再通过讲解检验自己懂了多少。</text>
 </svg>

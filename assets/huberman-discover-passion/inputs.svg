@@ -1,9 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 630" width="1000" height="630" role="img">
-<title>没有输入，就没有输出</title>
-<rect width="1000" height="630" rx="18" fill="#faf7ef"/>
-<g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">
-<text x="60" y="87" fill="#233b3b" font-size="45" text-anchor="start">没有输入，就没有输出</text>
-<path d="M60 125H940M60 522H940" stroke="#c4cec5" stroke-width="2"/>
-<text x="82" y="215" fill="#b9512a" font-size="31" text-anchor="start">现代艺术史</text><path d="M365 205C500 205 475 325 623 325" fill="none" stroke="#b9512a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="365" cy="205" r="7" stroke="#b9512a" stroke-width="4" fill="#b9512a"/><text x="82" y="335" fill="#147466" font-size="31" text-anchor="start">视觉系统研究</text><path d="M365 325C500 325 475 325 623 325" fill="none" stroke="#147466" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="365" cy="325" r="7" stroke="#147466" stroke-width="4" fill="#147466"/><text x="82" y="455" fill="#147466" font-size="31" text-anchor="start">眼睛健康与肽研究</text><path d="M365 445C500 445 475 325 623 325" fill="none" stroke="#147466" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="365" cy="445" r="7" stroke="#147466" stroke-width="4" fill="#147466"/><path d="M604 312l19 13 -19 13" fill="none" stroke="#147466" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="780" cy="325" r="136" stroke="#147466" stroke-width="4" fill="#faf7ef"/><text x="780" y="314" fill="#233b3b" font-size="34" text-anchor="middle">跨领域的</text><text x="780" y="365" fill="#147466" font-size="38" text-anchor="middle">新问题</text>
-<text x="60" y="575" fill="#147466" font-size="30" text-anchor="start">不同兴趣在同一个人身上相遇。</text><text x="940" y="571" fill="#546c68" font-size="20" text-anchor="end">HUBERMAN  /  Q&amp;A</text>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-labelledby="title desc" fill="#2b2723" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif">
+  <title id="title">一堂艺术史课，怎么让人想起眼睛？</title>
+  <desc id="desc">一堂现代艺术史课让休伯曼想起视觉研究，进而联想到眼睛健康与肽研究。</desc>
+  <rect width="960" height="600" fill="#f4efe6"/>
+  <g fill="#8a4b2a" font-size="22" font-weight="600" letter-spacing="2">
+    <text x="48" y="48">FINDING YOUR PASSION  /  CONNECTIONS</text>
+    <text x="912" y="48" text-anchor="end">03 / 07</text>
+  </g>
+  <text x="46" y="108" font-family="Noto Serif CJK SC, Songti SC, serif" font-size="46" font-weight="700">一堂艺术史课，怎么让人想起眼睛？</text>
+  <path d="M48 136H912M48 506H912" stroke="#ddd4c7" stroke-width="3"/>
+  <rect x="48" y="166" width="324" height="88" rx="10" fill="#fbf7f0" stroke="#8a4b2a" stroke-width="3"/>
+  <text x="210" y="221" font-size="31" text-anchor="middle" fill="#8a4b2a" font-weight="600">现代艺术史</text>
+  <rect x="48" y="277" width="324" height="88" rx="10" fill="#fbf7f0" stroke="#ddd4c7" stroke-width="3"/>
+  <text x="210" y="332" font-size="31" text-anchor="middle" font-weight="600">视觉系统研究</text>
+  <rect x="48" y="388" width="324" height="88" rx="10" fill="#fbf7f0" stroke="#ddd4c7" stroke-width="3"/>
+  <text x="210" y="443" font-size="31" text-anchor="middle" font-weight="600">眼睛健康与肽研究</text>
+  <path d="M374 210C475 210 446 321 554 321M374 432C475 432 446 321 554 321M374 321H554" fill="none" stroke="#5f5850" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="554" cy="321" r="10" fill="#8a4b2a"/>
+  <path d="M569 321H615m-11 -10 11 10-11 10" fill="none" stroke="#8a4b2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="628" y="217" width="284" height="208" rx="10" fill="#fbf7f0" stroke="#8a4b2a" stroke-width="3"/>
+  <text x="770" y="283" font-size="34" text-anchor="middle" fill="#8a4b2a" font-weight="700">新的联想</text>
+  <text x="770" y="342" font-size="29" text-anchor="middle">不同兴趣之间</text>
+  <text x="770" y="386" font-size="29" text-anchor="middle">有什么联系？</text>
+  <text x="480" y="565" font-size="31" text-anchor="middle" font-weight="600">接触不同领域，才有机会发现它们之间的联系。</text>
+</svg>

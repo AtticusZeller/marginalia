@@ -1,31 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Noto Sans CJK SC,Microsoft YaHei,system-ui,sans-serif" role="img">
-<title>田地搬不走，数据和代码却能集中 · Land stays put. Code can move.</title>
-<rect x="0" y="0" width="960" height="540" rx="0" fill="#102139" stroke="none"/>
-<rect x="0" y="0" width="960" height="5" rx="0" fill="#85e2c8" stroke="none"/>
-<text x="46" y="48" text-anchor="start" fill="#85e2c8" font-size="17" font-weight="600">YUVAL NOAH HARARI    /    AI + POWER</text>
-<text x="914" y="48" text-anchor="end" fill="#85e2c8" font-size="17" font-weight="600">10    /    21:56</text>
-<text x="46" y="111" text-anchor="start" fill="#f1f5ef" font-size="39" font-weight="700">资源能搬多远？</text>
-<text x="914" y="110" text-anchor="end" fill="#b3c6d7" font-size="21" font-weight="400">Concentrating power</text>
-<path d="M46 139H914 M46 447H914" stroke="#365168" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="152" y="219" text-anchor="middle" fill="#85e2c8" font-size="26" font-weight="600">土地与资源</text>
-<text x="152" y="251" text-anchor="middle" fill="#b3c6d7" font-size="18" font-weight="400">Physical assets</text>
-<path d="M264 180v80" stroke="#85e2c8" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="300" y="163" width="270" height="114" rx="14" fill="#192f49" stroke="#365168"/>
-<text x="435" y="219" text-anchor="middle" fill="#f1f5ef" font-size="26" font-weight="600">麦田、油田</text>
-<text x="435" y="251" text-anchor="middle" fill="#b3c6d7" font-size="18" font-weight="400">Fields, oil wells</text>
-<path d="M586 220H627m-10 -8l10 8 -10 8" stroke="#85e2c8" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="644" y="163" width="270" height="114" rx="14" fill="#192f49" stroke="#85e2c8"/>
-<text x="779" y="219" text-anchor="middle" fill="#85e2c8" font-size="26" font-weight="600">留在原地</text>
-<text x="779" y="251" text-anchor="middle" fill="#b3c6d7" font-size="18" font-weight="400">Bound to place</text>
-<text x="152" y="364" text-anchor="middle" fill="#ffc777" font-size="26" font-weight="600">数字资源</text>
-<text x="152" y="396" text-anchor="middle" fill="#b3c6d7" font-size="18" font-weight="400">Digital assets</text>
-<path d="M264 325v80" stroke="#ffc777" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="300" y="308" width="270" height="114" rx="14" fill="#192f49" stroke="#365168"/>
-<text x="435" y="364" text-anchor="middle" fill="#f1f5ef" font-size="26" font-weight="600">信息、代码</text>
-<text x="435" y="396" text-anchor="middle" fill="#b3c6d7" font-size="18" font-weight="400">Data, code</text>
-<path d="M586 365H627m-10 -8l10 8 -10 8" stroke="#85e2c8" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="644" y="308" width="270" height="114" rx="14" fill="#192f49" stroke="#ffc777"/>
-<text x="779" y="364" text-anchor="middle" fill="#ffc777" font-size="26" font-weight="600">可跨境集中</text>
-<text x="779" y="396" text-anchor="middle" fill="#b3c6d7" font-size="18" font-weight="400">Can centralise</text>
-<text x="480" y="501" text-anchor="middle" fill="#f1f5ef" font-size="24" font-weight="500">权力能集中到什么程度，取决于什么可以移动</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-labelledby="title desc" fill="#2b2723" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif">
+  <title id="title">什么资源能跨境集中？</title>
+  <desc id="desc">麦田和油田无法搬迁；分散各地的数据和代码在技术上可以汇集到少数国家。</desc>
+  <rect width="960" height="600" fill="#f4efe6"/>
+  <g fill="#8a4b2a" font-size="22" font-weight="600" letter-spacing="2">
+    <text x="48" y="48">AI AND POWER  /  CONCENTRATION</text>
+    <text x="912" y="48" text-anchor="end">10 / 18</text>
+  </g>
+  <text x="46" y="108" font-family="Noto Serif CJK SC, Songti SC, serif" font-size="46" font-weight="700">什么资源能跨境集中？</text>
+  <path d="M48 136H912M48 506H912" stroke="#ddd4c7" stroke-width="3"/>
+  <path d="M480 166V476" fill="none" stroke="#ddd4c7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(154 233) scale(1)">
+    <path d="M-57 0L0 -29L57 0L0 29Z" fill="#fbf7f0" stroke="#5f5850" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M-38 10l57-29M-19 20l57-29" fill="none" stroke="#ddd4c7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M0 0V-40" fill="none" stroke="#8a4b2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="-40" r="9" fill="#8a4b2a"/>
+  </g>
+  <g transform="translate(268 306) scale(1)">
+    <path d="M-57 0L0 -29L57 0L0 29Z" fill="#fbf7f0" stroke="#5f5850" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M-38 10l57-29M-19 20l57-29" fill="none" stroke="#ddd4c7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M0 0V-40" fill="none" stroke="#8a4b2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="-40" r="9" fill="#8a4b2a"/>
+  </g>
+  <g transform="translate(369 213) scale(1)">
+    <path d="M-57 0L0 -29L57 0L0 29Z" fill="#fbf7f0" stroke="#5f5850" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M-38 10l57-29M-19 20l57-29" fill="none" stroke="#ddd4c7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M0 0V-40" fill="none" stroke="#8a4b2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="-40" r="9" fill="#8a4b2a"/>
+  </g>
+  <path d="M558 208L708 260" fill="none" stroke="#8a4b2a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 7"/>
+  <rect x="532" y="187" width="52" height="42" rx="3" fill="#fbf7f0" stroke="#5f5850" stroke-width="3"/>
+  <path d="M545 202h26m-26 12h15" fill="none" stroke="#5f5850" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M558 315L708 260" fill="none" stroke="#8a4b2a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 7"/>
+  <rect x="532" y="294" width="52" height="42" rx="3" fill="#fbf7f0" stroke="#5f5850" stroke-width="3"/>
+  <path d="M545 309h26m-26 12h15" fill="none" stroke="#5f5850" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M850 272L708 260" fill="none" stroke="#8a4b2a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 7"/>
+  <rect x="824" y="251" width="52" height="42" rx="3" fill="#fbf7f0" stroke="#5f5850" stroke-width="3"/>
+  <path d="M837 266h26m-26 12h15" fill="none" stroke="#5f5850" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="651" y="210" width="114" height="35" rx="4" fill="#fbf7f0" stroke="#2b2723" stroke-width="3"/>
+  <circle cx="670" cy="227" r="5" fill="#8a4b2a"/>
+  <path d="M692 227H746" fill="none" stroke="#5f5850" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="651" y="248" width="114" height="35" rx="4" fill="#fbf7f0" stroke="#2b2723" stroke-width="3"/>
+  <circle cx="670" cy="265" r="5" fill="#8a4b2a"/>
+  <path d="M692 265H746" fill="none" stroke="#5f5850" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="651" y="286" width="114" height="35" rx="4" fill="#fbf7f0" stroke="#2b2723" stroke-width="3"/>
+  <circle cx="670" cy="303" r="5" fill="#8a4b2a"/>
+  <path d="M692 303H746" fill="none" stroke="#5f5850" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="264" y="407" font-size="34" text-anchor="middle" fill="#8a4b2a" font-weight="700">麦田与油田</text>
+  <text x="264" y="454" font-size="28" text-anchor="middle" fill="#5f5850">土地和矿藏留在当地</text>
+  <text x="696" y="407" font-size="34" text-anchor="middle" fill="#8a4b2a" font-weight="700">数据与代码</text>
+  <text x="696" y="454" font-size="28" text-anchor="middle" fill="#5f5850">可以集中到少数地方</text>
+  <text x="480" y="565" font-size="31" text-anchor="middle" font-weight="600">资源能否搬走，影响当地还能保留多少权力。</text>
 </svg>

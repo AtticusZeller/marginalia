@@ -1,31 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Noto Sans CJK SC,Microsoft YaHei,system-ui,sans-serif" role="img">
-<title>今天最有权力的编辑叫什么名字？ · Who edits the front page now?</title>
-<rect x="0" y="0" width="960" height="540" rx="0" fill="#102139" stroke="none"/>
-<rect x="0" y="0" width="960" height="5" rx="0" fill="#85e2c8" stroke="none"/>
-<text x="46" y="48" text-anchor="start" fill="#85e2c8" font-size="17" font-weight="600">YUVAL NOAH HARARI    /    AI + POWER</text>
-<text x="914" y="48" text-anchor="end" fill="#85e2c8" font-size="17" font-weight="600">09    /    19:56</text>
-<text x="46" y="111" text-anchor="start" fill="#f1f5ef" font-size="39" font-weight="700">信息流里的编辑权</text>
-<text x="914" y="110" text-anchor="end" fill="#b3c6d7" font-size="21" font-weight="400">Setting the agenda</text>
-<path d="M46 139H914 M46 447H914" stroke="#365168" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="152" y="219" text-anchor="middle" fill="#85e2c8" font-size="26" font-weight="600">报刊</text>
-<text x="152" y="251" text-anchor="middle" fill="#b3c6d7" font-size="18" font-weight="400">Print</text>
-<path d="M264 180v80" stroke="#85e2c8" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="300" y="163" width="270" height="114" rx="14" fill="#192f49" stroke="#365168"/>
-<text x="435" y="219" text-anchor="middle" fill="#f1f5ef" font-size="26" font-weight="600">人类编辑</text>
-<text x="435" y="251" text-anchor="middle" fill="#b3c6d7" font-size="18" font-weight="400">Human editor</text>
-<path d="M586 220H627m-10 -8l10 8 -10 8" stroke="#85e2c8" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="644" y="163" width="270" height="114" rx="14" fill="#192f49" stroke="#85e2c8"/>
-<text x="779" y="219" text-anchor="middle" fill="#85e2c8" font-size="26" font-weight="600">次日头版</text>
-<text x="779" y="251" text-anchor="middle" fill="#b3c6d7" font-size="18" font-weight="400">Front page</text>
-<text x="152" y="364" text-anchor="middle" fill="#ffc777" font-size="26" font-weight="600">社交平台</text>
-<text x="152" y="396" text-anchor="middle" fill="#b3c6d7" font-size="18" font-weight="400">Social media</text>
-<path d="M264 325v80" stroke="#ffc777" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="300" y="308" width="270" height="114" rx="14" fill="#192f49" stroke="#365168"/>
-<text x="435" y="364" text-anchor="middle" fill="#f1f5ef" font-size="26" font-weight="600">排序算法</text>
-<text x="435" y="396" text-anchor="middle" fill="#b3c6d7" font-size="18" font-weight="400">Ranking model</text>
-<path d="M586 365H627m-10 -8l10 8 -10 8" stroke="#85e2c8" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="644" y="308" width="270" height="114" rx="14" fill="#192f49" stroke="#ffc777"/>
-<text x="779" y="364" text-anchor="middle" fill="#ffc777" font-size="26" font-weight="600">个人信息流</text>
-<text x="779" y="396" text-anchor="middle" fill="#b3c6d7" font-size="18" font-weight="400">Personal feed</text>
-<text x="480" y="501" text-anchor="middle" fill="#f1f5ef" font-size="24" font-weight="500">每天上百万件事，谁来决定你先看哪一件？</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-labelledby="title desc" fill="#2b2723" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif">
+  <title id="title">谁来决定哪条新闻排第一？</title>
+  <desc id="desc">报纸编辑选择头条，平台的排序算法决定个人信息流的先后次序。</desc>
+  <rect width="960" height="600" fill="#f4efe6"/>
+  <g fill="#8a4b2a" font-size="22" font-weight="600" letter-spacing="2">
+    <text x="48" y="48">AI AND POWER  /  EDITORIAL POWER</text>
+    <text x="912" y="48" text-anchor="end">09 / 18</text>
+  </g>
+  <text x="46" y="108" font-family="Noto Serif CJK SC, Songti SC, serif" font-size="46" font-weight="700">谁来决定哪条新闻排第一？</text>
+  <path d="M48 136H912M48 506H912" stroke="#ddd4c7" stroke-width="3"/>
+  <path d="M480 165V477" fill="none" stroke="#ddd4c7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="129" y="174" width="270" height="182" rx="3" fill="#fbf7f0" stroke="#2b2723" stroke-width="4"/>
+  <path d="M150 200H378M150 216H378" fill="none" stroke="#2b2723" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="150" y="234" width="99" height="96" rx="2" fill="#ddd4c7"/>
+  <path d="M268 242H378M268 265H378M268 288H378M268 311H349" fill="none" stroke="#5f5850" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M165 308L194 272L213 292L235 263" fill="none" stroke="#8a4b2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="612" y="180" width="204" height="48" rx="5" fill="#fbf7f0" stroke="#8a4b2a" stroke-width="3"/>
+  <text x="627" y="213" font-size="25" fill="#8a4b2a" font-weight="600">03</text>
+  <path d="M684 197h110m-110 15h71" fill="none" stroke="#5f5850" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="612" y="244" width="204" height="48" rx="5" fill="#fbf7f0" stroke="#ddd4c7" stroke-width="3"/>
+  <text x="627" y="277" font-size="25" fill="#8a4b2a" font-weight="600">01</text>
+  <path d="M684 261h110m-110 15h71" fill="none" stroke="#5f5850" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="612" y="308" width="204" height="48" rx="5" fill="#fbf7f0" stroke="#ddd4c7" stroke-width="3"/>
+  <text x="627" y="341" font-size="25" fill="#8a4b2a" font-weight="600">02</text>
+  <path d="M684 325h110m-110 15h71" fill="none" stroke="#5f5850" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M553 333L592 203M553 203L592 267M553 267L592 331" fill="none" stroke="#5f5850" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="553" cy="203" r="6" fill="#8a4b2a"/>
+  <circle cx="553" cy="267" r="6" fill="#8a4b2a"/>
+  <circle cx="553" cy="331" r="6" fill="#8a4b2a"/>
+  <text x="264" y="411" font-size="34" text-anchor="middle" fill="#8a4b2a" font-weight="700">报纸头版</text>
+  <text x="264" y="456" font-size="28" text-anchor="middle" fill="#5f5850">编辑挑选当天的头条</text>
+  <text x="696" y="411" font-size="34" text-anchor="middle" fill="#8a4b2a" font-weight="700">个人信息流</text>
+  <text x="696" y="456" font-size="28" text-anchor="middle" fill="#5f5850">算法决定每个人先看什么</text>
+  <text x="480" y="565" font-size="31" text-anchor="middle" font-weight="600">编辑权也可以掌握在一套没有人名的算法手里。</text>
 </svg>

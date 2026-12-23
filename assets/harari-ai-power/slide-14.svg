@@ -1,31 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Noto Sans CJK SC,Microsoft YaHei,system-ui,sans-serif" role="img">
-<title>马看得见树，为什么看不见金融市场？ · A horse cannot see a bond market</title>
-<rect x="0" y="0" width="960" height="540" rx="0" fill="#102139" stroke="none"/>
-<rect x="0" y="0" width="960" height="5" rx="0" fill="#85e2c8" stroke="none"/>
-<text x="46" y="48" text-anchor="start" fill="#85e2c8" font-size="17" font-weight="600">YUVAL NOAH HARARI    /    AI + POWER</text>
-<text x="914" y="48" text-anchor="end" fill="#85e2c8" font-size="17" font-weight="600">14    /    35:38</text>
-<text x="46" y="111" text-anchor="start" fill="#f1f5ef" font-size="39" font-weight="700">马眼中的世界</text>
-<text x="914" y="110" text-anchor="end" fill="#b3c6d7" font-size="21" font-weight="400">What a horse can see</text>
-<path d="M46 139H914 M46 447H914" stroke="#365168" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="152" y="219" text-anchor="middle" fill="#85e2c8" font-size="26" font-weight="600">可见</text>
-<text x="152" y="251" text-anchor="middle" fill="#b3c6d7" font-size="18" font-weight="400">Visible</text>
-<path d="M264 180v80" stroke="#85e2c8" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="300" y="163" width="270" height="114" rx="14" fill="#192f49" stroke="#365168"/>
-<text x="435" y="219" text-anchor="middle" fill="#f1f5ef" font-size="26" font-weight="600">人、树、房屋</text>
-<text x="435" y="251" text-anchor="middle" fill="#b3c6d7" font-size="18" font-weight="400">People and places</text>
-<path d="M586 220H627m-10 -8l10 8 -10 8" stroke="#85e2c8" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="644" y="163" width="270" height="114" rx="14" fill="#192f49" stroke="#85e2c8"/>
-<text x="779" y="219" text-anchor="middle" fill="#85e2c8" font-size="26" font-weight="600">生活环境</text>
-<text x="779" y="251" text-anchor="middle" fill="#b3c6d7" font-size="18" font-weight="400">Surroundings</text>
-<text x="152" y="364" text-anchor="middle" fill="#ffc777" font-size="26" font-weight="600">不可见</text>
-<text x="152" y="396" text-anchor="middle" fill="#b3c6d7" font-size="18" font-weight="400">Invisible</text>
-<path d="M264 325v80" stroke="#ffc777" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="300" y="308" width="270" height="114" rx="14" fill="#192f49" stroke="#365168"/>
-<text x="435" y="364" text-anchor="middle" fill="#f1f5ef" font-size="26" font-weight="600">公司、债券</text>
-<text x="435" y="396" text-anchor="middle" fill="#b3c6d7" font-size="18" font-weight="400">Markets and debt</text>
-<path d="M586 365H627m-10 -8l10 8 -10 8" stroke="#85e2c8" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="644" y="308" width="270" height="114" rx="14" fill="#192f49" stroke="#ffc777"/>
-<text x="779" y="364" text-anchor="middle" fill="#ffc777" font-size="26" font-weight="600">谁买下它</text>
-<text x="779" y="396" text-anchor="middle" fill="#b3c6d7" font-size="18" font-weight="400">Who buys it</text>
-<text x="480" y="501" text-anchor="middle" fill="#f1f5ef" font-size="24" font-weight="500">一套系统可以影响你，即使你不知道它存在</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-labelledby="title desc" fill="#2b2723" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif">
+  <title id="title">马看不见市场，市场却影响它</title>
+  <desc id="desc">马能看见房子，却无法理解影响它住处的金融市场。哈拉里借此比喻人类可能面对的处境。</desc>
+  <rect width="960" height="600" fill="#f4efe6"/>
+  <g fill="#8a4b2a" font-size="22" font-weight="600" letter-spacing="2">
+    <text x="48" y="48">AI AND POWER  /  HIDDEN SYSTEMS</text>
+    <text x="912" y="48" text-anchor="end">14 / 18</text>
+  </g>
+  <text x="46" y="108" font-family="Noto Serif CJK SC, Songti SC, serif" font-size="46" font-weight="700">马看不见市场，市场却影响它</text>
+  <path d="M48 136H912M48 506H912" stroke="#ddd4c7" stroke-width="3"/>
+  <rect x="48" y="163" width="443" height="315" rx="10" fill="#fbf7f0"/>
+  <path d="M74 444H462" fill="none" stroke="#5f5850" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M340 444V337H444V444M321 342L392 279L462 342Z" fill="#ddd4c7" stroke="#2b2723" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="376" y="383" width="34" height="60" rx="1" fill="#fbf7f0" stroke="#2b2723" stroke-width="3"/>
+  <path d="M115 444Q136 410 134 376L124 348Q112 310 157 272L179 241L182 274L224 267L251 237L248 282L284 336L309 358Q321 378 301 395L276 400L219 363Q211 408 227 444Z" fill="#f4efe6" stroke="#2b2723" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M175 279Q113 322 113 388L94 415M144 310L119 329M139 334L114 355" fill="none" stroke="#5f5850" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="235" cy="312" r="6" fill="#2b2723"/>
+  <circle cx="292" cy="371" r="5" fill="#8a4b2a"/>
+  <path d="M92 202H450" fill="none" stroke="#ddd4c7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 8"/>
+  <circle cx="125" cy="202" r="10" fill="#fbf7f0" stroke="#8a4b2a" stroke-width="4"/>
+  <circle cx="265" cy="202" r="10" fill="#fbf7f0" stroke="#8a4b2a" stroke-width="4"/>
+  <circle cx="408" cy="202" r="10" fill="#fbf7f0" stroke="#8a4b2a" stroke-width="4"/>
+  <path d="M408 214V264" fill="none" stroke="#8a4b2a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 7"/>
+  <text x="535" y="215" font-size="34" fill="#8a4b2a" font-weight="700">马看得见的</text>
+  <text x="535" y="266" font-size="29">人、树、住处</text>
+  <path d="M535 321H912" fill="none" stroke="#ddd4c7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="535" y="385" font-size="34" fill="#8a4b2a" font-weight="700">马看不见的</text>
+  <text x="535" y="435" font-size="29">公司、股票、债券</text>
+  <text x="480" y="565" font-size="31" text-anchor="middle" font-weight="600">一套金融系统能决定谁买下这匹马、它住在哪里。</text>
 </svg>

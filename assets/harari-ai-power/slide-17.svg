@@ -1,31 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Noto Sans CJK SC,Microsoft YaHei,system-ui,sans-serif" role="img">
-<title>精灵能实现愿望，谁来选愿望？ · Who chooses the wishes?</title>
-<rect x="0" y="0" width="960" height="540" rx="0" fill="#102139" stroke="none"/>
-<rect x="0" y="0" width="960" height="5" rx="0" fill="#85e2c8" stroke="none"/>
-<text x="46" y="48" text-anchor="start" fill="#85e2c8" font-size="17" font-weight="600">YUVAL NOAH HARARI    /    AI + POWER</text>
-<text x="914" y="48" text-anchor="end" fill="#85e2c8" font-size="17" font-weight="600">17    /    44:00</text>
-<text x="46" y="111" text-anchor="start" fill="#f1f5ef" font-size="39" font-weight="700">愿望与神灯精灵</text>
-<text x="914" y="110" text-anchor="end" fill="#b3c6d7" font-size="21" font-weight="400">Choosing a wish</text>
-<path d="M46 139H914 M46 447H914" stroke="#365168" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="152" y="219" text-anchor="middle" fill="#85e2c8" font-size="26" font-weight="600">智慧</text>
-<text x="152" y="251" text-anchor="middle" fill="#b3c6d7" font-size="18" font-weight="400">Wisdom</text>
-<path d="M264 180v80" stroke="#85e2c8" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="300" y="163" width="270" height="114" rx="14" fill="#192f49" stroke="#365168"/>
-<text x="435" y="219" text-anchor="middle" fill="#f1f5ef" font-size="26" font-weight="600">想要什么？</text>
-<text x="435" y="251" text-anchor="middle" fill="#b3c6d7" font-size="18" font-weight="400">What do I want?</text>
-<path d="M586 220H627m-10 -8l10 8 -10 8" stroke="#85e2c8" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="644" y="163" width="270" height="114" rx="14" fill="#192f49" stroke="#85e2c8"/>
-<text x="779" y="219" text-anchor="middle" fill="#85e2c8" font-size="26" font-weight="600">选择目标</text>
-<text x="779" y="251" text-anchor="middle" fill="#b3c6d7" font-size="18" font-weight="400">Choose the goal</text>
-<text x="152" y="364" text-anchor="middle" fill="#ffc777" font-size="26" font-weight="600">智能</text>
-<text x="152" y="396" text-anchor="middle" fill="#b3c6d7" font-size="18" font-weight="400">Intelligence</text>
-<path d="M264 325v80" stroke="#ffc777" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="300" y="308" width="270" height="114" rx="14" fill="#192f49" stroke="#365168"/>
-<text x="435" y="364" text-anchor="middle" fill="#f1f5ef" font-size="26" font-weight="600">如何实现？</text>
-<text x="435" y="396" text-anchor="middle" fill="#b3c6d7" font-size="18" font-weight="400">How do I get it?</text>
-<path d="M586 365H627m-10 -8l10 8 -10 8" stroke="#85e2c8" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="644" y="308" width="270" height="114" rx="14" fill="#192f49" stroke="#ffc777"/>
-<text x="779" y="364" text-anchor="middle" fill="#ffc777" font-size="26" font-weight="600">解决问题</text>
-<text x="779" y="396" text-anchor="middle" fill="#b3c6d7" font-size="18" font-weight="400">Solve the problem</text>
-<text x="480" y="501" text-anchor="middle" fill="#f1f5ef" font-size="24" font-weight="500">实现愿望的成本越低，选择愿望就越重要</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-labelledby="title desc" fill="#2b2723" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif">
+  <title id="title">精灵能实现愿望，谁来选愿望？</title>
+  <desc id="desc">智慧判断要追求哪个目标，智能解决如何实现它。图中以治好癌症为例。</desc>
+  <rect width="960" height="600" fill="#f4efe6"/>
+  <g fill="#8a4b2a" font-size="22" font-weight="600" letter-spacing="2">
+    <text x="48" y="48">AI AND POWER  /  WISDOM AND INTELLIGENCE</text>
+    <text x="912" y="48" text-anchor="end">17 / 18</text>
+  </g>
+  <text x="46" y="108" font-family="Noto Serif CJK SC, Songti SC, serif" font-size="46" font-weight="700">精灵能实现愿望，谁来选愿望？</text>
+  <path d="M48 136H912M48 506H912" stroke="#ddd4c7" stroke-width="3"/>
+  <rect x="48" y="249" width="262" height="144" rx="10" fill="#fbf7f0" stroke="#8a4b2a" stroke-width="3"/>
+  <text x="179" y="313" font-size="32" text-anchor="middle" fill="#8a4b2a" font-weight="700">智慧</text>
+  <text x="179" y="356" font-size="26" text-anchor="middle" fill="#5f5850">Wisdom</text>
+  <path d="M311 321H366V209H424M366 321V433H424" fill="none" stroke="#5f5850" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M366 321H412m-11 -10 11 10-11 10" fill="none" stroke="#8a4b2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="424" y="166" width="226" height="86" rx="10" fill="#fbf7f0" stroke="#ddd4c7" stroke-width="3"/>
+  <text x="537" y="220" font-size="29" text-anchor="middle" font-weight="700">登上火星</text>
+  <rect x="424" y="278" width="226" height="86" rx="10" fill="#fbf7f0" stroke="#8a4b2a" stroke-width="3"/>
+  <text x="537" y="332" font-size="29" text-anchor="middle" fill="#8a4b2a" font-weight="700">治好癌症</text>
+  <rect x="424" y="390" width="226" height="86" rx="10" fill="#fbf7f0" stroke="#ddd4c7" stroke-width="3"/>
+  <text x="537" y="444" font-size="29" text-anchor="middle" font-weight="700">赚十亿美元</text>
+  <path d="M662 321H706m-11 -10 11 10-11 10" fill="none" stroke="#8a4b2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="718" y="249" width="194" height="144" rx="10" fill="#fbf7f0" stroke="#ddd4c7" stroke-width="3"/>
+  <text x="815" y="313" font-size="32" text-anchor="middle" font-weight="700">智能</text>
+  <text x="815" y="356" font-size="26" text-anchor="middle" fill="#5f5850">Intelligence</text>
+  <text x="179" y="209" font-size="28" text-anchor="middle" fill="#5f5850">选哪个目标？</text>
+  <text x="815" y="209" font-size="28" text-anchor="middle" fill="#5f5850">怎样实现？</text>
+  <text x="480" y="565" font-size="31" text-anchor="middle" font-weight="600">实现愿望越容易，越要想清楚什么值得追求。</text>
 </svg>

@@ -1,19 +1,41 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" font-family="Noto Sans CJK SC, sans-serif">
-<title>今天的行动，长远的目标</title>
-<rect x="0" y="0" width="960" height="500" rx="14" fill="#faf7ed"/>
-<text x="55" y="53" fill="#ae4d32" font-size="18" font-weight="700" text-anchor="start">06   /   MOTIVATION</text>
-<text x="55" y="111" fill="#183e43" font-size="37" font-weight="700" text-anchor="start">今天的行动，长远的目标</text>
-<path d="M55 401H905" stroke="#d7e9e1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-<text x="480" y="457" fill="#183e43" font-size="23" font-weight="500" text-anchor="middle">从一小段具体材料，想到自己和家人今后的生活</text>
-<rect x="68" y="197" width="224" height="135" rx="14" fill="#d7e9e1"/>
-<text x="180" y="258" fill="#183e43" font-size="30" font-weight="700" text-anchor="middle">今天的一节课</text>
-<text x="180" y="297" fill="#247265" font-size="20" font-weight="500" text-anchor="middle">Today</text>
-<path d="M304 264h50m-13 -12l13 12 -13 12" stroke="#ae4d32" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-<rect x="368" y="197" width="224" height="135" rx="14" fill="#d7e9e1"/>
-<text x="480" y="258" fill="#183e43" font-size="30" font-weight="700" text-anchor="middle">完成学业</text>
-<text x="480" y="297" fill="#247265" font-size="20" font-weight="500" text-anchor="middle">Graduation</text>
-<path d="M604 264h50m-13 -12l13 12 -13 12" stroke="#ae4d32" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-<rect x="668" y="197" width="224" height="135" rx="14" fill="#183e43"/>
-<text x="780" y="258" fill="#faf7ed" font-size="30" font-weight="700" text-anchor="middle">想过的生活</text>
-<text x="780" y="297" fill="#d7e9e1" font-size="20" font-weight="500" text-anchor="middle">Long-term aim</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-labelledby="title desc" fill="#2b2723" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif">
+  <title id="title">今天读的这一页，和将来有什么关系？</title>
+  <desc id="desc">把今天的一节课、完成医学学业和改善家人生活的愿望放在一起看。</desc>
+  <rect width="960" height="600" fill="#f4efe6"/>
+  <g fill="#8a4b2a" font-size="22" font-weight="600" letter-spacing="2">
+    <text x="48" y="48">STUDY HABITS  /  MOTIVATION</text>
+    <text x="912" y="48" text-anchor="end">06 / 08</text>
+  </g>
+  <text x="46" y="108" font-family="Noto Serif CJK SC, Songti SC, serif" font-size="46" font-weight="700">今天读的这一页，和将来有什么关系？</text>
+  <path d="M48 136H912M48 506H912" stroke="#ddd4c7" stroke-width="3"/>
+  <path d="M292 266H359m-11 -10 11 10-11 10" fill="none" stroke="#8a4b2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M601 266H668m-11 -10 11 10-11 10" fill="none" stroke="#8a4b2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="180" y="403" font-size="34" text-anchor="middle" fill="#8a4b2a" font-weight="700">今天</text>
+  <text x="180" y="452" font-size="27" text-anchor="middle" fill="#5f5850">读懂一小节</text>
+  <text x="480" y="403" font-size="34" text-anchor="middle" fill="#8a4b2a" font-weight="700">完成学业</text>
+  <text x="480" y="452" font-size="27" text-anchor="middle" fill="#5f5850">从医学院毕业</text>
+  <text x="780" y="403" font-size="34" text-anchor="middle" fill="#8a4b2a" font-weight="700">长远愿望</text>
+  <text x="780" y="452" font-size="27" text-anchor="middle" fill="#5f5850">改善家人的生活</text>
+  <g transform="translate(180 262) scale(1.22)">
+    <path d="M-70 -40Q-34 -48 0 -29Q34 -48 70 -40V49Q34 41 0 60Q-34 41-70 49Z" fill="#ddd4c7" stroke="#2b2723" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M-61 -53Q-25 -55 0 -38Q25 -55 61 -53V34Q25 32 0 49Q-25 32-61 34Z" fill="#fbf7f0" stroke="#2b2723" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M0 -37V48" fill="none" stroke="#2b2723" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M-48 -29l34 8M-48 -9l34 8M-48 11l23 5M48 -29l-34 8M48 -9l-34 8M48 11l-23 5" fill="none" stroke="#8a4b2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <path d="M420 268V307Q480 351 540 307V268" fill="#ddd4c7" stroke="#2b2723" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M375 242L480 196L585 242L480 288Z" fill="#fbf7f0" stroke="#2b2723" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M480 242L566 273V316" fill="none" stroke="#8a4b2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="480" cy="242" r="6" fill="#8a4b2a"/>
+  <path d="M558 332L566 310L574 332Z" fill="#8a4b2a" stroke="#8a4b2a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M704 262L780 192L856 262V340H704Z" fill="#fbf7f0" stroke="#2b2723" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M682 269L780 178L878 269" fill="none" stroke="#2b2723" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(748 292) scale(0.97)">
+    <circle cx="0" cy="-17" r="14" fill="#fbf7f0" stroke="#2b2723" stroke-width="4"/>
+    <path d="M-26 26V18Q-26 3 0 3T26 18V26Z" fill="#ddd4c7" stroke="#2b2723" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(811 292) scale(0.97)">
+    <circle cx="0" cy="-17" r="14" fill="#fbf7f0" stroke="#2b2723" stroke-width="4"/>
+    <path d="M-26 26V18Q-26 3 0 3T26 18V26Z" fill="#ddd4c7" stroke="#2b2723" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="480" y="565" font-size="31" text-anchor="middle" font-weight="600">受访学生谈到的愿望，常常延伸到毕业以后的生活。</text>
 </svg>
