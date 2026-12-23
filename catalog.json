@@ -1,5 +1,33 @@
 [
   {
+    "slug": "postmodern-robotics-mit",
+    "title": "Postmodern robotics",
+    "title_zh": "后现代机器人学：智能体大模型重塑研究版图之后，我们还剩下什么？",
+    "speaker": "Leslie Pack Kaelbling",
+    "kicker": "MIT CSAIL LIS Blog",
+    "duration": "约 9 分钟阅读",
+    "source_type": "article",
+    "source_name": "MIT CSAIL LIS Blog",
+    "source_url": "https://lis.csail.mit.edu/blog/2026-11-postmodern-robotics/",
+    "visibility": "public",
+    "published_at": "2026-11-23",
+    "added_at": "2026-12-23",
+    "tags": [
+      "robotics",
+      "ai-agents",
+      "embodied-ai",
+      "research"
+    ],
+    "topics": [
+      "ai-agents"
+    ],
+    "visual_kind": "节",
+    "slides": 6,
+    "has_ai_guide": true,
+    "page": "talks/postmodern-robotics-mit.html",
+    "cover": ""
+  },
+  {
     "slug": "ai-10x-acceleration-in-2027",
     "title": "AI 10X Acceleration in 2027",
     "title_zh": "2027 年 AI 十倍加速：指数能力、智能体集群与时间错位",

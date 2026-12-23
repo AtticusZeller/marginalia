@@ -10,6 +10,7 @@ Public URL pattern: `https://marginalia-b37.pages.dev/talks/<slug>.md`
 - [OpenAI CEO 谈 AI 将把我们带向何方 (OpenAI CEO on Where AI Takes Us Next)](talks/altman-where-ai-takes-us.md): 当机器以秒级推进而人类制度仍按年演化，真正的分水岭不是某项技术突破，而是人类能否在能力差距失控前守住理解力、决定权与分配规则，把这场变革导向「文艺复兴」而非以交出自主权换取富足。
 - [主动式智能体工程：何时行动，何时保持安静？ (Proactive Agent Engineering)](talks/runkle-proactive-agents-cjii.md): 当个人智能体从「等你下提示」转向「响应事件并主动给你派活」，核心工程难题已从面向模型的上下文工程，扩展为保护人类有限注意力的「注意力工程」与分层记忆治理。
 - [斯科特·托林斯基：用 AI 写代码更高效了，我却从没这么累过 ("I'm more productive, but I've never felt so tired." — Scott Tolinski, @syntaxfm)](talks/tolinski-ai-fatigue.md): AI 把编程产能推高之后，不确定的回报机制、隐性交付通胀与多智能体并发切换正把开发者拖进新型倦怠——要避免「效率更高却前所未有地疲惫」，必须靠硬边界夺回注意力与离线休息。
+- [后现代机器人学：智能体大模型重塑研究版图之后，我们还剩下什么？ (Postmodern robotics)](talks/postmodern-robotics-mit.md): Kaelbling 认为，从零样本演示走向实用的通用机器人，关键在于设计能调用现有工具、兼顾实时响应与安全的认知架构。
 - [重塑 Claude Code 最佳实践：从人工盯盘到云端多会话编排 (Rethinking Claude Code Best Practices)](talks/lydia-claude-code.md): 模型能力跨过拐点后，Claude Code 的最佳实践已从「人盯单会话」演进为「多会话云端编排」——人不再亲自微操，而是把引导、审批、限权、验收与调度五项职责逐一移交给模型、Harness 与运行环境。
 - [除了我写的，所有代码都是垃圾：如何把 AI 产出的 Slop 炼成黄金 (All Code Is Slop (Except Mine))](talks/all-code-is-slop-except-mine.md): 把 AI 产出的 Slop 炼成黄金，靠的不是多写 `AGENTS.md` 或直接上「软件工厂」，而是按倒金字塔先夯实确定性代码约束与验证底座——当内循环默认产出高质量代码，单月 11,000 PR 与 0.5% 回滚率才会水到渠成。
 - [AI 写了代码，工程师还要做什么？ (AI Writes the Code. So What's Left for Engineers?)](talks/voss-ai-engineering-kspz.md): 当 AI 让写代码的成本趋近于零，工程瓶颈并不会消失，只会按约束理论一路向下游转移——最终卡住所有团队的，是弄清用户真实需求、把隐性判断写成规格与评测的「产品工程」能力。
