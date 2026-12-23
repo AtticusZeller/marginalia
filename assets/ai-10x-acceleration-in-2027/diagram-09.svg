@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-labelledby="title desc" fill="#2b2723" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif">
+  <title id="title">叫「蜂群」，还是叫「团队」？</title>
+  <desc id="desc">左侧的六个点朝不同方向飞散，右侧的六个点围绕共同目标协作。作者用两种比喻说明命名会影响公众对智能体的第一印象。</desc>
+  <rect width="960" height="600" fill="#f4efe6"/>
+  <g fill="#8a4b2a" font-size="22" font-weight="600" letter-spacing="2">
+    <text x="48" y="48">AI 10X ACCELERATION IN 2027</text>
+    <text x="912" y="48" text-anchor="end">09 / 20</text>
+  </g>
+  <text x="46" y="108" font-family="Noto Serif CJK SC, Songti SC, serif" font-size="46" font-weight="700">叫「蜂群」，还是叫「团队」？</text>
+  <path d="M48 136H912M48 506H912" stroke="#ddd4c7" stroke-width="3"/>
+  <rect x="48" y="164" width="410" height="313" rx="10" fill="#fbf7f0"/>
+  <rect x="502" y="164" width="410" height="313" rx="10" fill="#fbf7f0"/>
+  <g text-anchor="middle" font-size="33" font-weight="700">
+    <text x="253" y="215">蜂群 · Swarm</text>
+    <text x="707" y="215" fill="#8a4b2a">团队 · Team</text>
+  </g>
+  <g fill="none" stroke="#5f5850" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M155 293L103 266M120 263L103 266L110 282M228 325L258 274M261 290L258 274L242 281"/>
+    <path d="M325 289L391 283M381 295L391 283L379 273M151 357L112 385M114 370L112 385L128 386"/>
+    <path d="M284 344L250 391M248 375L250 391L266 386M342 335L381 375M365 374L381 375L381 359"/>
+    <path d="M611 282L803 370M611 370L803 282M707 257V395"/>
+    <circle cx="707" cy="326" r="28" fill="#fbf7f0" stroke="#8a4b2a"/>
+    <path d="M693 326L703 336L721 316" stroke="#8a4b2a" stroke-width="5"/>
+  </g>
+  <g fill="#8a4b2a">
+    <circle cx="155" cy="293" r="12"/><circle cx="228" cy="325" r="12"/><circle cx="325" cy="289" r="12"/>
+    <circle cx="151" cy="357" r="12"/><circle cx="284" cy="344" r="12"/><circle cx="342" cy="335" r="12"/>
+    <circle cx="611" cy="282" r="12"/><circle cx="707" cy="257" r="12"/><circle cx="803" cy="282" r="12"/>
+    <circle cx="611" cy="370" r="12"/><circle cx="707" cy="395" r="12"/><circle cx="803" cy="370" r="12"/>
+  </g>
+  <g text-anchor="middle" font-size="29" fill="#5f5850">
+    <text x="253" y="450">四处飞散，难以控制</text>
+    <text x="707" y="450">分工协作，目标一致</text>
+  </g>
+  <text x="480" y="565" text-anchor="middle" font-size="31" font-weight="600">名字会影响人们先想到威胁，还是想到帮手。</text>
+</svg>

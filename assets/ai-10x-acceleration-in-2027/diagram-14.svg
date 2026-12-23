@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-labelledby="title desc" fill="#2b2723" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif">
+  <title id="title">重写内核更快，换芯片更容易？</title>
+  <desc id="desc">同一项计算任务可以通过不同的内核适配两种芯片。双向箭头表示硬件设计和软件实现可以相互调整。</desc>
+  <rect width="960" height="600" fill="#f4efe6"/>
+  <g fill="#8a4b2a" font-size="22" font-weight="600" letter-spacing="2">
+    <text x="48" y="48">AI 10X ACCELERATION IN 2027</text>
+    <text x="912" y="48" text-anchor="end">14 / 20</text>
+  </g>
+  <text x="46" y="108" font-family="Noto Serif CJK SC, Songti SC, serif" font-size="46" font-weight="700">重写内核更快，换芯片更容易？</text>
+  <path d="M48 136H912M48 506H912" stroke="#ddd4c7" stroke-width="3"/>
+  <defs>
+    <g id="chip" stroke="#2b2723" fill="none" stroke-width="4" stroke-linejoin="round">
+      <path d="M-22 -47V-31M0 -47V-31M22 -47V-31M-22 31V47M0 31V47M22 31V47M-47 -22H-31M-47 0H-31M-47 22H-31M31 -22H47M31 0H47M31 22H47"/>
+      <rect x="-34" y="-34" width="68" height="68" rx="6" fill="#fbf7f0"/>
+    </g>
+  </defs>
+  <g fill="#fbf7f0" stroke="#ddd4c7" stroke-width="3">
+    <rect x="48" y="267" width="239" height="108" rx="10"/>
+    <rect x="368" y="173" width="210" height="108" rx="10"/>
+    <rect x="368" y="361" width="210" height="108" rx="10"/>
+  </g>
+  <g fill="none" stroke="#8a4b2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M288 321H326V227H357M346 217L357 227L346 237M326 321V415H357M346 405L357 415L346 425"/>
+    <path d="M591 227H695M603 217L591 227L603 237M683 217L695 227L683 237"/>
+    <path d="M591 415H695M603 405L591 415L603 425M683 405L695 415L683 425"/>
+  </g>
+  <use href="#chip" x="755" y="227"/>
+  <use href="#chip" x="755" y="415"/>
+  <rect x="736" y="208" width="38" height="38" fill="#8a4b2a"/>
+  <path d="M736 396H752V412H736ZM758 396H774V412H758ZM736 418H752V434H736ZM758 418H774V434H758Z" fill="#8a4b2a"/>
+  <g font-size="31" font-weight="600" text-anchor="middle">
+    <text x="168" y="332">同一计算任务</text>
+    <text x="473" y="238" fill="#8a4b2a">内核 A</text>
+    <text x="473" y="426" fill="#8a4b2a">内核 B</text>
+    <text x="863" y="238">芯片 A</text>
+    <text x="863" y="426">芯片 B</text>
+  </g>
+  <text x="368" y="331" font-size="28" fill="#5f5850">开发耗时：一年 → 几天（作者设想）</text>
+  <text x="480" y="565" text-anchor="middle" font-size="31" font-weight="600">作者预计，芯片与软件的协同设计会更普遍。</text>
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-labelledby="title desc" fill="#2b2723" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif">
+  <title id="title">同一年，三种不同的「现在」</title>
+  <desc id="desc">三条平行时间线上，三个圆点分别停在过去、今天和未来。百分比是作者对 AI 使用体验差异的比喻，不是人口统计。</desc>
+  <rect width="960" height="600" fill="#f4efe6"/>
+  <g fill="#8a4b2a" font-size="22" font-weight="600" letter-spacing="2">
+    <text x="48" y="48">AI 10X ACCELERATION IN 2027</text>
+    <text x="912" y="48" text-anchor="end">20 / 20</text>
+  </g>
+  <text x="46" y="108" font-family="Noto Serif CJK SC, Songti SC, serif" font-size="46" font-weight="700">同一年，三种不同的「现在」</text>
+  <path d="M48 136H912M48 506H912" stroke="#ddd4c7" stroke-width="3"/>
+  <rect x="48" y="280" width="864" height="94" fill="#fbf7f0"/>
+  <path d="M48 280H912M48 374H912M265 160V477" stroke="#ddd4c7" stroke-width="2"/>
+  <g font-size="28" text-anchor="middle" fill="#5f5850">
+    <text x="157" y="193">作者的比喻</text>
+    <text x="381" y="193">一两年前</text>
+    <text x="593" y="193">今天</text>
+    <text x="805" y="193">未来</text>
+  </g>
+  <g stroke="#ddd4c7" stroke-width="3" stroke-dasharray="7 7">
+    <path d="M381 210V456M593 210V456M805 210V456"/>
+  </g>
+  <g fill="none" stroke="#5f5850" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M300 241H889M877 231L889 241L877 251M300 327H889M877 317L889 327L877 337M300 421H889M877 411L889 421L877 431"/>
+  </g>
+  <g fill="#8a4b2a">
+    <circle cx="381" cy="241" r="14"/><circle cx="593" cy="327" r="14"/><circle cx="805" cy="421" r="14"/>
+  </g>
+  <g font-size="36" font-weight="700" fill="#8a4b2a" text-anchor="middle">
+    <text x="157" y="254">99%</text>
+    <text x="157" y="340">1%</text>
+    <text x="157" y="434">0.0001%</text>
+  </g>
+  <text x="480" y="565" text-anchor="middle" font-size="31" font-weight="600">作者相信，今天的差距会随着 AI 普及逐渐缩小。</text>
+</svg>

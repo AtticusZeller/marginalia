@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-labelledby="title desc" fill="#2b2723" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif">
+  <title id="title">生物模型开放之后，谁来把关？</title>
+  <desc id="desc">天平两端分别是个人医疗需求与生物安全。作者认为，随着生物模型普及，关键实验设备可能成为监管的重点。</desc>
+  <rect width="960" height="600" fill="#f4efe6"/>
+  <g fill="#8a4b2a" font-size="22" font-weight="600" letter-spacing="2">
+    <text x="48" y="48">AI 10X ACCELERATION IN 2027</text>
+    <text x="912" y="48" text-anchor="end">16 / 20</text>
+  </g>
+  <text x="46" y="108" font-family="Noto Serif CJK SC, Songti SC, serif" font-size="46" font-weight="700">生物模型开放之后，谁来把关？</text>
+  <path d="M48 136H912M48 506H912" stroke="#ddd4c7" stroke-width="3"/>
+  <rect x="48" y="164" width="864" height="314" rx="10" fill="#fbf7f0"/>
+  <g stroke="#5f5850" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M480 213V378M420 378H540M273 218H687" stroke="#2b2723" stroke-width="6"/>
+    <circle cx="480" cy="218" r="13" fill="#8a4b2a" stroke="#fbf7f0"/>
+    <path d="M181 349L273 218L365 349M595 349L687 218L779 349"/>
+    <path d="M181 349H365Q350 383 273 383Q196 383 181 349ZM595 349H779Q764 383 687 383Q610 383 595 349Z" fill="#ddd4c7"/>
+  </g>
+  <path d="M264 278H282V297H301V315H282V334H264V315H245V297H264Z" fill="#8a4b2a"/>
+  <path d="M687 274L715 285V303Q715 324 687 336Q659 324 659 303V285ZM674 302L684 312L701 294" fill="none" stroke="#8a4b2a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <g text-anchor="middle" font-size="32" font-weight="700">
+    <text x="273" y="441">个人医疗需求</text>
+    <text x="687" y="441">生物安全</text>
+  </g>
+  <text x="480" y="565" text-anchor="middle" font-size="31" font-weight="600">作者预计，关键实验设备可能成为监管重点。</text>
+</svg>
