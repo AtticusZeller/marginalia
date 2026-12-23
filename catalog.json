@@ -21,11 +21,11 @@
     "topics": [
       "ai-agents"
     ],
-    "visual_kind": "节",
+    "visual_kind": "概念图解",
     "slides": 6,
     "has_ai_guide": true,
     "page": "talks/postmodern-robotics-mit.html",
-    "cover": ""
+    "cover": "assets/postmodern-robotics-mit/fig-01.svg"
   },
   {
     "slug": "ai-10x-acceleration-in-2027",

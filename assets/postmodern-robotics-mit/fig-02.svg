@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-labelledby="title desc" fill="#2b2723" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif">
+  <title id="title">模型的名字，差在哪一步？</title>
+  <desc id="desc">语言模型能调用工具就成为 ALM，能处理图像就成为 VLM。VLA 输出控制指令，世界模型预测下一状态，WAM 同时做两件事。</desc>
+  <rect width="960" height="600" fill="#f4efe6"/>
+  <g fill="#8a4b2a" font-size="22" font-weight="600" letter-spacing="2">
+    <text x="48" y="48">POSTMODERN ROBOTICS</text>
+    <text x="912" y="48" text-anchor="end">02 / 06</text>
+  </g>
+  <text x="46" y="108" font-family="Noto Serif CJK SC, Songti SC, serif" font-size="46" font-weight="700">模型的名字，差在哪一步？</text>
+  <path d="M48 136H912M48 506H912" stroke="#ddd4c7" stroke-width="3"/>
+  <g fill="#fbf7f0" stroke="#ddd4c7" stroke-width="3">
+    <rect x="48" y="177" width="180" height="159" rx="10"/>
+    <rect x="294" y="158" width="188" height="92" rx="10"/>
+    <rect x="294" y="272" width="188" height="92" rx="10"/>
+    <rect x="540" y="272" width="164" height="92" rx="10"/>
+    <rect x="540" y="390" width="164" height="92" rx="10"/>
+    <rect x="766" y="311" width="146" height="132" rx="10" stroke="#8a4b2a"/>
+  </g>
+  <g fill="none" stroke="#8a4b2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M228 257H260V204H283M272 194L283 204L272 214M260 257V318H283M272 308L283 318L272 328"/>
+    <path d="M483 318H529M518 308L529 318L518 328"/>
+    <path d="M705 318H730V436H705M730 377H756M745 367L756 377L745 387"/>
+    <path d="M482 436H529M518 426L529 436L518 446"/>
+  </g>
+  <g text-anchor="middle">
+    <g font-size="33" font-weight="700" fill="#8a4b2a">
+      <text x="138" y="248">LLM</text>
+      <text x="388" y="197">ALM</text>
+      <text x="388" y="311">VLM</text>
+      <text x="622" y="311">VLA</text>
+      <text x="622" y="429">WM</text>
+      <text x="839" y="367">WAM</text>
+    </g>
+    <g font-size="27">
+      <text x="138" y="291">语言模型</text>
+      <text x="388" y="234">调用工具</text>
+      <text x="388" y="348">读图像</text>
+      <text x="622" y="348">发指令</text>
+      <text x="622" y="466">预测状态</text>
+      <text x="839" y="406">两者兼具</text>
+    </g>
+    <text x="388" y="446" font-size="28" fill="#5f5850">状态＋动作</text>
+    <text x="720" y="196" font-size="28" fill="#5f5850">能调用工具的模型</text>
+    <text x="720" y="236" font-size="28" fill="#5f5850">也可以读图像</text>
+    <text x="480" y="565" font-size="31" font-weight="600">预测下一刻会怎样，和决定怎么动，是两种能力。</text>
+  </g>
+</svg>

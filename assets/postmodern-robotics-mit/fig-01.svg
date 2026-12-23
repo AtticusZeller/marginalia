@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-labelledby="title desc" fill="#2b2723" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif">
+  <title id="title">从桌面演示到通用机器人</title>
+  <desc id="desc">机械臂要把方块移到目标位置。智能体能借助工具完成新任务，但如何在变化的环境中安全运行仍是开放问题。</desc>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#ddd4c7" stroke-width="1.5"/>
+    </pattern>
+  </defs>
+  <rect width="960" height="600" fill="#f4efe6"/>
+  <g fill="#8a4b2a" font-size="22" font-weight="600" letter-spacing="2">
+    <text x="48" y="48">POSTMODERN ROBOTICS</text>
+    <text x="912" y="48" text-anchor="end">01 / 06</text>
+  </g>
+  <text x="46" y="108" font-family="Noto Serif CJK SC, Songti SC, serif" font-size="46" font-weight="700">从桌面演示到通用机器人</text>
+  <path d="M48 136H912M48 506H912" stroke="#ddd4c7" stroke-width="3"/>
+  <rect x="48" y="166" width="480" height="310" fill="#fbf7f0"/>
+  <rect x="48" y="166" width="480" height="310" fill="url(#grid)"/>
+  <g fill="none" stroke="#5f5850" stroke-width="3">
+    <path d="M48 193V166H75M501 166H528V193M48 449V476H75M501 476H528V449"/>
+    <path d="M73 437H503"/>
+  </g>
+  <g stroke="#2b2723" stroke-width="4" stroke-linejoin="round" fill="#fbf7f0">
+    <path d="M97 437V421L113 407H187L203 421V437Z"/>
+    <path d="M124 407V366H176V407Z" fill="#ddd4c7"/>
+    <path d="M124 361L196 224Q210 205 228 225L243 243L174 383Z"/>
+    <path d="M227 211L368 259L358 300L208 256Z" fill="#ddd4c7"/>
+    <path d="M347 284H377V328H347Z"/>
+    <path d="M325 328H399V344H325Z" fill="#5f5850"/>
+    <path d="M329 344V386H340V365M395 344V386H384V365" fill="none"/>
+    <circle cx="150" cy="367" r="32"/>
+    <circle cx="218" cy="234" r="30"/>
+    <circle cx="362" cy="279" r="23"/>
+    <g fill="#8a4b2a" stroke="none">
+      <circle cx="150" cy="367" r="14"/>
+      <circle cx="218" cy="234" r="12"/>
+      <circle cx="362" cy="279" r="9"/>
+    </g>
+    <path d="M151 335L203 261M248 244L339 272" stroke="#5f5850" stroke-width="2.5"/>
+  </g>
+  <rect x="342" y="361" width="40" height="40" fill="#8a4b2a"/>
+  <g fill="none" stroke="#8a4b2a" stroke-width="4">
+    <rect x="443" y="395" width="40" height="40" stroke-dasharray="6 5"/>
+    <path d="M409 363Q464 327 464 378" stroke-dasharray="7 6"/>
+    <path d="M453 367L464 381L474 366"/>
+  </g>
+  <g font-size="34" font-weight="700" fill="#8a4b2a">
+    <text x="570" y="209">看懂任务</text>
+    <text x="570" y="321">调用工具</text>
+    <text x="570" y="433">走出演示</text>
+  </g>
+  <g font-size="28" fill="#5f5850">
+    <text x="570" y="251">结合图像和指令</text>
+    <text x="570" y="363">写代码，规划机械臂运动</text>
+    <text x="570" y="475">环境变化时也要保证安全</text>
+  </g>
+  <text x="480" y="565" text-anchor="middle" font-size="31" font-weight="600">智能体能解新题了，机器人学还要解决什么？</text>
+</svg>

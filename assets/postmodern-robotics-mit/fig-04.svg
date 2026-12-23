@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-labelledby="title desc" fill="#2b2723" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif">
+  <title id="title">机器人怎样在仿真中试错？</title>
+  <desc id="desc">直线路径撞上障碍物后，智能体根据仿真结果改写程序，规划一条绕行路径。作者依次看重知识、递归计算、机器人学工具和具身数据。</desc>
+  <defs>
+    <pattern id="hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
+      <path d="M0 0V12" stroke="#ddd4c7" stroke-width="6"/>
+    </pattern>
+  </defs>
+  <rect width="960" height="600" fill="#f4efe6"/>
+  <g fill="#8a4b2a" font-size="22" font-weight="600" letter-spacing="2">
+    <text x="48" y="48">POSTMODERN ROBOTICS</text>
+    <text x="912" y="48" text-anchor="end">04 / 06</text>
+  </g>
+  <text x="46" y="108" font-family="Noto Serif CJK SC, Songti SC, serif" font-size="46" font-weight="700">机器人怎样在仿真中试错？</text>
+  <path d="M48 136H912M48 506H912" stroke="#ddd4c7" stroke-width="3"/>
+  <rect x="48" y="164" width="492" height="314" rx="10" fill="#fbf7f0"/>
+  <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="245" y="292" width="100" height="114" fill="url(#hatch)" stroke="#5f5850" stroke-width="3"/>
+    <path d="M115 351H230" stroke="#5f5850" stroke-dasharray="9 9" stroke-width="4"/>
+    <path d="M232 338L258 364M232 364L258 338" stroke="#8a4b2a" stroke-width="6"/>
+    <path d="M112 350C147 350 148 243 244 243H344C440 243 430 350 474 350" stroke="#8a4b2a" stroke-width="5"/>
+    <path d="M451 356L475 350L464 329" stroke="#8a4b2a" stroke-width="5"/>
+    <circle cx="108" cy="350" r="10" fill="#2b2723"/>
+    <circle cx="495" cy="350" r="13" stroke="#8a4b2a" stroke-width="4"/>
+    <circle cx="495" cy="350" r="4" fill="#8a4b2a"/>
+  </g>
+  <g font-size="28" text-anchor="middle">
+    <text x="295" y="219" fill="#8a4b2a" font-weight="600">修改后绕行</text>
+    <text x="108" y="400">起点</text>
+    <text x="495" y="400">目标</text>
+    <text x="295" y="450" fill="#5f5850">原路径会碰撞</text>
+  </g>
+  <text x="584" y="197" font-size="28" fill="#5f5850">作者对四项因素的排序</text>
+  <path d="M584 219H912" stroke="#ddd4c7" stroke-width="2"/>
+  <g fill="#8a4b2a" font-size="30" font-weight="600">
+    <text x="584" y="271">01</text>
+    <text x="584" y="334">02</text>
+    <text x="584" y="397">03</text>
+    <text x="584" y="460">04</text>
+  </g>
+  <g font-size="32" font-weight="600">
+    <text x="653" y="271">知识</text>
+    <text x="653" y="334">递归计算</text>
+    <text x="653" y="397">机器人学工具</text>
+    <text x="653" y="460">具身数据</text>
+  </g>
+  <text x="480" y="565" text-anchor="middle" font-size="30" font-weight="600">智能体写程序，调用仿真器，再根据结果改写程序。</text>
+</svg>

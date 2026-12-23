@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-labelledby="title desc" fill="#2b2723" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif">
+  <title id="title">换了任务，要教机器人几次？</title>
+  <desc id="desc">固定工序可用行为克隆或仿真强化学习。跨机器人预训练能减少新任务所需的示范，零样本泛化则不使用该任务的数据。部署后仍能利用经验调整行为。</desc>
+  <rect width="960" height="600" fill="#f4efe6"/>
+  <g fill="#8a4b2a" font-size="22" font-weight="600" letter-spacing="2">
+    <text x="48" y="48">POSTMODERN ROBOTICS</text>
+    <text x="912" y="48" text-anchor="end">03 / 06</text>
+  </g>
+  <text x="46" y="108" font-family="Noto Serif CJK SC, Songti SC, serif" font-size="46" font-weight="700">换了任务，要教机器人几次？</text>
+  <path d="M48 136H912M48 506H912" stroke="#ddd4c7" stroke-width="3"/>
+  <rect x="48" y="321" width="864" height="92" fill="#fbf7f0"/>
+  <path d="M48 228H912M48 321H912M48 413H912M339 152V490" stroke="#ddd4c7" stroke-width="2"/>
+  <g fill="none" stroke="#8a4b2a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M67 202V164H111V202ZM78 184L87 193L101 174"/>
+    <path d="M66 284L89 296L112 284M66 274L89 286L112 274M66 264L89 252L112 264L89 276Z"/>
+    <circle cx="89" cy="367" r="21"/>
+    <path d="M73 383L105 351"/>
+    <path d="M110 456A21 21 0 1 0 106 472M95 449L110 458L117 441"/>
+  </g>
+  <g font-size="32" font-weight="700">
+    <text x="140" y="195">固定工序</text>
+    <text x="140" y="287">少样本适配</text>
+    <text x="140" y="379" fill="#8a4b2a">零样本泛化</text>
+    <text x="140" y="471">部署后学习</text>
+  </g>
+  <g font-size="29">
+    <text x="370" y="194">模仿专家示范，或在仿真中强化学习</text>
+    <text x="370" y="286">跨机器人预训练，再用少量示范微调</text>
+    <text x="370" y="378" fill="#8a4b2a">没有该任务的数据，也能推断做法</text>
+    <text x="370" y="470">读历史记录和笔记，调整下一步动作</text>
+  </g>
+  <text x="480" y="565" text-anchor="middle" font-size="31" font-weight="600">零样本针对新任务，模型本身可以经过预训练。</text>
+</svg>

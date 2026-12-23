@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-labelledby="title desc" fill="#2b2723" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif">
+  <title id="title">每一步都要问大模型吗？</title>
+  <desc id="desc">直接控制由智能体逐步决策。预编码让智能体先写策略并在仿真中调试，执行时由策略程序根据观测控制机器人。</desc>
+  <rect width="960" height="600" fill="#f4efe6"/>
+  <g fill="#8a4b2a" font-size="22" font-weight="600" letter-spacing="2">
+    <text x="48" y="48">POSTMODERN ROBOTICS</text>
+    <text x="912" y="48" text-anchor="end">05 / 06</text>
+  </g>
+  <text x="46" y="108" font-family="Noto Serif CJK SC, Songti SC, serif" font-size="46" font-weight="700">每一步都要问大模型吗？</text>
+  <path d="M48 136H912M48 506H912" stroke="#ddd4c7" stroke-width="3"/>
+  <path d="M48 321H912" stroke="#ddd4c7" stroke-width="2"/>
+  <g font-size="34" font-weight="700">
+    <text x="48" y="209">直接控制</text>
+    <text x="48" y="392">预编码</text>
+  </g>
+  <g font-size="27" fill="#5f5850">
+    <text x="48" y="255">每步都由 ALM 决策</text>
+    <text x="48" y="436">ALM 先写程序</text>
+    <text x="48" y="475">再用仿真调试</text>
+  </g>
+  <defs>
+    <g id="loop">
+      <g fill="#fbf7f0" stroke="#ddd4c7" stroke-width="3">
+        <rect x="346" y="0" width="120" height="74" rx="9"/>
+        <rect x="514" y="0" width="190" height="74" rx="9" stroke="#8a4b2a"/>
+        <rect x="752" y="0" width="158" height="74" rx="9"/>
+      </g>
+      <g fill="none" stroke="#8a4b2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M468 37H504M493 27L504 37L493 47M706 37H742M731 27L742 37L731 47"/>
+        <path d="M831 76V115H406V84M396 95L406 84L416 95"/>
+      </g>
+      <g text-anchor="middle" font-size="29">
+        <text x="406" y="48">观测</text>
+        <text x="831" y="48">执行动作</text>
+      </g>
+    </g>
+  </defs>
+  <use href="#loop" y="171"/>
+  <use href="#loop" y="352"/>
+  <g fill="#8a4b2a" font-size="31" font-weight="700" text-anchor="middle">
+    <text x="609" y="220">ALM</text>
+    <text x="609" y="401">策略程序</text>
+  </g>
+  <text x="480" y="565" text-anchor="middle" font-size="30" font-weight="600">程序能在新环境中复用，才有机会分摊前期计算成本。</text>
+</svg>

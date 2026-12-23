@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-labelledby="title desc" fill="#2b2723" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif">
+  <title id="title">硬件与本文的讨论边界</title>
+  <desc id="desc">机械夹爪的分解示意图。作者强调硬件进步至关重要，但留给领域专家讨论，并感谢启发写作、参与交流的同行。</desc>
+  <rect width="960" height="600" fill="#f4efe6"/>
+  <g fill="#8a4b2a" font-size="22" font-weight="600" letter-spacing="2">
+    <text x="48" y="48">POSTMODERN ROBOTICS</text>
+    <text x="912" y="48" text-anchor="end">06 / 06</text>
+  </g>
+  <text x="46" y="108" font-family="Noto Serif CJK SC, Songti SC, serif" font-size="46" font-weight="700">硬件与本文的讨论边界</text>
+  <path d="M48 136H912M48 506H912" stroke="#ddd4c7" stroke-width="3"/>
+  <rect x="48" y="164" width="392" height="314" rx="10" fill="#fbf7f0"/>
+  <g stroke="#5f5850" fill="none" stroke-width="2.5" stroke-dasharray="7 6">
+    <path d="M244 176V457M199 222V267M289 222V267M166 310V378M322 310V378"/>
+  </g>
+  <g stroke="#2b2723" stroke-width="4" fill="#f4efe6" stroke-linejoin="round">
+    <path d="M209 220V186H279V220" fill="#ddd4c7"/>
+    <rect x="178" y="207" width="132" height="19" rx="4"/>
+    <path d="M140 264H348L362 279V313L348 326H140L126 313V279Z" fill="#ddd4c7"/>
+    <rect x="143" y="282" width="202" height="24" rx="3" fill="#fbf7f0"/>
+    <path d="M137 360H196V378H180V431H197V454H159V378H137ZM351 360H292V378H308V431H291V454H329V378H351Z"/>
+    <g stroke="none" fill="#8a4b2a">
+      <rect x="191" y="424" width="12" height="32"/>
+      <rect x="285" y="424" width="12" height="32"/>
+      <circle cx="166" cy="294" r="7"/>
+      <circle cx="322" cy="294" r="7"/>
+    </g>
+  </g>
+  <path d="M213 440H275M223 430L213 440L223 450M265 430L275 440L265 450" fill="none" stroke="#8a4b2a" stroke-width="3"/>
+  <g font-size="29" font-weight="700" fill="#8a4b2a">
+    <text x="482" y="197">写作缘起与交流</text>
+    <text x="482" y="389">撰文与文责</text>
+  </g>
+  <g font-family="Georgia, Noto Serif, serif" font-size="28">
+    <text x="482" y="245">Yuyao Liu</text>
+    <text x="482" y="288">Jiayuan Mao · David Hsu</text>
+    <text x="482" y="331">Weirui Ye · Tomás Lozano-Pérez</text>
+    <text x="482" y="441" font-weight="700">Leslie Pack Kaelbling</text>
+  </g>
+  <text x="480" y="565" text-anchor="middle" font-size="31" font-weight="600">硬件进步至关重要，作者把它留给该领域的专家讨论。</text>
+</svg>
