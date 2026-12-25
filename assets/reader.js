@@ -918,8 +918,14 @@
     let pendingSelection = null;
     let activeAnnId = null;
     let activeAnchorRect = null;
+    let popoverMode = 'closed';
     let selectionTimer = null;
+    let hoverOpenTimer = null;
+    let hoverCloseTimer = null;
+    let pendingHoverAnnId = null;
     const MAX_QUOTE_LEN = 2000;
+    const HOVER_OPEN_DELAY_MS = 100;
+    const HOVER_CLOSE_DELAY_MS = 200;
 
     const selPill = document.createElement('div');
     selPill.className = 'ann-sel-pill';
@@ -1033,23 +1039,96 @@
       pendingSelection = null;
     }
 
+    function clearHoverOpenTimer() {
+      if (hoverOpenTimer) {
+        window.clearTimeout(hoverOpenTimer);
+        hoverOpenTimer = null;
+      }
+      pendingHoverAnnId = null;
+    }
+
+    function clearHoverCloseTimer() {
+      if (hoverCloseTimer) {
+        window.clearTimeout(hoverCloseTimer);
+        hoverCloseTimer = null;
+      }
+    }
+
+    function clearHoverTimers() {
+      clearHoverOpenTimer();
+      clearHoverCloseTimer();
+    }
+
+    function setPopoverMode(mode) {
+      popoverMode = mode;
+      if (mode === 'closed') {
+        popover.removeAttribute('data-mode');
+      } else {
+        popover.setAttribute('data-mode', mode);
+      }
+    }
+
+    function isHoverCapableMouse(e) {
+      if (!e || e.pointerType !== 'mouse') return false;
+      if (window.matchMedia && !window.matchMedia('(any-hover: hover)').matches) {
+        return false;
+      }
+      return true;
+    }
+
+    function findAnnotationById(annId) {
+      if (!annId) return null;
+      return (
+        annotations.find(function (item) {
+          return item.id === annId;
+        }) || null
+      );
+    }
+
+    function hasSelectionOutsidePopover() {
+      const sel = window.getSelection ? window.getSelection() : null;
+      if (!sel || sel.isCollapsed || sel.rangeCount === 0) return false;
+      if (sel.toString().trim().length === 0) return false;
+      const range = sel.getRangeAt(0);
+      const startEl =
+        range.startContainer.nodeType === Node.ELEMENT_NODE
+          ? range.startContainer
+          : range.startContainer.parentElement;
+      if (startEl && startEl.closest('.ann-popover')) return false;
+      return true;
+    }
+
+    function canTriggerHoverPreview() {
+      if (popoverMode !== 'closed' && popoverMode !== 'hover-view') return false;
+      if (!selPill.hidden) return false;
+      if (hasSelectionOutsidePopover()) return false;
+      return true;
+    }
+
     function setActiveMark(annId) {
-      document.querySelectorAll('.ann-mark.is-active').forEach(function (el) {
-        el.classList.remove('is-active');
-      });
-      if (!annId) return;
       document
-        .querySelectorAll('.ann-mark[data-ann-id="' + CSS.escape(annId) + '"]')
+        .querySelectorAll('.ann-mark.is-active, .ann-legacy-dot.is-active')
+        .forEach(function (el) {
+          el.classList.remove('is-active');
+        });
+      if (!annId) return;
+      const escaped = CSS.escape(annId);
+      document
+        .querySelectorAll(
+          '.ann-mark[data-ann-id="' + escaped + '"], .ann-legacy-dot[data-ann-id="' + escaped + '"]'
+        )
         .forEach(function (el) {
           el.classList.add('is-active');
         });
     }
 
     function hidePopover() {
+      clearHoverTimers();
       popover.hidden = true;
       popover.innerHTML = '';
       activeAnnId = null;
       activeAnchorRect = null;
+      setPopoverMode('closed');
       setActiveMark(null);
     }
 
@@ -1101,11 +1180,14 @@
     }
 
     function checkSelectionAndShowPill() {
-      if (!popover.hidden) return;
+      if (!popover.hidden && popoverMode !== 'hover-view') return;
       const ctx = getSelectionContext();
       if (!ctx) {
         hidePill();
         return;
+      }
+      if (popoverMode === 'hover-view') {
+        hidePopover();
       }
       pendingSelection = ctx;
       positionSelectionPill(ctx.rect);
@@ -1238,9 +1320,12 @@
     }
 
     function openComposer(ctx) {
+      clearHoverTimers();
       hidePill();
       activeAnnId = null;
       activeAnchorRect = ctx.rect;
+      setActiveMark(null);
+      setPopoverMode('compose');
       popover.innerHTML = '';
 
       const form = document.createElement('form');
@@ -1335,10 +1420,12 @@
       noteArea.focus();
     }
 
-    function openViewer(ann, anchorRect) {
+    function openViewer(ann, anchorRect, mode) {
+      clearHoverTimers();
       hidePill();
       activeAnnId = ann.id;
       activeAnchorRect = anchorRect;
+      setPopoverMode(mode === 'hover-view' ? 'hover-view' : 'pinned-view');
       setActiveMark(ann.id);
       popover.innerHTML = '';
 
@@ -1379,6 +1466,8 @@
       delBtn.className = 'ann-action-btn is-danger';
       delBtn.textContent = '删除';
       delBtn.addEventListener('click', async function () {
+        clearHoverTimers();
+        setPopoverMode('pinned-view');
         delBtn.disabled = true;
         try {
           const resp = await fetch(
@@ -1408,8 +1497,11 @@
     }
 
     function openEditor(ann, anchorRect) {
+      clearHoverTimers();
       activeAnnId = ann.id;
       activeAnchorRect = anchorRect;
+      setPopoverMode('edit');
+      setActiveMark(ann.id);
       popover.innerHTML = '';
 
       const form = document.createElement('form');
@@ -1441,7 +1533,7 @@
       cancelBtn.className = 'btn-ghost';
       cancelBtn.textContent = '取消';
       cancelBtn.addEventListener('click', function () {
-        openViewer(ann, anchorRect);
+        openViewer(ann, anchorRect, 'pinned-view');
       });
 
       const saveBtn = document.createElement('button');
@@ -1462,7 +1554,7 @@
           }
         } else if (e.key === 'Escape') {
           e.preventDefault();
-          openViewer(ann, anchorRect);
+          openViewer(ann, anchorRect, 'pinned-view');
         }
       });
 
@@ -1489,7 +1581,7 @@
             return item.id === ann.id ? data.annotation : item;
           });
           renderHighlights();
-          openViewer(data.annotation, anchorRect);
+          openViewer(data.annotation, anchorRect, 'pinned-view');
         } catch (err) {
           errEl.textContent = err && err.message ? err.message : '无法连接本地服务';
           errEl.hidden = false;
@@ -1521,8 +1613,108 @@
       scheduleSelectionCheck(12);
     });
 
+    function scheduleHoverClose() {
+      clearHoverCloseTimer();
+      if (popoverMode !== 'hover-view') return;
+      hoverCloseTimer = window.setTimeout(function () {
+        hoverCloseTimer = null;
+        if (popoverMode === 'hover-view') {
+          hidePopover();
+        }
+      }, HOVER_CLOSE_DELAY_MS);
+    }
+
+    function openHoverViewerForTrigger(trigger, annId) {
+      if (!canTriggerHoverPreview()) return;
+      if (!trigger || !trigger.isConnected) return;
+      const ann = findAnnotationById(annId);
+      if (!ann) return;
+      const rect = trigger.getBoundingClientRect();
+      if (!rect || (rect.width === 0 && rect.height === 0)) return;
+      openViewer(ann, rect, 'hover-view');
+    }
+
+    function scheduleHoverOpen(trigger, annId) {
+      clearHoverCloseTimer();
+      if (!canTriggerHoverPreview()) return;
+      if (popoverMode === 'hover-view' && activeAnnId === annId && !popover.hidden) {
+        clearHoverOpenTimer();
+        return;
+      }
+      if (popoverMode === 'hover-view' && !popover.hidden) {
+        clearHoverOpenTimer();
+        openHoverViewerForTrigger(trigger, annId);
+        return;
+      }
+      if (pendingHoverAnnId === annId && hoverOpenTimer) {
+        return;
+      }
+      clearHoverOpenTimer();
+      pendingHoverAnnId = annId;
+      hoverOpenTimer = window.setTimeout(function () {
+        hoverOpenTimer = null;
+        pendingHoverAnnId = null;
+        openHoverViewerForTrigger(trigger, annId);
+      }, HOVER_OPEN_DELAY_MS);
+    }
+
+    document.addEventListener('pointerover', function (e) {
+      if (!isHoverCapableMouse(e)) return;
+      if (e.buttons !== 0) return;
+      const trigger =
+        e.target && e.target.closest ? e.target.closest('.ann-mark, .ann-legacy-dot') : null;
+      if (!trigger) return;
+      const annId = trigger.getAttribute('data-ann-id');
+      if (!annId) return;
+      scheduleHoverOpen(trigger, annId);
+    });
+
+    document.addEventListener('pointerout', function (e) {
+      if (!isHoverCapableMouse(e)) return;
+      const trigger =
+        e.target && e.target.closest ? e.target.closest('.ann-mark, .ann-legacy-dot') : null;
+      if (!trigger) return;
+      const annId = trigger.getAttribute('data-ann-id');
+      const related = e.relatedTarget;
+      if (related && related.closest) {
+        if (related.closest('.ann-popover')) return;
+        const relatedTrigger = related.closest('.ann-mark, .ann-legacy-dot');
+        if (relatedTrigger && relatedTrigger.getAttribute('data-ann-id') === annId) {
+          return;
+        }
+      }
+      if (pendingHoverAnnId === annId) {
+        clearHoverOpenTimer();
+      }
+      if (popoverMode === 'hover-view' && activeAnnId === annId) {
+        scheduleHoverClose();
+      }
+    });
+
+    popover.addEventListener('pointerenter', function (e) {
+      if (!isHoverCapableMouse(e)) return;
+      clearHoverCloseTimer();
+    });
+
+    popover.addEventListener('pointerleave', function (e) {
+      if (!isHoverCapableMouse(e)) return;
+      if (popoverMode !== 'hover-view') return;
+      const related = e.relatedTarget;
+      if (related && related.closest) {
+        const relatedTrigger = related.closest('.ann-mark, .ann-legacy-dot');
+        if (relatedTrigger && relatedTrigger.getAttribute('data-ann-id') === activeAnnId) {
+          return;
+        }
+      }
+      scheduleHoverClose();
+    });
+
+    document.addEventListener('pointerdown', function () {
+      clearHoverOpenTimer();
+    });
+
     document.addEventListener('selectionchange', function () {
-      if (!popover.hidden) return;
+      if (!popover.hidden && popoverMode !== 'hover-view') return;
       scheduleSelectionCheck(150);
     });
 
@@ -1541,14 +1733,17 @@
       if (sel && !sel.isCollapsed && sel.toString().trim().length > 0) return;
       const annId = trigger.getAttribute('data-ann-id');
       if (!annId) return;
-      const ann = annotations.find(function (item) {
-        return item.id === annId;
-      });
+      const ann = findAnnotationById(annId);
       if (!ann) return;
       e.preventDefault();
       e.stopPropagation();
+      if (!popover.hidden && activeAnnId === ann.id && popoverMode === 'hover-view') {
+        clearHoverTimers();
+        setPopoverMode('pinned-view');
+        return;
+      }
       const rect = trigger.getBoundingClientRect();
-      openViewer(ann, rect);
+      openViewer(ann, rect, 'pinned-view');
     });
 
     document.addEventListener('keydown', function (e) {
@@ -1559,6 +1754,10 @@
     });
 
     window.addEventListener('scroll', function () {
+      clearHoverOpenTimer();
+      if (popoverMode === 'hover-view') {
+        hidePopover();
+      }
       if (!selPill.hidden) {
         const ctx = getSelectionContext();
         if (ctx) {

@@ -1198,7 +1198,9 @@ html[data-theme="dark"] #theme-toggle .icon-sun {
   transition: opacity 0.15s, transform 0.15s;
 }
 
-.ann-legacy-dot:hover {
+.ann-legacy-dot:hover,
+.ann-legacy-dot:focus-visible,
+.ann-legacy-dot.is-active {
   opacity: 1;
   transform: scale(1.22);
 }
