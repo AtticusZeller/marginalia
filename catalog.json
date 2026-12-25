@@ -1,5 +1,35 @@
 [
   {
+    "slug": "douwem-trustworthy-agent-primitives",
+    "title": "Bitter Lesson-proof primitives for building trustworthy agents",
+    "title_zh": "经得起「苦涩的教训」检验的基元：如何构建值得信赖的智能体",
+    "speaker": "Douwe Maan",
+    "kicker": "Pydantic AI · Agent Harness",
+    "duration": "约 30 分钟阅读",
+    "source_type": "article",
+    "source_name": "Douwe Maan · X",
+    "source_url": "https://x.com/DouweM/status/2136160140026163347",
+    "visibility": "public",
+    "published_at": "2026-12-24",
+    "added_at": "2026-12-24",
+    "tags": [
+      "ai-agents",
+      "ai-safety",
+      "architecture",
+      "developer-tools",
+      "systems"
+    ],
+    "topics": [
+      "ai-agents",
+      "engineering"
+    ],
+    "visual_kind": "概念图解",
+    "slides": 8,
+    "has_ai_guide": true,
+    "page": "talks/douwem-trustworthy-agent-primitives.html",
+    "cover": "assets/douwem-trustworthy-agent-primitives/cover.webp"
+  },
+  {
     "slug": "postmodern-robotics-mit",
     "title": "Postmodern robotics",
     "title_zh": "后现代机器人学：智能体大模型重塑研究版图之后，我们还剩下什么？",

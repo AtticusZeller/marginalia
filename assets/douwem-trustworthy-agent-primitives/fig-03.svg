@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-labelledby="title desc" fill="#2b2723" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif">
+  <title id="title">从单终端代理到「影子会社」规模</title>
+  <desc id="desc">使用范式正从一名工程师操控单个终端代理，快速演进到监督器软件工厂，再扩展为规模十倍于人类的多智能体协作网络。</desc>
+  <rect width="960" height="600" fill="#f4efe6"/>
+  <g fill="#8a4b2a" font-size="22" font-weight="600" letter-spacing="2">
+    <text x="48" y="48">TRUSTWORTHY AGENT PRIMITIVES</text>
+    <text x="912" y="48" text-anchor="end">03 / 08</text>
+  </g>
+  <text x="46" y="108" font-family="Noto Serif CJK SC, Songti SC, serif" font-size="44" font-weight="700">从单终端代理到「影子会社」规模</text>
+  <path d="M48 136H912M48 506H912" stroke="#ddd4c7" stroke-width="3"/>
+  <g fill="#fbf7f0" stroke="#ddd4c7" stroke-width="3">
+    <rect x="48" y="168" width="258" height="306" rx="10"/>
+    <rect x="351" y="168" width="258" height="306" rx="10"/>
+    <rect x="654" y="168" width="258" height="306" rx="10" stroke="#8a4b2a" stroke-width="3.5"/>
+  </g>
+  <g fill="none" stroke="#8a4b2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M312 320H343M333 310L343 320L333 330"/>
+    <path d="M615 320H646M636 310L646 320L636 330"/>
+  </g>
+  <g text-anchor="middle" font-size="26" font-weight="700">
+    <text x="177" y="210">01 单终端代理</text>
+    <text x="480" y="210">02 软件工厂</text>
+    <text x="783" y="210" fill="#8a4b2a">03 影子会社</text>
+  </g>
+  <!-- Stage 1 -->
+  <g stroke="#2b2723" stroke-width="3" fill="#f4efe6">
+    <circle cx="122" cy="306" r="24"/>
+    <rect x="206" y="282" width="48" height="48" rx="8" fill="#8a4b2a" stroke="none"/>
+    <path d="M148 306H202" stroke="#5f5850" stroke-width="3"/>
+  </g>
+  <g text-anchor="middle" font-size="18" font-weight="600">
+    <text x="122" y="312">人</text>
+    <text x="230" y="312" fill="#fbf7f0">A</text>
+  </g>
+  <!-- Stage 2 -->
+  <g stroke="#5f5850" stroke-width="2.5" fill="none">
+    <path d="M402 306H446M494 306L544 260M494 306L544 290M494 306L544 322M494 306L544 352"/>
+  </g>
+  <circle cx="384" cy="306" r="18" fill="#f4efe6" stroke="#2b2723" stroke-width="3"/>
+  <text x="384" y="312" text-anchor="middle" font-size="16" font-weight="600">人</text>
+  <rect x="448" y="286" width="44" height="40" rx="7" fill="#2b2723"/>
+  <text x="470" y="312" text-anchor="middle" font-size="16" font-weight="600" fill="#fbf7f0">管</text>
+  <g fill="#8a4b2a">
+    <rect x="546" y="248" width="26" height="22" rx="5"/>
+    <rect x="546" y="279" width="26" height="22" rx="5"/>
+    <rect x="546" y="310" width="26" height="22" rx="5"/>
+    <rect x="546" y="341" width="26" height="22" rx="5"/>
+  </g>
+  <!-- Stage 3: transparent mesh -->
+  <g fill="none" stroke="#8a4b2a" stroke-opacity="0.45" stroke-width="2.2">
+    <path d="M736 266L793 250L850 266L864 316L834 358L752 358L722 316Z"/>
+    <path d="M736 266L834 358M850 266L752 358M793 250L793 310M722 316L864 316M793 310L736 266M793 310L850 266M793 310L752 358M793 310L834 358"/>
+  </g>
+  <g fill="#8a4b2a">
+    <circle cx="736" cy="266" r="9.5"/>
+    <circle cx="793" cy="250" r="9.5"/>
+    <circle cx="850" cy="266" r="9.5"/>
+    <circle cx="722" cy="316" r="9.5"/>
+    <circle cx="793" cy="310" r="12" fill="#2b2723"/>
+    <circle cx="864" cy="316" r="9.5"/>
+    <circle cx="752" cy="358" r="9.5"/>
+    <circle cx="834" cy="358" r="9.5"/>
+  </g>
+  <circle cx="686" cy="348" r="15" fill="#f4efe6" stroke="#2b2723" stroke-width="2.5"/>
+  <text x="686" y="353" text-anchor="middle" font-size="14" font-weight="700">人</text>
+  <g text-anchor="middle" font-size="22" fill="#5f5850">
+    <text x="177" y="408">Pax / 逐任务操控</text>
+    <text x="177" y="442">人类清楚每一步进展</text>
+    <text x="480" y="408">Paxie / 批量编排</text>
+    <text x="480" y="442">靠评测与护栏把关</text>
+    <text x="783" y="408" fill="#8a4b2a" font-weight="600">10× 代理自主互通</text>
+    <text x="783" y="442">滋生自创术语与规则</text>
+  </g>
+  <text x="480" y="565" text-anchor="middle" font-size="29" font-weight="600">代理数量与速度远超人类后，传统人工把关不再可扩展。</text>
+</svg>

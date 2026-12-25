@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-labelledby="title desc" fill="#2b2723" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif">
+  <title id="title">面向 2027 的三项可信智能体原语</title>
+  <desc id="desc">Pydantic AI 引入带来源与权威的类型化消息段、支持权限封顶的组件配置以及强制声明权威的差分状态钩子，支撑全链路溯源审计。</desc>
+  <rect width="960" height="600" fill="#f4efe6"/>
+  <g fill="#8a4b2a" font-size="22" font-weight="600" letter-spacing="2">
+    <text x="48" y="48">TRUSTWORTHY AGENT PRIMITIVES</text>
+    <text x="912" y="48" text-anchor="end">08 / 08</text>
+  </g>
+  <text x="46" y="108" font-family="Noto Serif CJK SC, Songti SC, serif" font-size="44" font-weight="700">面向 2027 的三项可信智能体原语</text>
+  <path d="M48 136H912M48 506H912" stroke="#ddd4c7" stroke-width="3"/>
+  <g fill="#fbf7f0" stroke="#ddd4c7" stroke-width="3">
+    <rect x="48" y="164" width="274" height="222" rx="10"/>
+    <rect x="343" y="164" width="274" height="222" rx="10" stroke="#8a4b2a" stroke-width="3"/>
+    <rect x="638" y="164" width="274" height="222" rx="10"/>
+  </g>
+  <g font-size="19" font-weight="700" fill="#8a4b2a" letter-spacing="1.5">
+    <text x="68" y="199">PRIMITIVE 01</text>
+    <text x="363" y="199">PRIMITIVE 02</text>
+    <text x="658" y="199">PRIMITIVE 03</text>
+  </g>
+  <g font-size="26" font-weight="700">
+    <text x="68" y="236">类型化消息段</text>
+    <text x="363" y="236">组件权限封顶</text>
+    <text x="658" y="236">声明式状态差分</text>
+  </g>
+  <g font-family="JetBrains Mono, SFMono-Regular, Menlo, monospace" font-size="15.5" fill="#8a4b2a">
+    <text x="68" y="269">CapabilityPart</text>
+    <text x="363" y="269">MCP · Skills · Workspace</text>
+    <text x="658" y="269">@agent.state / diff</text>
+  </g>
+  <g font-size="18.5" fill="#5f5850">
+    <text x="68" y="312">显式携带 source 与 authority</text>
+    <text x="68" y="346">由 SDK 自动安全适配 API</text>
+    <text x="363" y="312">三档：operator / user / none</text>
+    <text x="363" y="346">低权工作区自动限制上限</text>
+    <text x="658" y="312">强制选定权威再注入状态</text>
+    <text x="658" y="346">每步重算并按 diff 追加</text>
+  </g>
+  <g fill="none" stroke="#8a4b2a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M185 388V416M480 388V416M775 388V416"/>
+    <path d="M176 408L185 417L194 408M471 408L480 417L489 408M766 408L775 417L784 408"/>
+  </g>
+  <rect x="48" y="422" width="864" height="62" rx="10" fill="#8a4b2a"/>
+  <text x="480" y="460" text-anchor="middle" font-size="22" font-weight="700" fill="#fbf7f0">未来延伸：上下文污点隔离 · 机密等级传递 · 全链路血缘溯源图（Logfire）</text>
+  <text x="480" y="565" text-anchor="middle" font-size="29" font-weight="600">把来源与权威编码进难用错的原语，是大规模可信智能体的起点。</text>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-labelledby="title desc" fill="#2b2723" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif">
+  <title id="title">框架重心转移：从能力编排到世界模型</title>
+  <desc id="desc">2026 年智能体框架侧重上下文管理与人工介入流程，进入 2027 年后核心职责转向确保智能体对世界拥有准确认知与可验证的信任。</desc>
+  <rect width="960" height="600" fill="#f4efe6"/>
+  <g fill="#8a4b2a" font-size="22" font-weight="600" letter-spacing="2">
+    <text x="48" y="48">TRUSTWORTHY AGENT PRIMITIVES</text>
+    <text x="912" y="48" text-anchor="end">01 / 08</text>
+  </g>
+  <text x="46" y="108" font-family="Noto Serif CJK SC, Songti SC, serif" font-size="44" font-weight="700">框架重心转移：从能力编排到世界模型</text>
+  <path d="M48 136H912M48 506H912" stroke="#ddd4c7" stroke-width="3"/>
+  <rect x="48" y="170" width="386" height="304" rx="10" fill="#fbf7f0" stroke="#ddd4c7" stroke-width="3"/>
+  <rect x="526" y="170" width="386" height="304" rx="10" fill="#fbf7f0" stroke="#8a4b2a" stroke-width="3.5"/>
+  <g fill="none" stroke="#8a4b2a" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M448 322H510M495 308L510 322L495 336"/>
+  </g>
+  <g font-size="22" font-weight="600" letter-spacing="1.5">
+    <text x="76" y="214" fill="#5f5850">2026 · 智能体能做什么</text>
+    <text x="554" y="214" fill="#8a4b2a">2027 · 智能体相信什么</text>
+  </g>
+  <path d="M76 232H406" stroke="#ddd4c7" stroke-width="2"/>
+  <path d="M554 232H884" stroke="#8a4b2a" stroke-width="2" stroke-opacity="0.45"/>
+  <g font-size="25" fill="#5f5850">
+    <circle cx="86" cy="283" r="5" fill="#5f5850"/>
+    <text x="106" y="292">精细上下文裁剪与压缩</text>
+    <circle cx="86" cy="353" r="5" fill="#5f5850"/>
+    <text x="106" y="362">人类介入（HITL）审批流</text>
+    <circle cx="86" cy="423" r="5" fill="#5f5850"/>
+    <text x="106" y="432">工具、插件与工作流堆叠</text>
+  </g>
+  <g font-size="25" font-weight="600" fill="#2b2723">
+    <circle cx="564" cy="283" r="5.5" fill="#8a4b2a"/>
+    <text x="584" y="292">准确、完整的世界模型</text>
+    <circle cx="564" cy="353" r="5.5" fill="#8a4b2a"/>
+    <text x="584" y="362">清晰的来源与权威边界</text>
+    <circle cx="564" cy="423" r="5.5" fill="#8a4b2a"/>
+    <text x="584" y="432">可信赖的规模化自治执行</text>
+  </g>
+  <text x="480" y="565" text-anchor="middle" font-size="29" font-weight="600">当智能体规模扩大，保证世界模型准确比增添新功能更重要。</text>
+</svg>

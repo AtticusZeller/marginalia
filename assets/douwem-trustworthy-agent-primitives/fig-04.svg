@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-labelledby="title desc" fill="#2b2723" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif">
+  <title id="title">个体可信、组织可信与框架边界</title>
+  <desc id="desc">人类社会依靠制度协同不完美的个体。智能体组织亦然：高可信个体未必自动形成可信组织，但守住框架接口仍是建立信任的基石。</desc>
+  <rect width="960" height="600" fill="#f4efe6"/>
+  <g fill="#8a4b2a" font-size="22" font-weight="600" letter-spacing="2">
+    <text x="48" y="48">TRUSTWORTHY AGENT PRIMITIVES</text>
+    <text x="912" y="48" text-anchor="end">04 / 08</text>
+  </g>
+  <text x="46" y="108" font-family="Noto Serif CJK SC, Songti SC, serif" font-size="44" font-weight="700">个体可信、组织可信与框架边界</text>
+  <path d="M48 136H912M48 506H912" stroke="#ddd4c7" stroke-width="3"/>
+  <!-- Left panel -->
+  <rect x="48" y="168" width="420" height="306" rx="10" fill="#fbf7f0" stroke="#ddd4c7" stroke-width="3"/>
+  <text x="74" y="210" font-size="24" font-weight="700" fill="#8a4b2a">个体与组织的信任张力</text>
+  <path d="M74 228H442" stroke="#ddd4c7" stroke-width="2"/>
+  <rect x="74" y="246" width="368" height="92" rx="8" fill="#f4efe6" stroke="#ddd4c7" stroke-width="2"/>
+  <text x="94" y="280" font-size="23" font-weight="700">单点审计与人工审批</text>
+  <text x="94" y="315" font-size="19.5" fill="#5f5850">百千代理并发失效，互审陷入套娃</text>
+  <rect x="74" y="356" width="368" height="94" rx="8" fill="#f4efe6" stroke="#8a4b2a" stroke-width="2.5"/>
+  <text x="94" y="390" font-size="23" font-weight="700" fill="#8a4b2a">局部正确 ≠ 全局可信</text>
+  <text x="94" y="425" font-size="19.5" fill="#5f5850">只见局部任务的可靠个体也会偏航</text>
+  <!-- Right panel -->
+  <rect x="496" y="168" width="416" height="306" rx="10" fill="#fbf7f0" stroke="#ddd4c7" stroke-width="3"/>
+  <text x="522" y="210" font-size="24" font-weight="700" fill="#2b2723">通往可信组织的防线</text>
+  <path d="M522 228H886" stroke="#ddd4c7" stroke-width="2"/>
+  <g text-anchor="middle">
+    <rect x="522" y="246" width="364" height="58" rx="8" fill="#f4efe6" stroke="#ddd4c7" stroke-width="2"/>
+    <text x="704" y="282" font-size="20.5" font-weight="600">01  组织级轨迹可观测（Logfire）</text>
+    <rect x="522" y="320" width="364" height="64" rx="8" fill="#8a4b2a"/>
+    <text x="704" y="359" font-size="21.5" font-weight="700" fill="#fbf7f0">02  框架接口：守住世界模型原语</text>
+    <rect x="522" y="400" width="364" height="52" rx="8" fill="#f4efe6" stroke="#ddd4c7" stroke-width="2"/>
+    <text x="704" y="433" font-size="20.5" font-weight="600" fill="#5f5850">03  前沿模型自身的对齐与稳健性</text>
+  </g>
+  <text x="480" y="565" text-anchor="middle" font-size="29" font-weight="600">框架是模型与现实世界的唯一防线，决定个体是否值得托付。</text>
+</svg>

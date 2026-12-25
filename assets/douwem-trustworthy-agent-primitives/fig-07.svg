@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-labelledby="title desc" fill="#2b2723" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif">
+  <title id="title">框架开发中的三类隐蔽提权陷阱</title>
+  <desc id="desc">即便底层 API 无损，框架工程师误将用户配置的 Skill、外部状态或子代理交接文本写入系统指令，仍会造成隐蔽越权。</desc>
+  <rect width="960" height="600" fill="#f4efe6"/>
+  <g fill="#8a4b2a" font-size="22" font-weight="600" letter-spacing="2">
+    <text x="48" y="48">TRUSTWORTHY AGENT PRIMITIVES</text>
+    <text x="912" y="48" text-anchor="end">07 / 08</text>
+  </g>
+  <text x="46" y="108" font-family="Noto Serif CJK SC, Songti SC, serif" font-size="44" font-weight="700">框架开发中的三类隐蔽提权陷阱</text>
+  <path d="M48 136H912M48 506H912" stroke="#ddd4c7" stroke-width="3"/>
+  <rect x="48" y="264" width="864" height="106" fill="#fbf7f0"/>
+  <path d="M48 264H912M48 370H912M438 156V484" stroke="#ddd4c7" stroke-width="2"/>
+  <g fill="none" stroke="#8a4b2a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M392 212H422M413 203L422 212L413 221"/>
+    <path d="M392 317H422M413 308L422 317L413 326"/>
+    <path d="M392 424H422M413 415L422 424L413 433"/>
+  </g>
+  <g font-size="27" font-weight="700">
+    <text x="58" y="205">用户自配 Skill / MCP</text>
+    <text x="58" y="310" fill="#8a4b2a">系统提示混入外部状态</text>
+    <text x="58" y="417">子智能体交接未标来源</text>
+  </g>
+  <g font-size="22" fill="#5f5850">
+    <text x="58" y="240">默认直接注入系统工具与描述</text>
+    <text x="58" y="345">把用户名或环境数据塞入系统区</text>
+    <text x="58" y="452">父代理可能复述过不可信网页文本</text>
+  </g>
+  <g font-size="25">
+    <text x="466" y="204">终端用户可借此覆盖运营方硬规则</text>
+    <text x="466" y="239" font-size="21" fill="#5f5850">须改放用户消息或经桥接工具隔离</text>
+    <text x="466" y="309" fill="#8a4b2a" font-weight="600">可编辑字段变成直达系统层的注入通道</text>
+    <text x="466" y="344" font-size="21" fill="#5f5850">不能因为“由框架注入”就默认归为系统权威</text>
+    <text x="466" y="416">污染内容在多代理传递中被洗白提权</text>
+    <text x="466" y="451" font-size="21" fill="#5f5850">交接简报必须保留原始信任等级</text>
+  </g>
+  <text x="480" y="565" text-anchor="middle" font-size="29" font-weight="600">不能只靠工程师自律避坑，框架 SDK 必须让正确用法成为默认。</text>
+</svg>

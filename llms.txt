@@ -5,6 +5,7 @@
 Public URL pattern: `https://marginalia-b37.pages.dev/talks/<slug>.md`
 
 ## AI & Agents
+- [经得起「苦涩的教训」检验的基元：如何构建值得信赖的智能体 (Bitter Lesson-proof primitives for building trustworthy agents)](talks/douwem-trustworthy-agent-primitives.md): 随着「苦涩的教训」逐步吞噬繁复的上下文管理与人工审批流，2027 年智能体框架与 SDK 真正不可替代的核心职责，是把消息来源、权威分级与只追加时序编码为难用错的类型原语，从而守住智能体的「世界模型」与规模化执行的信任底线。
 - [2027 年 AI 十倍加速：指数能力、智能体集群与时间错位 (AI 10X Acceleration in 2027)](talks/ai-10x-acceleration-in-2027.md): AI 底层能力按指数复利，而认知传播与组织部署仍呈线性爬行——这种速率错配正把世界切分为 99% / 1% / 0.0001% 三条平行时间线，并将在 2027 年借由默认智能体集群、弱 RSI 与网安攻防迎来集中爆发。
 - [我删掉了 90% 的 Agent Harness，结果反而更好 (I Deleted 90% of My Harness)](talks/philipp-harness.md): 随着推理与编码模型持续「吞噬」脚手架，把 16 个专用工具与 12k 系统提示词删到只剩单个 Bash 工具后，强模型反而以 1/3 的调用轮次和近一半的 Token 成本完成同样任务。
 - [OpenAI CEO 谈 AI 将把我们带向何方 (OpenAI CEO on Where AI Takes Us Next)](talks/altman-where-ai-takes-us.md): 当机器以秒级推进而人类制度仍按年演化，真正的分水岭不是某项技术突破，而是人类能否在能力差距失控前守住理解力、决定权与分配规则，把这场变革导向「文艺复兴」而非以交出自主权换取富足。

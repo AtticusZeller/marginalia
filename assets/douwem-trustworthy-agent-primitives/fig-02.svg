@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-labelledby="title desc" fill="#2b2723" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif">
+  <title id="title">苦涩的教训：弱模型的拐杖，强模型的牢笼</title>
+  <desc id="desc">主流框架预先替模型定好提示、工具与压缩规则。对弱模型这是拐杖，对前沿模型却成了束缚；极简的 Freehand 方案反而更快更省。</desc>
+  <rect width="960" height="600" fill="#f4efe6"/>
+  <g fill="#8a4b2a" font-size="22" font-weight="600" letter-spacing="2">
+    <text x="48" y="48">TRUSTWORTHY AGENT PRIMITIVES</text>
+    <text x="912" y="48" text-anchor="end">02 / 08</text>
+  </g>
+  <text x="46" y="108" font-family="Noto Serif CJK SC, Songti SC, serif" font-size="44" font-weight="700">苦涩的教训：弱模型的拐杖，强模型的牢笼</text>
+  <path d="M48 136H912M48 506H912" stroke="#ddd4c7" stroke-width="3"/>
+  <path d="M48 321H912" stroke="#ddd4c7" stroke-width="2"/>
+  <g font-size="31" font-weight="700">
+    <text x="48" y="208" fill="#5f5850">重预设框架</text>
+    <text x="48" y="392" fill="#8a4b2a">Freehand 极简</text>
+  </g>
+  <g font-size="22" fill="#5f5850">
+    <text x="48" y="248">提前替模型做决定</text>
+    <text x="48" y="282">弱模型受益，强模型受限</text>
+    <text x="48" y="432">仅给三件基础设施</text>
+    <text x="48" y="466">其余交给前沿模型自决</text>
+  </g>
+  <g fill="#fbf7f0" stroke="#ddd4c7" stroke-width="3">
+    <rect x="340" y="172" width="146" height="72" rx="9"/>
+    <rect x="506" y="172" width="146" height="72" rx="9"/>
+    <rect x="672" y="172" width="146" height="72" rx="9"/>
+    <rect x="340" y="356" width="146" height="72" rx="9" stroke="#8a4b2a"/>
+    <rect x="506" y="356" width="146" height="72" rx="9" stroke="#8a4b2a"/>
+    <rect x="672" y="356" width="146" height="72" rx="9" stroke="#8a4b2a"/>
+  </g>
+  <g text-anchor="middle" font-size="25" font-weight="600">
+    <text x="413" y="217" fill="#5f5850">固定提示词</text>
+    <text x="579" y="217" fill="#5f5850">固定工具集</text>
+    <text x="745" y="217" fill="#5f5850">阈值式压缩</text>
+    <text x="413" y="401" fill="#8a4b2a">Shell 沙箱</text>
+    <text x="579" y="401" fill="#8a4b2a">自主记忆</text>
+    <text x="745" y="401" fill="#8a4b2a">用量计量器</text>
+  </g>
+  <g text-anchor="middle" font-size="23">
+    <rect x="838" y="172" width="74" height="72" rx="9" fill="#efe7da" stroke="#ddd4c7" stroke-width="2.5"/>
+    <text x="875" y="216" fill="#5f5850" font-weight="700">牢笼</text>
+    <rect x="838" y="356" width="74" height="72" rx="9" fill="#8a4b2a"/>
+    <text x="875" y="400" fill="#fbf7f0" font-weight="700">更优</text>
+  </g>
+  <g font-size="22" fill="#5f5850">
+    <text x="340" y="282">每一代新模型都会淘汰上一代沉淀下来的“最佳实践”</text>
+    <text x="340" y="466" fill="#2b2723">前沿模型自己管理上下文与工具，往往更强、更快、更省</text>
+  </g>
+  <text x="480" y="565" text-anchor="middle" font-size="29" font-weight="600">随着模型变强，最好的框架往往是替它做决定最少的那个。</text>
+</svg>

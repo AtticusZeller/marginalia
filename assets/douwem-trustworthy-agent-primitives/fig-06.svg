@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-labelledby="title desc" fill="#2b2723" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif">
+  <title id="title">多层 API 转译中的三种权限失真</title>
+  <desc id="desc">消息穿越框架、SDK、网关与推理 API 时，中途系统指令常因接口不支持而被降级、丢弃或提前，造成隐蔽越权与规则失效。</desc>
+  <rect width="960" height="600" fill="#f4efe6"/>
+  <g fill="#8a4b2a" font-size="22" font-weight="600" letter-spacing="2">
+    <text x="48" y="48">TRUSTWORTHY AGENT PRIMITIVES</text>
+    <text x="912" y="48" text-anchor="end">06 / 08</text>
+  </g>
+  <text x="46" y="108" font-family="Noto Serif CJK SC, Songti SC, serif" font-size="44" font-weight="700">多层 API 转译中的三种权限失真</text>
+  <path d="M48 136H912M48 506H912" stroke="#ddd4c7" stroke-width="3"/>
+  <!-- Top pipeline -->
+  <g fill="#fbf7f0" stroke="#ddd4c7" stroke-width="2.5">
+    <rect x="48" y="160" width="140" height="54" rx="8"/>
+    <rect x="229" y="160" width="140" height="54" rx="8"/>
+    <rect x="410" y="160" width="140" height="54" rx="8" stroke="#8a4b2a" stroke-width="3"/>
+    <rect x="591" y="160" width="140" height="54" rx="8"/>
+    <rect x="772" y="160" width="140" height="54" rx="8" stroke="#2b2723"/>
+  </g>
+  <g fill="none" stroke="#8a4b2a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M192 187H221M213 180L221 187L213 194"/>
+    <path d="M373 187H402M394 180L402 187L394 194"/>
+    <path d="M554 187H583M575 180L583 187L575 194"/>
+    <path d="M735 187H764M756 180L764 187L756 194"/>
+  </g>
+  <g text-anchor="middle" font-size="23" font-weight="600">
+    <text x="118" y="195">框架</text>
+    <text x="299" y="195">SDK</text>
+    <text x="480" y="195" fill="#8a4b2a">网关 / 代理</text>
+    <text x="661" y="195">推理 API</text>
+    <text x="842" y="195">模型</text>
+  </g>
+  <!-- 3 failure modes table -->
+  <rect x="48" y="242" width="864" height="236" rx="10" fill="#fbf7f0" stroke="#ddd4c7" stroke-width="2.5"/>
+  <path d="M48 321H912M48 400H912M368 242V478" stroke="#ddd4c7" stroke-width="2"/>
+  <g font-size="26" font-weight="700" fill="#8a4b2a">
+    <text x="76" y="291">01  降级为用户消息</text>
+    <text x="76" y="370">02  静默丢弃指令段</text>
+    <text x="76" y="449">03  强行提至开头</text>
+  </g>
+  <g font-size="24" fill="#2b2723">
+    <text x="394" y="290">未预先声明标签，后续用户话术可覆盖硬规则</text>
+    <text x="394" y="369">安全约束无声消失，调用方误以为保护已生效</text>
+    <text x="394" y="448">击穿缓存并扭曲时序（如五轮荷语后拒切西语）</text>
+  </g>
+  <text x="480" y="565" text-anchor="middle" font-size="29" font-weight="600">代理若无法安全转译中途系统消息，应当直接报错而非悄悄降级。</text>
+</svg>
