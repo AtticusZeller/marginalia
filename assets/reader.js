@@ -357,7 +357,12 @@
     const statusTabs = Array.from(document.querySelectorAll('.status-tab[data-status-filter]'));
     const topicChips = Array.from(document.querySelectorAll('.filter-chip[data-topic-filter]'));
     const catalogGrid = document.querySelector('.catalog-grid');
-    const sortSelect = document.getElementById('catalog-sort');
+    const sortControl = document.querySelector('[data-sort-control]');
+    const sortTrigger = document.getElementById('catalog-sort');
+    const sortMenu = document.getElementById('catalog-sort-menu');
+    const sortOptions = sortMenu
+      ? Array.from(sortMenu.querySelectorAll('.sort-option[data-sort-option]'))
+      : [];
     const continueShelf = document.getElementById('continue-shelf');
     const continueShelfGrid = document.getElementById('continue-shelf-grid');
     let activeStatus = 'all';
@@ -372,9 +377,37 @@
         activeSort = savedSort;
       }
     } catch (_) {}
-    if (sortSelect) {
-      sortSelect.value = activeSort;
+
+    function syncSortControlUI() {
+      if (!sortTrigger) return;
+      sortTrigger.setAttribute('data-sort-value', activeSort);
+      let activeLabel = '';
+      sortOptions.forEach(function (opt) {
+        const val = opt.getAttribute('data-sort-option') || '';
+        const isSel = val === activeSort;
+        opt.classList.toggle('is-selected', isSel);
+        opt.setAttribute('aria-selected', isSel ? 'true' : 'false');
+        if (isSel) {
+          const labelEl = opt.querySelector('.sort-option-label');
+          activeLabel = labelEl ? labelEl.textContent.trim() : opt.textContent.trim();
+        }
+      });
+      const triggerLabel = sortTrigger.querySelector('.sort-trigger-label');
+      if (triggerLabel && activeLabel) {
+        triggerLabel.textContent = activeLabel;
+      }
     }
+
+    function setSortMenuOpen(open, restoreFocus) {
+      if (!sortTrigger || !sortMenu) return;
+      sortMenu.hidden = !open;
+      sortTrigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (!open && restoreFocus) {
+        sortTrigger.focus();
+      }
+    }
+
+    syncSortControlUI();
 
     function cmpStrDesc(a, b) {
       if (a === b) return 0;
@@ -512,6 +545,7 @@
 
       if (!candidates.length) {
         continueShelf.hidden = true;
+        continueShelfGrid.removeAttribute('data-count');
         continueShelfGrid.innerHTML = '';
         return;
       }
@@ -525,6 +559,7 @@
       });
 
       const topItems = candidates.slice(0, 3);
+      continueShelfGrid.setAttribute('data-count', String(topItems.length));
       continueShelfGrid.innerHTML = '';
       const frag = document.createDocumentFragment();
       topItems.forEach(function (item) {
@@ -533,32 +568,48 @@
         link.href = item.href;
         link.setAttribute('data-slug', item.slug);
 
-        const topRow = document.createElement('div');
-        topRow.className = 'continue-card-top';
+        const main = document.createElement('span');
+        main.className = 'continue-card-main';
 
         const titleEl = document.createElement('span');
         titleEl.className = 'continue-card-title';
         titleEl.textContent = item.title;
-        topRow.appendChild(titleEl);
-
-        const relTime = formatRelativeTime(item.lastReadAt);
-        if (relTime) {
-          const timeEl = document.createElement('span');
-          timeEl.className = 'continue-card-time';
-          timeEl.textContent = relTime;
-          topRow.appendChild(timeEl);
-        }
-        link.appendChild(topRow);
+        main.appendChild(titleEl);
 
         if (item.chapterLabel) {
           const chEl = document.createElement('span');
           chEl.className = 'continue-card-chapter';
           chEl.textContent = item.chapterLabel;
-          link.appendChild(chEl);
+          main.appendChild(chEl);
+        }
+        link.appendChild(main);
+
+        const meta = document.createElement('span');
+        meta.className = 'continue-card-meta';
+
+        const pctEl = document.createElement('span');
+        pctEl.className = 'continue-card-pct';
+        pctEl.textContent = item.pct + '%';
+        meta.appendChild(pctEl);
+
+        const relTime = formatRelativeTime(item.lastReadAt);
+        if (relTime) {
+          const sep = document.createElement('span');
+          sep.className = 'continue-card-sep';
+          sep.setAttribute('aria-hidden', 'true');
+          sep.textContent = '·';
+          const timeEl = document.createElement('span');
+          timeEl.className = 'continue-card-time';
+          timeEl.textContent = relTime;
+          meta.append(sep, timeEl);
         }
 
-        const progRow = document.createElement('div');
-        progRow.className = 'continue-card-progress';
+        const arrow = document.createElement('span');
+        arrow.className = 'continue-card-arrow';
+        arrow.setAttribute('aria-hidden', 'true');
+        arrow.textContent = '→';
+        meta.appendChild(arrow);
+        link.appendChild(meta);
 
         const bar = document.createElement('span');
         bar.className = 'continue-card-bar';
@@ -567,13 +618,8 @@
         fill.className = 'continue-card-bar-fill';
         fill.style.width = Math.max(4, item.pct) + '%';
         bar.appendChild(fill);
+        link.appendChild(bar);
 
-        const pctEl = document.createElement('span');
-        pctEl.className = 'continue-card-pct';
-        pctEl.textContent = item.pct + '%';
-
-        progRow.append(bar, pctEl);
-        link.appendChild(progRow);
         frag.appendChild(link);
       });
       continueShelfGrid.appendChild(frag);
@@ -694,9 +740,8 @@
       });
     });
 
-    if (sortSelect) {
-      sortSelect.addEventListener('change', function () {
-        const nextSort = sortSelect.value;
+    if (sortTrigger && sortMenu) {
+      function selectSortMode(nextSort) {
         if (!VALID_SORTS[nextSort]) return;
         activeSort = nextSort;
         if (activeStatus === 'reading') {
@@ -705,7 +750,71 @@
         try {
           localStorage.setItem(SORT_STORAGE_KEY, activeSort);
         } catch (_) {}
+        syncSortControlUI();
         sortCatalogCards();
+      }
+
+      sortTrigger.addEventListener('click', function () {
+        const willOpen = sortMenu.hidden;
+        setSortMenuOpen(willOpen, false);
+        if (willOpen) {
+          const activeOpt =
+            sortOptions.find(function (o) {
+              return o.getAttribute('data-sort-option') === activeSort;
+            }) || sortOptions[0];
+          if (activeOpt) activeOpt.focus();
+        }
+      });
+
+      sortTrigger.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          setSortMenuOpen(true, false);
+          const idx = e.key === 'ArrowUp' ? sortOptions.length - 1 : 0;
+          if (sortOptions[idx]) sortOptions[idx].focus();
+        }
+      });
+
+      sortOptions.forEach(function (opt, idx) {
+        opt.addEventListener('click', function () {
+          const nextSort = opt.getAttribute('data-sort-option') || '';
+          selectSortMode(nextSort);
+          setSortMenuOpen(false, true);
+        });
+        opt.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            e.preventDefault();
+            setSortMenuOpen(false, true);
+          } else if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            const next = sortOptions[(idx + 1) % sortOptions.length];
+            if (next) next.focus();
+          } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            const prev = sortOptions[(idx - 1 + sortOptions.length) % sortOptions.length];
+            if (prev) prev.focus();
+          } else if (e.key === 'Home') {
+            e.preventDefault();
+            if (sortOptions[0]) sortOptions[0].focus();
+          } else if (e.key === 'End') {
+            e.preventDefault();
+            if (sortOptions[sortOptions.length - 1]) sortOptions[sortOptions.length - 1].focus();
+          } else if (e.key === 'Tab') {
+            setSortMenuOpen(false, false);
+          }
+        });
+      });
+
+      document.addEventListener('click', function (e) {
+        if (!sortMenu.hidden && sortControl && !sortControl.contains(e.target)) {
+          setSortMenuOpen(false, false);
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !sortMenu.hidden) {
+          setSortMenuOpen(false, true);
+        }
       });
     }
 
@@ -796,6 +905,10 @@
       text.className = 'resume-toast-text';
       text.textContent = '已回到上次阅读位置';
 
+      const sep = document.createElement('span');
+      sep.className = 'resume-toast-sep';
+      sep.setAttribute('aria-hidden', 'true');
+
       const topBtn = document.createElement('button');
       topBtn.type = 'button';
       topBtn.className = 'resume-toast-action';
@@ -805,9 +918,11 @@
       closeBtn.type = 'button';
       closeBtn.className = 'resume-toast-close';
       closeBtn.setAttribute('aria-label', '关闭提示');
-      closeBtn.textContent = '×';
+      closeBtn.innerHTML =
+        '<svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">' +
+        '<path d="M2.5 2.5l7 7M9.5 2.5l-7 7"/></svg>';
 
-      toast.append(text, topBtn, closeBtn);
+      toast.append(text, sep, topBtn, closeBtn);
       document.body.appendChild(toast);
 
       let hideTimer = null;
@@ -933,17 +1048,38 @@
             (entry && typeof entry.last_chapter_title === 'string' ? entry.last_chapter_title.trim() : '') ||
             lastChSlug;
           bookContinueLink.href = lastChSlug + '.html';
-          bookContinueLink.textContent = '继续阅读：' + chLabel + ' →';
+          bookContinueLink.innerHTML = '';
+
+          const body = document.createElement('span');
+          body.className = 'book-continue-body';
+
+          const kicker = document.createElement('span');
+          kicker.className = 'book-continue-kicker';
+          kicker.textContent = '继续阅读';
+
+          const chSpan = document.createElement('span');
+          chSpan.className = 'book-continue-chapter';
+          chSpan.textContent = chLabel;
+
+          body.append(kicker, chSpan);
+
+          const arrow = document.createElement('span');
+          arrow.className = 'book-continue-arrow';
+          arrow.setAttribute('aria-hidden', 'true');
+          arrow.textContent = '→';
+
+          bookContinueLink.append(body, arrow);
           bookContinueLink.hidden = false;
           if (bookStartLink) {
-            bookStartLink.classList.remove('btn-primary');
-            bookStartLink.classList.add('btn-ghost');
+            bookStartLink.classList.remove('btn-primary', 'btn-ghost');
+            bookStartLink.classList.add('book-restart-link');
             bookStartLink.textContent = '从头阅读';
           }
         } else {
           bookContinueLink.hidden = true;
+          bookContinueLink.innerHTML = '';
           if (bookStartLink) {
-            bookStartLink.classList.remove('btn-ghost');
+            bookStartLink.classList.remove('btn-ghost', 'book-restart-link');
             bookStartLink.classList.add('btn-primary');
             bookStartLink.textContent = '开始阅读 →';
           }
