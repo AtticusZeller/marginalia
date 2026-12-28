@@ -14,6 +14,7 @@ Public URL pattern: `https://marginalia-b37.pages.dev/talks/<slug>.md`
 - [后现代机器人学：智能体大模型重塑研究版图之后，我们还剩下什么？ (Postmodern robotics)](talks/postmodern-robotics-mit.md): Kaelbling 认为，从零样本演示走向实用的通用机器人，关键在于设计能调用现有工具、兼顾实时响应与安全的认知架构。
 - [重塑 Claude Code 最佳实践：从人工盯盘到云端多会话编排 (Rethinking Claude Code Best Practices)](talks/lydia-claude-code.md): 模型能力跨过拐点后，Claude Code 的最佳实践已从「人盯单会话」演进为「多会话云端编排」——人不再亲自微操，而是把引导、审批、限权、验收与调度五项职责逐一移交给模型、Harness 与运行环境。
 - [除了我写的，所有代码都是垃圾：如何把 AI 产出的 Slop 炼成黄金 (All Code Is Slop (Except Mine))](talks/all-code-is-slop-except-mine.md): 把 AI 产出的 Slop 炼成黄金，靠的不是多写 `AGENTS.md` 或直接上「软件工厂」，而是按倒金字塔先夯实确定性代码约束与验证底座——当内循环默认产出高质量代码，单月 11,000 PR 与 0.5% 回滚率才会水到渠成。
+- [AI 正在破解人类文明的底层代码｜尤瓦尔·赫拉利 (AI is hacking the code of civilization | Yuval Noah Harari)](talks/harari-code-of-civilization.md): 人类凭借语言编织的官僚体系主宰地球，而 AI 作为首个摆脱工具属性、以语言词元为原生栖息地的行为主体，正在接管金融、法律与宗教等文明底层代码；在信任崩塌反倒加速军备竞赛的死结下，人类保住主导权的关键不在于战胜算力，而在于守住有机节律与人与人之间的协作信任。
 - [AI 写了代码，工程师还要做什么？ (AI Writes the Code. So What's Left for Engineers?)](talks/voss-ai-engineering-kspz.md): 当 AI 让写代码的成本趋近于零，工程瓶颈并不会消失，只会按约束理论一路向下游转移——最终卡住所有团队的，是弄清用户真实需求、把隐性判断写成规格与评测的「产品工程」能力。
 - [梁津晶谈 Orca：一个人怎样管理数百个 AI 任务 (Orca CEO，分享硅谷AI高手们，如何管理数百AI为自己工作？)](talks/orca-managing-agents.md): 当单人同时调度上百个编码 Agent，瓶颈不再是模型写不写得出代码，而是如何在不同 Harness 与 Git worktree 之间高效分诊人类注意力——让 Agent 在后台按流程自治，人只在阻塞和验收节点介入。
 - [未来五十年：人类、AI 与权力 (The next 50 years: humanity, AI, power | Yuval Noah Harari)](talks/harari-ai-power.md): 人类靠共同相信的语言故事维系文明，而 AI 是史上首个既能独立决策又能创造新内容的非人行动主体——权力转移未必始于街头机器人，而更可能发生在算法编辑、AI 办事员与法人资格的静默让渡中。
@@ -24,6 +25,7 @@ Public URL pattern: `https://marginalia-b37.pages.dev/talks/<slug>.md`
 - [全球多国为何同时陷入国债危机？ (全球怎么同时陷入国债危机了？)](talks/xiaolin-sovereign-debt.md): 美法日英长期国债同时遭抛售，并非单纯因为油价和短期通胀，而是十多年低利率「长假」结束后，刚性财政赤字撞上了央行缩表、杠杆对冲基金接盘与 AI 巨额发债争抢资金的四重共振。
 
 ## 心理与成长
+- [神经科学家：像奥运选手一样训练大脑，每天清晨先做这件事｜温迪·铃木 (Neuroscientist: Train Your Brain Like an Olympic Athlete. Do THIS Every Morning!)](talks/suzuki-brain-health.md): 维护大脑健康并无速成秘方，核心是以足量睡眠打底、用规律有氧运动持续为海马体与前额叶「施肥」，并把非临床级的日常焦虑重构为指向「内心所珍视之物」的行动信号，同时主动筛选能带来「正向摩擦」的社交环境。
 - [Jordan Peterson：自我梳理、未来书写、秩序混沌与真相 (Sort Yourself Out (29 Min))](talks/peterson-sort-yourself.md): 改变世界的唯一可靠起点是先把自己理顺：通过书写把未解旧伤提炼为行动方案、把理想与深渊具象化，在秩序与混沌的边界上主动承担责任并说出真相。
 - [怎样发现自己真正热爱的事 (How to Discover Your Passion | Dr. Andrew Huberman)](talks/huberman-discover-passion.md): 热爱不是靠空想「找」出来的，而是在日常秩序、跨界输入与扎实学徒期的交汇处长出来的——先练熟基本功并区分「还没学会」与「真不喜欢」，独特贡献才会浮现。
 - [丹尼尔·平克：18 分钟读懂改变我想法的 21 本书 (21 Life-Changing Books Summarized in 18 Minutes)](talks/pink-21-books.md): 丹尼尔·平克用 18 分钟串起 21 本重塑认知的非虚构经典，横跨个人精进、决策去偏、结构公平与社会合作四条主线，为读者提供了一套观察自我与世界的轻量级心智词典。
