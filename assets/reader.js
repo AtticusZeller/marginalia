@@ -201,16 +201,88 @@
           : deriveProgressStatus(newProgress, mergedChapters);
     }
 
+    const hasOwn = Object.prototype.hasOwnProperty;
+    const prevSectionId =
+      typeof existing.last_section_id === 'string' && existing.last_section_id.trim()
+        ? existing.last_section_id.trim()
+        : '';
+    const prevScrollPct =
+      typeof existing.scroll_pct === 'number' && Number.isFinite(existing.scroll_pct)
+        ? Math.max(0, Math.min(1, Math.round(existing.scroll_pct * 10000) / 10000))
+        : null;
+    const prevChapterSlug =
+      typeof existing.last_chapter_slug === 'string' && existing.last_chapter_slug.trim()
+        ? existing.last_chapter_slug.trim()
+        : '';
+    const prevChapterTitle =
+      typeof existing.last_chapter_title === 'string' && existing.last_chapter_title.trim()
+        ? existing.last_chapter_title.trim()
+        : '';
+
+    let nextSectionId = '';
+    let nextScrollPct = null;
+    let nextChapterSlug = '';
+    let nextChapterTitle = '';
+
+    if (newStatus !== 'unread') {
+      if (hasOwn.call(payload, 'last_section_id')) {
+        nextSectionId =
+          typeof payload.last_section_id === 'string' ? payload.last_section_id.trim() : '';
+      } else {
+        nextSectionId = prevSectionId;
+      }
+
+      if (hasOwn.call(payload, 'scroll_pct')) {
+        nextScrollPct =
+          typeof payload.scroll_pct === 'number' && Number.isFinite(payload.scroll_pct)
+            ? Math.max(0, Math.min(1, Math.round(payload.scroll_pct * 10000) / 10000))
+            : null;
+      } else {
+        nextScrollPct = prevScrollPct;
+      }
+
+      if (hasOwn.call(payload, 'last_chapter_slug')) {
+        nextChapterSlug =
+          typeof payload.last_chapter_slug === 'string' ? payload.last_chapter_slug.trim() : '';
+      } else {
+        nextChapterSlug = prevChapterSlug;
+      }
+
+      if (hasOwn.call(payload, 'last_chapter_title')) {
+        nextChapterTitle =
+          typeof payload.last_chapter_title === 'string'
+            ? payload.last_chapter_title.trim().slice(0, 200)
+            : '';
+      } else if (
+        hasOwn.call(payload, 'last_chapter_slug') &&
+        nextChapterSlug !== prevChapterSlug
+      ) {
+        nextChapterTitle = '';
+      } else {
+        nextChapterTitle = prevChapterTitle;
+      }
+    }
+
+    const lastReadAt =
+      typeof payload.last_read_at === 'string' && payload.last_read_at.trim()
+        ? payload.last_read_at.trim()
+        : new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
+
     const record = {
       status: newStatus,
       progress: newProgress,
       read_seconds: newSeconds,
-      last_read_at: new Date().toISOString().replace(/\.\d{3}Z$/, 'Z'),
+      last_read_at: lastReadAt,
     };
     if (mergedChapters !== null) {
       record.chapters = mergedChapters;
       if (totalChapters > 0) record.total_chapters = totalChapters;
     }
+    if (nextSectionId) record.last_section_id = nextSectionId;
+    if (nextScrollPct !== null) record.scroll_pct = nextScrollPct;
+    if (nextChapterSlug) record.last_chapter_slug = nextChapterSlug;
+    if (nextChapterTitle) record.last_chapter_title = nextChapterTitle;
+
     map[slug] = record;
     writeLocalProgressMap(map);
     return record;
@@ -257,15 +329,256 @@
     return mins >= 1 ? '已阅读 ' + mins + ' 分钟' : '';
   }
 
+  function formatRelativeTime(isoStr) {
+    if (!isoStr || typeof isoStr !== 'string') return '';
+    const ts = Date.parse(isoStr);
+    if (Number.isNaN(ts)) return '';
+    const diffSec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+    if (diffSec < 60) return '刚刚';
+    const diffMin = Math.floor(diffSec / 60);
+    if (diffMin < 60) return diffMin + ' 分钟前';
+    const diffHr = Math.floor(diffMin / 60);
+    if (diffHr < 24) return diffHr + ' 小时前';
+    const diffDay = Math.floor(diffHr / 24);
+    if (diffDay < 30) return diffDay + ' 天前';
+    const diffMon = Math.floor(diffDay / 30);
+    if (diffMon < 12) return diffMon + ' 个月前';
+    return Math.floor(diffDay / 365) + ' 年前';
+  }
+
+  const SAFE_SLUG_RE = /^[a-z0-9][a-z0-9-]{0,79}$/;
+  const SORT_STORAGE_KEY = 'talk-library-sort-v1';
+  const VALID_SORTS = { published: true, recent_read: true, unread_first: true, added: true };
+
   const catalogEmpty = document.getElementById('catalog-empty');
   let refreshCatalogFilters = function () {};
 
   if (document.body.getAttribute('data-page') === 'index') {
     const statusTabs = Array.from(document.querySelectorAll('.status-tab[data-status-filter]'));
     const topicChips = Array.from(document.querySelectorAll('.filter-chip[data-topic-filter]'));
+    const catalogGrid = document.querySelector('.catalog-grid');
+    const sortSelect = document.getElementById('catalog-sort');
+    const continueShelf = document.getElementById('continue-shelf');
+    const continueShelfGrid = document.getElementById('continue-shelf-grid');
     let activeStatus = 'all';
     let activeTopic = 'all';
+    let activeSort = 'published';
+    let sortOverrideOnReading = false;
     let progressMap = {};
+
+    try {
+      const savedSort = localStorage.getItem(SORT_STORAGE_KEY);
+      if (savedSort && VALID_SORTS[savedSort]) {
+        activeSort = savedSort;
+      }
+    } catch (_) {}
+    if (sortSelect) {
+      sortSelect.value = activeSort;
+    }
+
+    function cmpStrDesc(a, b) {
+      if (a === b) return 0;
+      return a > b ? -1 : 1;
+    }
+
+    function cmpSlugAsc(a, b) {
+      if (a === b) return 0;
+      return a < b ? -1 : 1;
+    }
+
+    function cardSortMeta(card) {
+      const slug = card.getAttribute('data-slug') || '';
+      const addedAt = card.getAttribute('data-added-at') || '';
+      const publishedAt = card.getAttribute('data-published-at') || addedAt;
+      const status = card.getAttribute('data-status') || 'unread';
+      const entry = progressMap[slug];
+      const lastReadAt =
+        entry && typeof entry.last_read_at === 'string' ? entry.last_read_at : '';
+      const hasReadHistory = (status === 'reading' || status === 'read') && Boolean(lastReadAt);
+      return {
+        card: card,
+        slug: slug,
+        addedAt: addedAt,
+        publishedAt: publishedAt,
+        status: status,
+        lastReadAt: lastReadAt,
+        hasReadHistory: hasReadHistory,
+      };
+    }
+
+    function cmpPublished(a, b) {
+      return (
+        cmpStrDesc(a.publishedAt, b.publishedAt) ||
+        cmpStrDesc(a.addedAt, b.addedAt) ||
+        cmpSlugAsc(a.slug, b.slug)
+      );
+    }
+
+    function sortCatalogCards() {
+      if (!catalogGrid) return;
+      const cards = Array.from(catalogGrid.querySelectorAll('.talk-card'));
+      if (cards.length <= 1) return;
+      const mode =
+        activeStatus === 'reading' && !sortOverrideOnReading ? 'recent_read' : activeSort;
+      const items = cards.map(cardSortMeta);
+
+      items.sort(function (a, b) {
+        if (mode === 'added') {
+          return (
+            cmpStrDesc(a.addedAt, b.addedAt) ||
+            cmpStrDesc(a.publishedAt, b.publishedAt) ||
+            cmpSlugAsc(a.slug, b.slug)
+          );
+        }
+        if (mode === 'recent_read') {
+          if (a.hasReadHistory !== b.hasReadHistory) {
+            return a.hasReadHistory ? -1 : 1;
+          }
+          if (a.hasReadHistory) {
+            return cmpStrDesc(a.lastReadAt, b.lastReadAt) || cmpPublished(a, b);
+          }
+          return cmpPublished(a, b);
+        }
+        if (mode === 'unread_first') {
+          const rank = function (st) {
+            if (st === 'reading') return 0;
+            if (st === 'unread') return 1;
+            return 2;
+          };
+          const ra = rank(a.status);
+          const rb = rank(b.status);
+          if (ra !== rb) return ra - rb;
+          if (ra === 0 || ra === 2) {
+            return cmpStrDesc(a.lastReadAt, b.lastReadAt) || cmpPublished(a, b);
+          }
+          return cmpPublished(a, b);
+        }
+        return cmpPublished(a, b);
+      });
+
+      let changed = false;
+      for (let i = 0; i < items.length; i += 1) {
+        if (items[i].card !== cards[i]) {
+          changed = true;
+          break;
+        }
+      }
+      if (!changed) return;
+      const frag = document.createDocumentFragment();
+      items.forEach(function (item) {
+        frag.appendChild(item.card);
+      });
+      catalogGrid.appendChild(frag);
+    }
+
+    function renderContinueShelf() {
+      if (!continueShelf || !continueShelfGrid) return;
+      const candidates = [];
+      document.querySelectorAll('.talk-card').forEach(function (card) {
+        const slug = card.getAttribute('data-slug') || '';
+        const entry = progressMap[slug];
+        if (!entry || entry.status !== 'reading') return;
+        const pct = Math.max(1, Math.min(99, Math.round(Number(entry.progress) || 0)));
+        const title =
+          card.getAttribute('data-title') ||
+          (card.querySelector('.card-title') ? card.querySelector('.card-title').textContent.trim() : slug);
+        const kind = card.getAttribute('data-kind') || 'talk';
+        const baseHref =
+          card.getAttribute('data-href') ||
+          (kind === 'book' ? 'books/' + slug + '/index.html' : 'talks/' + slug + '.html');
+        const lastChSlug =
+          typeof entry.last_chapter_slug === 'string' && SAFE_SLUG_RE.test(entry.last_chapter_slug)
+            ? entry.last_chapter_slug
+            : '';
+        const href =
+          kind === 'book' && lastChSlug ? 'books/' + slug + '/' + lastChSlug + '.html' : baseHref;
+        const chapterLabel =
+          kind === 'book'
+            ? (typeof entry.last_chapter_title === 'string' && entry.last_chapter_title.trim()) ||
+              lastChSlug
+            : '';
+        const addedAt = card.getAttribute('data-added-at') || '';
+        const publishedAt = card.getAttribute('data-published-at') || addedAt;
+        candidates.push({
+          slug: slug,
+          title: title,
+          href: href,
+          pct: pct,
+          chapterLabel: chapterLabel,
+          lastReadAt: typeof entry.last_read_at === 'string' ? entry.last_read_at : '',
+          publishedAt: publishedAt,
+        });
+      });
+
+      if (!candidates.length) {
+        continueShelf.hidden = true;
+        continueShelfGrid.innerHTML = '';
+        return;
+      }
+
+      candidates.sort(function (a, b) {
+        return (
+          cmpStrDesc(a.lastReadAt, b.lastReadAt) ||
+          cmpStrDesc(a.publishedAt, b.publishedAt) ||
+          cmpSlugAsc(a.slug, b.slug)
+        );
+      });
+
+      const topItems = candidates.slice(0, 3);
+      continueShelfGrid.innerHTML = '';
+      const frag = document.createDocumentFragment();
+      topItems.forEach(function (item) {
+        const link = document.createElement('a');
+        link.className = 'continue-card';
+        link.href = item.href;
+        link.setAttribute('data-slug', item.slug);
+
+        const topRow = document.createElement('div');
+        topRow.className = 'continue-card-top';
+
+        const titleEl = document.createElement('span');
+        titleEl.className = 'continue-card-title';
+        titleEl.textContent = item.title;
+        topRow.appendChild(titleEl);
+
+        const relTime = formatRelativeTime(item.lastReadAt);
+        if (relTime) {
+          const timeEl = document.createElement('span');
+          timeEl.className = 'continue-card-time';
+          timeEl.textContent = relTime;
+          topRow.appendChild(timeEl);
+        }
+        link.appendChild(topRow);
+
+        if (item.chapterLabel) {
+          const chEl = document.createElement('span');
+          chEl.className = 'continue-card-chapter';
+          chEl.textContent = item.chapterLabel;
+          link.appendChild(chEl);
+        }
+
+        const progRow = document.createElement('div');
+        progRow.className = 'continue-card-progress';
+
+        const bar = document.createElement('span');
+        bar.className = 'continue-card-bar';
+        bar.setAttribute('aria-hidden', 'true');
+        const fill = document.createElement('span');
+        fill.className = 'continue-card-bar-fill';
+        fill.style.width = Math.max(4, item.pct) + '%';
+        bar.appendChild(fill);
+
+        const pctEl = document.createElement('span');
+        pctEl.className = 'continue-card-pct';
+        pctEl.textContent = item.pct + '%';
+
+        progRow.append(bar, pctEl);
+        link.appendChild(progRow);
+        frag.appendChild(link);
+      });
+      continueShelfGrid.appendChild(frag);
+      continueShelf.hidden = false;
+    }
 
     function applyProgressToCards() {
       document.querySelectorAll('.talk-card').forEach(function (card) {
@@ -337,6 +650,8 @@
     }
 
     function applyCatalogFilters() {
+      renderContinueShelf();
+      sortCatalogCards();
       updateStatusCounts();
       let visible = 0;
       document.querySelectorAll('.talk-card').forEach(function (card) {
@@ -357,6 +672,7 @@
     statusTabs.forEach(function (tab) {
       tab.addEventListener('click', function () {
         activeStatus = tab.getAttribute('data-status-filter') || 'all';
+        sortOverrideOnReading = false;
         statusTabs.forEach(function (t) {
           const isAct = t === tab;
           t.classList.toggle('is-active', isAct);
@@ -378,6 +694,21 @@
       });
     });
 
+    if (sortSelect) {
+      sortSelect.addEventListener('change', function () {
+        const nextSort = sortSelect.value;
+        if (!VALID_SORTS[nextSort]) return;
+        activeSort = nextSort;
+        if (activeStatus === 'reading') {
+          sortOverrideOnReading = true;
+        }
+        try {
+          localStorage.setItem(SORT_STORAGE_KEY, activeSort);
+        } catch (_) {}
+        sortCatalogCards();
+      });
+    }
+
     async function syncIndexProgress() {
       progressMap = await fetchProgressMap();
       applyProgressToCards();
@@ -394,8 +725,12 @@
   if (pageKind === 'reader' || pageKind === 'book-toc') {
     const readToggleBtn = document.getElementById('read-status-toggle');
     const readTimeNote = document.getElementById('read-time-note');
+    const bookContinueLink = document.getElementById('book-continue-link');
+    const bookStartLink = document.getElementById('book-start-link');
+    const readerBarEl = document.querySelector('.reader-bar');
     const bookSlug = document.body.getAttribute('data-book-slug') || '';
     const chapterSlug = document.body.getAttribute('data-chapter-slug') || '';
+    const chapterTitle = document.body.getAttribute('data-chapter-title') || '';
     const totalChapters = parseInt(document.body.getAttribute('data-total-chapters') || '0', 10) || 0;
     const isBookChapter = pageKind === 'reader' && Boolean(bookSlug && chapterSlug);
     const isBookToc = pageKind === 'book-toc';
@@ -405,14 +740,130 @@
 
     let currentStatus = 'unread';
     let currentProgress = 0;
+    let currentSectionId = '';
+    let currentScrollPct = 0;
     let savedSeconds = 0;
     let pendingSeconds = 0;
     let dirtyProgress = false;
+    let dirtyPosition = false;
+    let progressLoaded = false;
+    let isAutoResuming = false;
+    let hashAnchorScrollY = null;
     let autoTrackPaused = false;
     let activeSince =
       pageKind === 'reader' && document.visibilityState === 'visible' ? Date.now() : null;
     let scrollSaveTimer = null;
     let scrollRaf = false;
+
+    function getTrackableSections() {
+      if (isBookChapter) {
+        const blocks = Array.from(
+          document.querySelectorAll('.book-prose .book-block[id], .book-prose .book-subheading[id]')
+        );
+        if (blocks.length) return blocks;
+        return Array.from(document.querySelectorAll('.book-prose .book-section[id]'));
+      }
+      return Array.from(document.querySelectorAll('.editorial-article section.entry[id]'));
+    }
+
+    function detectVisibleSectionId() {
+      const sections = getTrackableSections();
+      if (!sections.length) return '';
+      const barHeight = readerBarEl ? readerBarEl.getBoundingClientRect().height : 56;
+      const triggerY = barHeight + 48;
+      let visibleId = '';
+      for (let i = 0; i < sections.length; i += 1) {
+        if (sections[i].getBoundingClientRect().top <= triggerY) {
+          visibleId = sections[i].id;
+        } else {
+          break;
+        }
+      }
+      return visibleId;
+    }
+
+    function showResumeToast() {
+      const existing = document.getElementById('resume-toast');
+      if (existing) existing.remove();
+
+      const toast = document.createElement('div');
+      toast.className = 'resume-toast';
+      toast.id = 'resume-toast';
+      toast.setAttribute('role', 'status');
+      toast.setAttribute('aria-live', 'polite');
+
+      const text = document.createElement('span');
+      text.className = 'resume-toast-text';
+      text.textContent = '已回到上次阅读位置';
+
+      const topBtn = document.createElement('button');
+      topBtn.type = 'button';
+      topBtn.className = 'resume-toast-action';
+      topBtn.textContent = '回到顶部';
+
+      const closeBtn = document.createElement('button');
+      closeBtn.type = 'button';
+      closeBtn.className = 'resume-toast-close';
+      closeBtn.setAttribute('aria-label', '关闭提示');
+      closeBtn.textContent = '×';
+
+      toast.append(text, topBtn, closeBtn);
+      document.body.appendChild(toast);
+
+      let hideTimer = null;
+      let dismissed = false;
+
+      function dismiss(immediate) {
+        if (dismissed) return;
+        dismissed = true;
+        if (hideTimer) {
+          clearTimeout(hideTimer);
+          hideTimer = null;
+        }
+        if (immediate) {
+          toast.remove();
+          return;
+        }
+        toast.classList.add('is-leaving');
+        window.setTimeout(function () {
+          toast.remove();
+        }, 220);
+      }
+
+      function armAutoDismiss() {
+        if (dismissed) return;
+        if (hideTimer) clearTimeout(hideTimer);
+        hideTimer = window.setTimeout(function () {
+          dismiss(false);
+        }, 5500);
+      }
+
+      topBtn.addEventListener('click', function () {
+        dismiss(true);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      closeBtn.addEventListener('click', function () {
+        dismiss(true);
+      });
+
+      toast.addEventListener('mouseenter', function () {
+        if (hideTimer) {
+          clearTimeout(hideTimer);
+          hideTimer = null;
+        }
+      });
+      toast.addEventListener('mouseleave', armAutoDismiss);
+      toast.addEventListener('focusin', function () {
+        if (hideTimer) {
+          clearTimeout(hideTimer);
+          hideTimer = null;
+        }
+      });
+      toast.addEventListener('focusout', armAutoDismiss);
+
+      armAutoDismiss();
+    }
 
     function renderReadControls() {
       if (readToggleBtn) {
@@ -442,8 +893,20 @@
       const chaptersMap =
         entry && entry.chapters && typeof entry.chapters === 'object' ? entry.chapters : {};
       const wholeBookRead = entry && entry.status === 'read';
+      const lastChSlug =
+        entry &&
+        entry.status === 'reading' &&
+        typeof entry.last_chapter_slug === 'string' &&
+        SAFE_SLUG_RE.test(entry.last_chapter_slug)
+          ? entry.last_chapter_slug
+          : '';
+      let matchedContinueItem = null;
+
       document.querySelectorAll('.book-toc-item[data-chapter-slug]').forEach(function (item) {
         const ch = item.getAttribute('data-chapter-slug') || '';
+        const isLast = Boolean(lastChSlug && ch === lastChSlug);
+        item.classList.toggle('is-last-read', isLast);
+        if (isLast) matchedContinueItem = item;
         const badge = item.querySelector('.book-toc-status');
         if (!badge) return;
         const pct = Math.max(0, Math.min(100, Math.round(Number(chaptersMap[ch]) || 0)));
@@ -461,6 +924,31 @@
           badge.textContent = '';
         }
       });
+
+      if (bookContinueLink) {
+        if (matchedContinueItem && lastChSlug) {
+          const titleEl = matchedContinueItem.querySelector('.book-toc-title');
+          const chLabel =
+            (titleEl ? titleEl.textContent.trim() : '') ||
+            (entry && typeof entry.last_chapter_title === 'string' ? entry.last_chapter_title.trim() : '') ||
+            lastChSlug;
+          bookContinueLink.href = lastChSlug + '.html';
+          bookContinueLink.textContent = '继续阅读：' + chLabel + ' →';
+          bookContinueLink.hidden = false;
+          if (bookStartLink) {
+            bookStartLink.classList.remove('btn-primary');
+            bookStartLink.classList.add('btn-ghost');
+            bookStartLink.textContent = '从头阅读';
+          }
+        } else {
+          bookContinueLink.hidden = true;
+          if (bookStartLink) {
+            bookStartLink.classList.remove('btn-ghost');
+            bookStartLink.classList.add('btn-primary');
+            bookStartLink.textContent = '开始阅读 →';
+          }
+        }
+      }
     }
 
     function harvestActiveSeconds() {
@@ -473,7 +961,7 @@
       }
     }
 
-    function computeScrollProgress() {
+    function computeScrollRatio() {
       const article = document.querySelector('.editorial-article');
       if (!article) return 0;
       const rect = article.getBoundingClientRect();
@@ -481,32 +969,39 @@
       const articleHeight = article.offsetHeight;
       const vh = window.innerHeight;
       if (articleHeight <= vh) {
-        return window.scrollY > 0 ? 100 : 0;
+        return window.scrollY > 0 ? 1 : 0;
       }
       const startY = Math.max(0, articleTop - 80);
       const endY = Math.max(startY + 1, articleTop + articleHeight - vh);
-      const pct = Math.round(((window.scrollY - startY) / (endY - startY)) * 100);
-      return Math.max(0, Math.min(100, pct));
+      const ratio = (window.scrollY - startY) / (endY - startY);
+      return Math.max(0, Math.min(1, Math.round(ratio * 10000) / 10000));
     }
 
     async function flushProgress(useKeepalive) {
       if (!progressSlug) return;
       harvestActiveSeconds();
-      if (!dirtyProgress && pendingSeconds <= 0) return;
+      if (!dirtyProgress && !dirtyPosition && pendingSeconds <= 0) return;
 
       const delta = pendingSeconds;
       const payload = { read_seconds_delta: delta };
-      if (dirtyProgress) {
+      if (dirtyProgress || dirtyPosition) {
         if (isBookChapter) {
           payload.chapters = {};
           payload.chapters[chapterSlug] = currentProgress;
           if (totalChapters > 0) payload.total_chapters = totalChapters;
+          payload.last_chapter_slug = chapterSlug;
+          if (chapterTitle) payload.last_chapter_title = chapterTitle;
         } else {
           payload.progress = currentProgress;
+        }
+        payload.scroll_pct = currentScrollPct;
+        if (currentSectionId) {
+          payload.last_section_id = currentSectionId;
         }
       }
       pendingSeconds = 0;
       dirtyProgress = false;
+      dirtyPosition = false;
 
       const res = await saveProgress(progressSlug, payload, { keepalive: Boolean(useKeepalive) });
       if (res && typeof res.read_seconds === 'number') {
@@ -527,23 +1022,115 @@
 
     function handleReaderScroll() {
       scrollRaf = false;
-      if (autoTrackPaused || window.scrollY <= 24) return;
-      const pct = computeScrollProgress();
-      if (pct <= currentProgress) return;
-      const prevStatus = currentStatus;
-      currentProgress = pct;
-      if (pct >= 90) {
-        currentStatus = 'read';
-      } else if (pct >= 10 && currentStatus !== 'read') {
-        currentStatus = 'reading';
+      if (!progressLoaded || autoTrackPaused || isAutoResuming || window.scrollY <= 24) return;
+      if (hashAnchorScrollY !== null) {
+        if (Math.abs(window.scrollY - hashAnchorScrollY) < 48) return;
+        hashAnchorScrollY = null;
       }
-      dirtyProgress = true;
-      if (currentStatus !== prevStatus) {
+      const ratio = computeScrollRatio();
+      const pct = Math.round(ratio * 100);
+      const secId = detectVisibleSectionId();
+
+      const prevStatus = currentStatus;
+      let statusChanged = false;
+      if (pct > currentProgress) {
+        currentProgress = pct;
+        if (pct >= 90) {
+          currentStatus = 'read';
+        } else if (pct >= 10 && currentStatus !== 'read') {
+          currentStatus = 'reading';
+        }
+        dirtyProgress = true;
+        statusChanged = currentStatus !== prevStatus;
+      }
+
+      if (currentStatus === 'reading' || dirtyProgress) {
+        if (secId !== currentSectionId || Math.abs(ratio - currentScrollPct) >= 0.02) {
+          currentSectionId = secId;
+          currentScrollPct = ratio;
+          dirtyPosition = true;
+        }
+      }
+
+      if (!dirtyProgress && !dirtyPosition) return;
+      if (statusChanged) {
         renderReadControls();
         scheduleProgressFlush(250);
       } else {
-        scheduleProgressFlush(2000);
+        scheduleProgressFlush(1200);
       }
+    }
+
+    function tryAutoResume(entry) {
+      if (pageKind !== 'reader') return;
+      if (window.location.hash || window.scrollY >= 40) return;
+      if (currentStatus !== 'reading') return;
+      if (isBookChapter && entry.status === 'read') return;
+
+      let savedSectionId = '';
+      let savedScrollPct = 0;
+      if (isBookChapter) {
+        if (entry.last_chapter_slug === chapterSlug) {
+          savedSectionId =
+            typeof entry.last_section_id === 'string' ? entry.last_section_id.trim() : '';
+          savedScrollPct =
+            typeof entry.scroll_pct === 'number' && Number.isFinite(entry.scroll_pct)
+              ? entry.scroll_pct
+              : currentProgress / 100;
+        } else {
+          savedScrollPct = currentProgress / 100;
+        }
+      } else {
+        savedSectionId =
+          typeof entry.last_section_id === 'string' ? entry.last_section_id.trim() : '';
+        savedScrollPct =
+          typeof entry.scroll_pct === 'number' && Number.isFinite(entry.scroll_pct)
+            ? entry.scroll_pct
+            : currentProgress / 100;
+      }
+
+      const sections = getTrackableSections();
+      const firstSectionId = sections.length ? sections[0].id : '';
+      const targetEl = savedSectionId ? document.getElementById(savedSectionId) : null;
+      const hasSectionBeyondFirst = Boolean(
+        targetEl && savedSectionId && savedSectionId !== firstSectionId
+      );
+      if (!hasSectionBeyondFirst && savedScrollPct < 0.03) return;
+
+      window.requestAnimationFrame(function () {
+        if (window.location.hash || window.scrollY >= 40) return;
+        let targetY = 0;
+        if (hasSectionBeyondFirst && targetEl) {
+          const barHeight = readerBarEl ? readerBarEl.getBoundingClientRect().height : 56;
+          targetY = Math.max(
+            0,
+            Math.round(targetEl.getBoundingClientRect().top + window.scrollY - barHeight - 20)
+          );
+        } else {
+          const article = document.querySelector('.editorial-article');
+          if (!article) return;
+          const rect = article.getBoundingClientRect();
+          const articleTop = rect.top + window.scrollY;
+          const startY = Math.max(0, articleTop - 80);
+          const endY = Math.max(
+            startY + 1,
+            articleTop + article.offsetHeight - window.innerHeight
+          );
+          targetY = Math.max(
+            0,
+            Math.round(startY + Math.min(0.98, savedScrollPct) * (endY - startY))
+          );
+        }
+        if (targetY < 40) return;
+        isAutoResuming = true;
+        window.scrollTo({ top: targetY, behavior: 'auto' });
+        window.requestAnimationFrame(function () {
+          window.requestAnimationFrame(function () {
+            isAutoResuming = false;
+          });
+        });
+        showResumeToast();
+      });
     }
 
     async function initReaderProgress() {
@@ -557,13 +1144,34 @@
         currentProgress = Math.max(0, Math.min(100, Math.round(Number(chMap[chapterSlug]) || 0)));
         currentStatus =
           currentProgress >= 90 ? 'read' : currentProgress >= 10 ? 'reading' : 'unread';
+        if (entry.last_chapter_slug === chapterSlug) {
+          currentSectionId =
+            typeof entry.last_section_id === 'string' ? entry.last_section_id.trim() : '';
+          currentScrollPct =
+            typeof entry.scroll_pct === 'number' && Number.isFinite(entry.scroll_pct)
+              ? entry.scroll_pct
+              : currentProgress / 100;
+        } else {
+          currentScrollPct = currentProgress / 100;
+        }
       } else {
         currentProgress = Math.max(0, Math.min(100, Math.round(Number(entry.progress) || 0)));
         currentStatus =
           entry.status === 'read' || entry.status === 'reading' ? entry.status : 'unread';
+        currentSectionId =
+          typeof entry.last_section_id === 'string' ? entry.last_section_id.trim() : '';
+        currentScrollPct =
+          typeof entry.scroll_pct === 'number' && Number.isFinite(entry.scroll_pct)
+            ? entry.scroll_pct
+            : currentProgress / 100;
       }
+      if (pageKind === 'reader' && window.location.hash) {
+        hashAnchorScrollY = window.scrollY;
+      }
+      progressLoaded = true;
       renderReadControls();
       renderBookTocChapters(entry);
+      tryAutoResume(entry);
     }
 
     if (readToggleBtn && progressSlug) {
@@ -573,6 +1181,7 @@
         const delta = pendingSeconds;
         pendingSeconds = 0;
         dirtyProgress = false;
+        dirtyPosition = false;
         if (scrollSaveTimer) {
           clearTimeout(scrollSaveTimer);
           scrollSaveTimer = null;
@@ -582,10 +1191,13 @@
           autoTrackPaused = false;
           currentProgress = 100;
           currentStatus = 'read';
+          currentScrollPct = 1;
         } else {
           autoTrackPaused = true;
           currentProgress = 0;
           currentStatus = 'unread';
+          currentSectionId = '';
+          currentScrollPct = 0;
         }
         renderReadControls();
 
@@ -594,6 +1206,10 @@
           payload = {
             chapters: {},
             total_chapters: totalChapters || undefined,
+            last_chapter_slug: markRead ? chapterSlug : '',
+            last_chapter_title: markRead ? chapterTitle : '',
+            last_section_id: '',
+            scroll_pct: currentScrollPct,
             read_seconds_delta: delta,
             force: true,
           };
@@ -652,7 +1268,7 @@
         if (document.visibilityState !== 'visible') return;
         harvestActiveSeconds();
         renderReadControls();
-        if (pendingSeconds >= 10 || dirtyProgress) {
+        if (pendingSeconds >= 10 || dirtyProgress || dirtyPosition) {
           flushProgress(false);
         }
       }, 10000);

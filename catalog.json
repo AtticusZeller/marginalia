@@ -1,63 +1,5 @@
 [
   {
-    "slug": "suzuki-brain-health",
-    "title": "Neuroscientist: Train Your Brain Like an Olympic Athlete. Do THIS Every Morning!",
-    "title_zh": "神经科学家：像奥运选手一样训练大脑，每天清晨先做这件事｜温迪·铃木",
-    "speaker": "Wendy Suzuki",
-    "kicker": "informo · New York",
-    "duration": "25:53",
-    "source_type": "youtube",
-    "source_name": "informo · YouTube",
-    "source_url": "https://www.youtube.com/watch?v=zam4dY_GK30",
-    "visibility": "public",
-    "published_at": "2026-12-07",
-    "added_at": "2026-12-28",
-    "tags": [
-      "psychology",
-      "neuroscience",
-      "exercise",
-      "sleep",
-      "anxiety"
-    ],
-    "topics": [
-      "mind-growth"
-    ],
-    "visual_kind": "帧实拍",
-    "slides": 12,
-    "has_ai_guide": true,
-    "page": "talks/suzuki-brain-health.html",
-    "cover": "assets/suzuki-brain-health/slide-01.webp"
-  },
-  {
-    "slug": "harari-code-of-civilization",
-    "title": "AI is hacking the code of civilization | Yuval Noah Harari",
-    "title_zh": "AI 正在破解人类文明的底层代码｜尤瓦尔·赫拉利",
-    "speaker": "Yuval Noah Harari",
-    "kicker": "Milan Leadership Forum 2026",
-    "duration": "40:26",
-    "source_type": "youtube",
-    "source_name": "Yuval Noah Harari · YouTube",
-    "source_url": "https://www.youtube.com/watch?v=fUlMxqntE74",
-    "visibility": "public",
-    "published_at": "2026-10-30",
-    "added_at": "2026-12-28",
-    "tags": [
-      "ai",
-      "ai-safety",
-      "language",
-      "trust",
-      "leadership"
-    ],
-    "topics": [
-      "ai-agents"
-    ],
-    "visual_kind": "帧实拍",
-    "slides": 12,
-    "has_ai_guide": true,
-    "page": "talks/harari-code-of-civilization.html",
-    "cover": "assets/harari-code-of-civilization/slide-01.webp"
-  },
-  {
     "slug": "douwem-trustworthy-agent-primitives",
     "title": "Bitter Lesson-proof primitives for building trustworthy agents",
     "title_zh": "经得起「苦涩的教训」检验的基元：如何构建值得信赖的智能体",
@@ -88,34 +30,6 @@
     "cover": "assets/douwem-trustworthy-agent-primitives/cover.webp"
   },
   {
-    "slug": "postmodern-robotics-mit",
-    "title": "Postmodern robotics",
-    "title_zh": "后现代机器人学：智能体大模型重塑研究版图之后，我们还剩下什么？",
-    "speaker": "Leslie Pack Kaelbling",
-    "kicker": "MIT CSAIL LIS Blog",
-    "duration": "约 9 分钟阅读",
-    "source_type": "article",
-    "source_name": "MIT CSAIL LIS Blog",
-    "source_url": "https://lis.csail.mit.edu/blog/2026-11-postmodern-robotics/",
-    "visibility": "public",
-    "published_at": "2026-11-23",
-    "added_at": "2026-12-23",
-    "tags": [
-      "robotics",
-      "ai-agents",
-      "embodied-ai",
-      "research"
-    ],
-    "topics": [
-      "ai-agents"
-    ],
-    "visual_kind": "概念图解",
-    "slides": 6,
-    "has_ai_guide": true,
-    "page": "talks/postmodern-robotics-mit.html",
-    "cover": "assets/postmodern-robotics-mit/fig-01.svg"
-  },
-  {
     "slug": "ai-10x-acceleration-in-2027",
     "title": "AI 10X Acceleration in 2027",
     "title_zh": "2027 年 AI 十倍加速：指数能力、智能体集群与时间错位",
@@ -141,6 +55,35 @@
     "has_ai_guide": true,
     "page": "talks/ai-10x-acceleration-in-2027.html",
     "cover": "assets/ai-10x-acceleration-in-2027/fig-02.webp"
+  },
+  {
+    "slug": "suzuki-brain-health",
+    "title": "Neuroscientist: Train Your Brain Like an Olympic Athlete. Do THIS Every Morning!",
+    "title_zh": "神经科学家：像奥运选手一样训练大脑，每天清晨先做这件事｜温迪·铃木",
+    "speaker": "Wendy Suzuki",
+    "kicker": "informo · New York",
+    "duration": "25:53",
+    "source_type": "youtube",
+    "source_name": "informo · YouTube",
+    "source_url": "https://www.youtube.com/watch?v=zam4dY_GK30",
+    "visibility": "public",
+    "published_at": "2026-12-07",
+    "added_at": "2026-12-28",
+    "tags": [
+      "psychology",
+      "neuroscience",
+      "exercise",
+      "sleep",
+      "anxiety"
+    ],
+    "topics": [
+      "mind-growth"
+    ],
+    "visual_kind": "帧实拍",
+    "slides": 12,
+    "has_ai_guide": true,
+    "page": "talks/suzuki-brain-health.html",
+    "cover": "assets/suzuki-brain-health/slide-01.webp"
   },
   {
     "slug": "philipp-harness",
@@ -285,6 +228,34 @@
     "cover": "assets/tolinski-ai-fatigue/section-04.webp"
   },
   {
+    "slug": "postmodern-robotics-mit",
+    "title": "Postmodern robotics",
+    "title_zh": "后现代机器人学：智能体大模型重塑研究版图之后，我们还剩下什么？",
+    "speaker": "Leslie Pack Kaelbling",
+    "kicker": "MIT CSAIL LIS Blog",
+    "duration": "约 9 分钟阅读",
+    "source_type": "article",
+    "source_name": "MIT CSAIL LIS Blog",
+    "source_url": "https://lis.csail.mit.edu/blog/2026-11-postmodern-robotics/",
+    "visibility": "public",
+    "published_at": "2026-11-23",
+    "added_at": "2026-12-23",
+    "tags": [
+      "robotics",
+      "ai-agents",
+      "embodied-ai",
+      "research"
+    ],
+    "topics": [
+      "ai-agents"
+    ],
+    "visual_kind": "概念图解",
+    "slides": 6,
+    "has_ai_guide": true,
+    "page": "talks/postmodern-robotics-mit.html",
+    "cover": "assets/postmodern-robotics-mit/fig-01.svg"
+  },
+  {
     "slug": "lydia-claude-code",
     "title": "Rethinking Claude Code Best Practices",
     "title_zh": "重塑 Claude Code 最佳实践：从人工盯盘到云端多会话编排",
@@ -339,6 +310,35 @@
     "has_ai_guide": true,
     "page": "talks/all-code-is-slop-except-mine.html",
     "cover": "assets/all-code-is-slop-except-mine/slide-01.webp"
+  },
+  {
+    "slug": "harari-code-of-civilization",
+    "title": "AI is hacking the code of civilization | Yuval Noah Harari",
+    "title_zh": "AI 正在破解人类文明的底层代码｜尤瓦尔·赫拉利",
+    "speaker": "Yuval Noah Harari",
+    "kicker": "Milan Leadership Forum 2026",
+    "duration": "40:26",
+    "source_type": "youtube",
+    "source_name": "Yuval Noah Harari · YouTube",
+    "source_url": "https://www.youtube.com/watch?v=fUlMxqntE74",
+    "visibility": "public",
+    "published_at": "2026-10-30",
+    "added_at": "2026-12-28",
+    "tags": [
+      "ai",
+      "ai-safety",
+      "language",
+      "trust",
+      "leadership"
+    ],
+    "topics": [
+      "ai-agents"
+    ],
+    "visual_kind": "帧实拍",
+    "slides": 12,
+    "has_ai_guide": true,
+    "page": "talks/harari-code-of-civilization.html",
+    "cover": "assets/harari-code-of-civilization/slide-01.webp"
   },
   {
     "slug": "voss-ai-engineering-kspz",
