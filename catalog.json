@@ -1,5 +1,34 @@
 [
   {
+    "slug": "xiaolin-global-economy-2026",
+    "title": "一口气了解2026全球经济",
+    "title_zh": "2026 年全球经济：油价、利率与 AI 投资如何拉开各国差距",
+    "speaker": "小Lin",
+    "kicker": "",
+    "duration": "31:40",
+    "source_type": "youtube",
+    "source_name": "小Lin说 · YouTube",
+    "source_url": "https://www.youtube.com/watch?v=B5EVEw_4ow4",
+    "visibility": "public",
+    "published_at": "2026-12-27",
+    "added_at": "2026-12-28",
+    "tags": [
+      "macroeconomics",
+      "energy",
+      "interest-rates",
+      "artificial-intelligence"
+    ],
+    "topics": [
+      "ai-agents",
+      "business"
+    ],
+    "visual_kind": "帧实拍",
+    "slides": 25,
+    "has_ai_guide": true,
+    "page": "talks/xiaolin-global-economy-2026.html",
+    "cover": "assets/xiaolin-global-economy-2026/slide-01.webp"
+  },
+  {
     "slug": "douwem-trustworthy-agent-primitives",
     "title": "Bitter Lesson-proof primitives for building trustworthy agents",
     "title_zh": "经得起「苦涩的教训」检验的基元：如何构建值得信赖的智能体",
@@ -28,6 +57,34 @@
     "has_ai_guide": true,
     "page": "talks/douwem-trustworthy-agent-primitives.html",
     "cover": "assets/douwem-trustworthy-agent-primitives/cover.webp"
+  },
+  {
+    "slug": "levine-robotics",
+    "title": "Are the big labs about to eat robotics? – Sergey Levine",
+    "title_zh": "大实验室要吞掉机器人领域了吗？｜Sergey Levine",
+    "speaker": "Sergey Levine · Dwarkesh Patel",
+    "kicker": "Dwarkesh Podcast",
+    "duration": "1:10:46",
+    "source_type": "youtube",
+    "source_name": "Dwarkesh Patel · YouTube",
+    "source_url": "https://www.youtube.com/watch?v=ZEheHVY89Iw",
+    "visibility": "public",
+    "published_at": "2026-12-22",
+    "added_at": "2026-12-28",
+    "tags": [
+      "robotics",
+      "embodied-ai",
+      "reinforcement-learning",
+      "machine-learning"
+    ],
+    "topics": [
+      "ai-agents"
+    ],
+    "visual_kind": "帧实拍",
+    "slides": 17,
+    "has_ai_guide": true,
+    "page": "talks/levine-robotics.html",
+    "cover": "assets/levine-robotics/slide-01.webp"
   },
   {
     "slug": "ai-10x-acceleration-in-2027",
