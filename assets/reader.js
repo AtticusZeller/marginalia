@@ -354,7 +354,6 @@
   let refreshCatalogFilters = function () {};
 
   if (document.body.getAttribute('data-page') === 'index') {
-    const statusTabs = Array.from(document.querySelectorAll('.status-tab[data-status-filter]'));
     const topicChips = Array.from(document.querySelectorAll('.filter-chip[data-topic-filter]'));
     const catalogGrid = document.querySelector('.catalog-grid');
     const sortControl = document.querySelector('[data-sort-control]');
@@ -365,10 +364,8 @@
       : [];
     const continueShelf = document.getElementById('continue-shelf');
     const continueShelfGrid = document.getElementById('continue-shelf-grid');
-    let activeStatus = 'all';
     let activeTopic = 'all';
     let activeSort = 'published';
-    let sortOverrideOnReading = false;
     let progressMap = {};
 
     try {
@@ -451,8 +448,7 @@
       if (!catalogGrid) return;
       const cards = Array.from(catalogGrid.querySelectorAll('.talk-card'));
       if (cards.length <= 1) return;
-      const mode =
-        activeStatus === 'reading' && !sortOverrideOnReading ? 'recent_read' : activeSort;
+      const mode = activeSort;
       const items = cards.map(cardSortMeta);
 
       items.sort(function (a, b) {
@@ -677,34 +673,12 @@
       return topics.indexOf(topic) !== -1;
     }
 
-    function updateStatusCounts() {
-      const counts = { all: 0, unread: 0, reading: 0, read: 0 };
-      document.querySelectorAll('.talk-card').forEach(function (card) {
-        if (!cardMatchesTopic(card, activeTopic)) return;
-        const st = card.getAttribute('data-status') || 'unread';
-        counts.all += 1;
-        if (Object.prototype.hasOwnProperty.call(counts, st)) {
-          counts[st] += 1;
-        } else {
-          counts.unread += 1;
-        }
-      });
-      Object.keys(counts).forEach(function (key) {
-        const el = document.querySelector('[data-status-count="' + key + '"]');
-        if (el) el.textContent = String(counts[key]);
-      });
-    }
-
     function applyCatalogFilters() {
       renderContinueShelf();
       sortCatalogCards();
-      updateStatusCounts();
       let visible = 0;
       document.querySelectorAll('.talk-card').forEach(function (card) {
-        const st = card.getAttribute('data-status') || 'unread';
-        const show =
-          (activeStatus === 'all' || st === activeStatus) &&
-          cardMatchesTopic(card, activeTopic);
+        const show = cardMatchesTopic(card, activeTopic);
         card.classList.toggle('is-hidden', !show);
         if (show) visible += 1;
       });
@@ -714,19 +688,6 @@
     }
 
     refreshCatalogFilters = applyCatalogFilters;
-
-    statusTabs.forEach(function (tab) {
-      tab.addEventListener('click', function () {
-        activeStatus = tab.getAttribute('data-status-filter') || 'all';
-        sortOverrideOnReading = false;
-        statusTabs.forEach(function (t) {
-          const isAct = t === tab;
-          t.classList.toggle('is-active', isAct);
-          t.setAttribute('aria-pressed', isAct ? 'true' : 'false');
-        });
-        applyCatalogFilters();
-      });
-    });
 
     topicChips.forEach(function (chip) {
       chip.addEventListener('click', function () {
@@ -744,9 +705,6 @@
       function selectSortMode(nextSort) {
         if (!VALID_SORTS[nextSort]) return;
         activeSort = nextSort;
-        if (activeStatus === 'reading') {
-          sortOverrideOnReading = true;
-        }
         try {
           localStorage.setItem(SORT_STORAGE_KEY, activeSort);
         } catch (_) {}

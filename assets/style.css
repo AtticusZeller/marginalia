@@ -317,16 +317,21 @@ html[data-theme="dark"] #theme-toggle .icon-sun {
 
 .filter-panel {
   display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-  margin-bottom: 1.45rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  padding-bottom: 0.78rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--rule) 72%, transparent);
 }
 
 .filter-row {
   display: flex;
   align-items: center;
-  gap: 0.42rem;
+  gap: 0.44rem;
   flex-wrap: wrap;
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 .continue-shelf {
@@ -567,21 +572,6 @@ html[data-theme="dark"] #theme-toggle .icon-sun {
   }
 }
 
-.filter-bar-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  padding-bottom: 0.55rem;
-  border-bottom: 1px solid color-mix(in srgb, var(--rule) 72%, transparent);
-}
-
-.filter-row--status {
-  gap: 0.32rem;
-  flex: 1 1 auto;
-  min-width: 0;
-}
-
 .sort-control {
   position: relative;
   flex: 0 0 auto;
@@ -594,13 +584,13 @@ html[data-theme="dark"] #theme-toggle .icon-sun {
   align-items: center;
   gap: 0.34rem;
   font-family: var(--sans);
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   line-height: 1.25;
   color: var(--ink-soft);
   background: transparent;
   border: 1px solid transparent;
   border-radius: 8px;
-  padding: 0.34rem 0.58rem;
+  padding: 0.34rem 0.56rem;
   cursor: pointer;
   white-space: nowrap;
   transition: color 0.15s, background-color 0.15s, border-color 0.15s;
@@ -712,61 +702,18 @@ html[data-theme="dark"] .sort-menu {
   opacity: 1;
 }
 
-.status-tab {
+.filter-chip {
   display: inline-flex;
   align-items: center;
-  gap: 0.36rem;
+  justify-content: center;
   font-family: var(--sans);
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   line-height: 1.25;
   color: var(--ink-soft);
-  background: transparent;
-  border: 1px solid transparent;
-  border-radius: 8px;
-  padding: 0.34rem 0.68rem;
-  cursor: pointer;
-  white-space: nowrap;
-  flex-shrink: 0;
-  transition: color 0.15s, background-color 0.15s, border-color 0.15s;
-}
-
-.status-tab:hover {
-  color: var(--ink);
-  background: var(--bg-tint);
-}
-
-.status-tab.is-active {
-  color: var(--ink);
-  background: var(--bg-raise);
-  border-color: color-mix(in srgb, var(--accent) 55%, var(--rule));
-  font-weight: 600;
-  box-shadow: 0 1px 2px rgba(43, 39, 35, 0.05);
-}
-
-.status-tab-count {
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  color: var(--ink-muted);
-  background: var(--bg-tint);
-  padding: 0.06rem 0.38rem;
+  background: color-mix(in srgb, var(--bg-raise) 72%, transparent);
+  border: 1px solid color-mix(in srgb, var(--rule) 86%, transparent);
   border-radius: 999px;
-  line-height: 1.3;
-}
-
-.status-tab.is-active .status-tab-count {
-  color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 12%, var(--bg-raise));
-}
-
-.filter-chip {
-  font-family: var(--sans);
-  font-size: 0.78rem;
-  line-height: 1.25;
-  color: var(--ink-soft);
-  background: var(--bg-raise);
-  border: 1px solid var(--rule);
-  border-radius: 999px;
-  padding: 0.3rem 0.78rem;
+  padding: 0.34rem 0.82rem;
   cursor: pointer;
   white-space: nowrap;
   flex-shrink: 0;
@@ -774,15 +721,21 @@ html[data-theme="dark"] .sort-menu {
 }
 
 .filter-chip:hover {
-  border-color: var(--accent);
+  background: var(--bg-raise);
+  border-color: color-mix(in srgb, var(--accent) 60%, var(--rule));
   color: var(--ink);
 }
 
 .filter-chip.is-active {
   background: var(--active);
-  border-color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 65%, var(--rule));
   color: var(--ink);
   font-weight: 600;
+}
+
+.filter-chip:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .catalog-grid {
@@ -2842,20 +2795,23 @@ blockquote,
 
 @media (max-width: 640px) {
   .filter-panel {
-    gap: 0.48rem;
+    gap: 0.35rem;
+    padding-bottom: 0.58rem;
     margin-bottom: 1.1rem;
   }
 
-  .filter-row {
+  .filter-row--topics {
     flex-wrap: nowrap;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
-    margin: 0 -0.9rem;
-    padding: 0 1.4rem 0 0.9rem;
+    gap: 0.34rem;
+    padding: 0.08rem 1.25rem 0.08rem 0;
+    -webkit-mask-image: linear-gradient(to right, #000 0%, #000 84%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 0%, #000 84%, transparent 100%);
   }
 
-  .filter-row::-webkit-scrollbar {
+  .filter-row--topics::-webkit-scrollbar {
     display: none;
   }
 
@@ -2867,64 +2823,41 @@ blockquote,
     margin-bottom: 0.48rem;
   }
 
-  .filter-bar-top {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.45rem;
-    padding-bottom: 0.48rem;
-  }
-
-  .filter-row--status {
-    margin: 0;
-    padding: 0;
-    gap: 0.14rem;
-    padding-bottom: 0;
-  }
-
-  .filter-row--status .status-tab {
-    min-height: 2.3rem;
-    padding: 0.32rem 0.44rem;
-    gap: 0.24rem;
-    font-size: 0.78rem;
-  }
-
-  .filter-row--status .status-tab-count {
-    font-size: 0.68rem;
-    padding: 0.05rem 0.32rem;
-  }
-
   .sort-control {
     flex-shrink: 0;
+    padding-left: 0.42rem;
+  }
+
+  .sort-control::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1px;
+    height: 1.05rem;
+    background: color-mix(in srgb, var(--rule) 82%, transparent);
   }
 
   .sort-trigger {
     min-height: 2.3rem;
-    padding: 0.32rem 0.42rem;
-    gap: 0.22rem;
-    font-size: 0.77rem;
+    padding: 0.34rem 0.42rem;
+    gap: 0.24rem;
+    font-size: 0.78rem;
   }
 
   .sort-trigger-prefix {
     display: none;
   }
 
-  .filter-row--topics {
-    gap: 0.38rem;
-    -webkit-mask-image: linear-gradient(to right, #000 0%, #000 90%, transparent 100%);
-    mask-image: linear-gradient(to right, #000 0%, #000 90%, transparent 100%);
-  }
-
-  .status-tab {
-    min-height: 2.15rem;
-    padding: 0.34rem 0.58rem;
-    font-size: 0.79rem;
+  .sort-option {
+    min-height: 2.3rem;
   }
 
   .filter-chip {
-    min-height: 2.05rem;
-    padding: 0.3rem 0.66rem;
-    font-size: 0.76rem;
+    min-height: 2.3rem;
+    padding: 0.34rem 0.64rem;
+    font-size: 0.77rem;
   }
 
   .book-toc-link {
