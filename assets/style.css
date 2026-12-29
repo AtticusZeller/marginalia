@@ -577,6 +577,8 @@ html[data-theme="dark"] #theme-toggle .icon-sun {
   flex: 0 0 auto;
   display: inline-flex;
   align-items: center;
+  width: fit-content;
+  max-width: 100%;
 }
 
 .sort-trigger {
@@ -640,8 +642,10 @@ html[data-theme="dark"] #theme-toggle .icon-sun {
   position: absolute;
   top: calc(100% + 0.35rem);
   right: 0;
+  left: auto;
   z-index: 25;
   min-width: 9.2rem;
+  max-width: calc(100vw - 1.5rem);
   padding: 0.28rem;
   background: var(--bg-raise);
   border: 1px solid var(--rule);
@@ -650,6 +654,11 @@ html[data-theme="dark"] #theme-toggle .icon-sun {
   display: flex;
   flex-direction: column;
   gap: 0.08rem;
+}
+
+.sort-menu.sort-menu--align-left {
+  left: 0;
+  right: auto;
 }
 
 .sort-menu[hidden] {

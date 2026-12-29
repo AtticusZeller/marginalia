@@ -395,12 +395,31 @@
       }
     }
 
+    function positionSortMenu() {
+      if (!sortTrigger || !sortMenu || sortMenu.hidden) return;
+      sortMenu.classList.remove('sort-menu--align-left');
+      const trigRect = sortTrigger.getBoundingClientRect();
+      const menuRect = sortMenu.getBoundingClientRect();
+      const viewportW = window.innerWidth || document.documentElement.clientWidth || 0;
+      if (
+        trigRect.right - menuRect.width < 8 &&
+        trigRect.left + menuRect.width <= viewportW - 8
+      ) {
+        sortMenu.classList.add('sort-menu--align-left');
+      }
+    }
+
     function setSortMenuOpen(open, restoreFocus) {
       if (!sortTrigger || !sortMenu) return;
       sortMenu.hidden = !open;
       sortTrigger.setAttribute('aria-expanded', open ? 'true' : 'false');
-      if (!open && restoreFocus) {
-        sortTrigger.focus();
+      if (open) {
+        positionSortMenu();
+      } else {
+        sortMenu.classList.remove('sort-menu--align-left');
+        if (restoreFocus) {
+          sortTrigger.focus();
+        }
       }
     }
 
@@ -774,6 +793,8 @@
           setSortMenuOpen(false, true);
         }
       });
+
+      window.addEventListener('resize', positionSortMenu);
     }
 
     async function syncIndexProgress() {
