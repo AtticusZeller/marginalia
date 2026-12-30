@@ -122,16 +122,16 @@ Six months ago in LBG, I picked two examples to illustrate the limits of Heurist
 
 **Atari 实验结果**
 
-Atari | [LBG 批量最高分](https://trinkle23897.github.io/learning-beyond-gradients/#en-atari57) | NN 均分 · [Agent57](https://proceedings.mlr.press/v119/badia20a.html) | [HL 均分（6.3 Astra）](https://github.com/sail-sg/envpool/pull/462#user-content-sota-scores)
-
-- Beam Rider | 4,834 | **300,509.80** | 122,030
-- Breakout | 435 | 790.40 | **864**
-- Enduro | 138 | 2,367.71 | **2,372**
-- Pong | 21 | 20.67 | **21**
-- Q*bert | 29,525 | **580,328.14** | 146,528
-- Seaquest | 760 | **999,997.63** | 632,103
-- Space Invaders | 2,270 | 48,680.86 | **70,345**
-- Montezuma’s Revenge | 400 | 9,352.01 | **389,348**
+| Atari | [LBG 批量最高分](https://trinkle23897.github.io/learning-beyond-gradients/#en-atari57) | NN 均分 · [Agent57](https://proceedings.mlr.press/v119/badia20a.html) | [HL 均分（6.3 Astra）](https://github.com/sail-sg/envpool/pull/462#user-content-sota-scores) |
+| :--- | ---: | ---: | ---: |
+| Beam Rider | 4,834 | **300,509.80** | 122,030 |
+| Breakout | 435 | 790.40 | **864** |
+| Enduro | 138 | 2,367.71 | **2,372** |
+| Pong | 21 | 20.67 | **21** |
+| Q*bert | 29,525 | **580,328.14** | 146,528 |
+| Seaquest | 760 | **999,997.63** | 632,103 |
+| Space Invaders | 2,270 | 48,680.86 | **70,345** |
+| Montezuma’s Revenge | 400 | 9,352.01 | **389,348** |
 
 前七款游戏来自 [2013 年的 DQN 论文](https://arxiv.org/pdf/1312.5602#page=6)，最后一款是我自己加的。拿全部 57 款游戏的均分与 Agent57 对比，结果是 19 胜 1 平 37 负。
 
@@ -143,19 +143,19 @@ Atari | [LBG 批量最高分](https://trinkle23897.github.io/learning-beyond-gra
 
 **MuJoCo 实验结果**
 
-MuJoCo v5 | [LBG 均分](https://trinkle23897.github.io/learning-beyond-gradients/#en-ant-and-halfcheetah) | NN 均分 | [HL 均分（6.3 Astra）](https://github.com/sail-sg/envpool/blob/v1.4.0/examples/heuristic/README.md#gymnasium-mujoco)
-
-- [Ant](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L520) | 6,006 | [SAC](https://proceedings.mlr.press/v80/haarnoja18b.html) 5,829 | **6,573**
-- [HalfCheetah](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L683) | 11,837 | [TQC](https://proceedings.mlr.press/v119/kuznetsov20a.html) **17,634** | 14,720
-- [Hopper](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L465) | — | [SAC](https://proceedings.mlr.press/v80/haarnoja18b.html) **4,108** | 3,794
-- [Humanoid](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L39) | — | [TQC](https://proceedings.mlr.press/v119/kuznetsov20a.html) **10,370** | 9,717
-- [HumanoidStandup](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L332) | — | [SAC](https://proceedings.mlr.press/v80/haarnoja18b.html) 391,702 | **393,579**
-- [InvertedDoublePendulum](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L143) | — | [SAC](https://proceedings.mlr.press/v80/haarnoja18b.html) 9,355.980 | **9,359.875**
-- [InvertedPendulum](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L131) | — | [SAC](https://proceedings.mlr.press/v80/haarnoja18b.html) 1,000 | 1,000
-- [Pusher](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L224) | — | [SAC](https://proceedings.mlr.press/v80/haarnoja18b.html) −24.847 | **−24.747**
-- [Reacher](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L158) | — | [SAC](https://proceedings.mlr.press/v80/haarnoja18b.html) −3.297 | **−3.290**
-- [Swimmer](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L193) | — | [SAC](https://proceedings.mlr.press/v80/haarnoja18b.html) 316.08 | **378.99**
-- [Walker2d](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L807) | — | [SAC](https://proceedings.mlr.press/v80/haarnoja18b.html) 6,956 | **7,406**
+| MuJoCo v5 | [LBG 均分](https://trinkle23897.github.io/learning-beyond-gradients/#en-ant-and-halfcheetah) | NN 均分 | [HL 均分（6.3 Astra）](https://github.com/sail-sg/envpool/blob/v1.4.0/examples/heuristic/README.md#gymnasium-mujoco) |
+| :--- | ---: | ---: | ---: |
+| [Ant](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L520) | 6,006 | [SAC](https://proceedings.mlr.press/v80/haarnoja18b.html) 5,829 | **6,573** |
+| [HalfCheetah](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L683) | 11,837 | [TQC](https://proceedings.mlr.press/v119/kuznetsov20a.html) **17,634** | 14,720 |
+| [Hopper](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L465) | — | [SAC](https://proceedings.mlr.press/v80/haarnoja18b.html) **4,108** | 3,794 |
+| [Humanoid](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L39) | — | [TQC](https://proceedings.mlr.press/v119/kuznetsov20a.html) **10,370** | 9,717 |
+| [HumanoidStandup](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L332) | — | [SAC](https://proceedings.mlr.press/v80/haarnoja18b.html) 391,702 | **393,579** |
+| [InvertedDoublePendulum](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L143) | — | [SAC](https://proceedings.mlr.press/v80/haarnoja18b.html) 9,355.980 | **9,359.875** |
+| [InvertedPendulum](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L131) | — | [SAC](https://proceedings.mlr.press/v80/haarnoja18b.html) 1,000 | 1,000 |
+| [Pusher](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L224) | — | [SAC](https://proceedings.mlr.press/v80/haarnoja18b.html) −24.847 | **−24.747** |
+| [Reacher](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L158) | — | [SAC](https://proceedings.mlr.press/v80/haarnoja18b.html) −3.297 | **−3.290** |
+| [Swimmer](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L193) | — | [SAC](https://proceedings.mlr.press/v80/haarnoja18b.html) 316.08 | **378.99** |
+| [Walker2d](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L807) | — | [SAC](https://proceedings.mlr.press/v80/haarnoja18b.html) 6,956 | **7,406** |
 
 LBG 只报告了 Ant 和 HalfCheetah 两项，每项是在线规划下跑五个回合的平均分。当时在 HalfCheetah 上我拿到 11,837；这次我去掉了额外的模拟器，policy 只看姿态和速度。我在[原来的五个起点](https://trinkle23897.github.io/learning-beyond-gradients/#en-halfcheetah-staged-tree-mpc)上[重新跑了一遍](https://trinkle23897.github.io/beating-neural-nets/results/halfcheetah.csv)，拿到 **14,921**。表里的 14,720 则是 256 个回合的平均值。
 
@@ -177,16 +177,16 @@ In [LBG](https://trinkle23897.github.io/learning-beyond-gradients/#en-montezuma)
 
 **Atari results**
 
-Atari | [LBG best in batch](https://trinkle23897.github.io/learning-beyond-gradients/#en-atari57) | NN mean · [Agent57](https://proceedings.mlr.press/v119/badia20a.html) | [HL mean (6.3 Astra)](https://github.com/sail-sg/envpool/pull/462#user-content-sota-scores)
-
-- Beam Rider | 4,834 | **300,509.80** | 122,030
-- Breakout | 435 | 790.40 | **864**
-- Enduro | 138 | 2,367.71 | **2,372**
-- Pong | 21 | 20.67 | **21**
-- Q*bert | 29,525 | **580,328.14** | 146,528
-- Seaquest | 760 | **999,997.63** | 632,103
-- Space Invaders | 2,270 | 48,680.86 | **70,345**
-- Montezuma’s Revenge | 400 | 9,352.01 | **389,348**
+| Atari | [LBG best in batch](https://trinkle23897.github.io/learning-beyond-gradients/#en-atari57) | NN mean · [Agent57](https://proceedings.mlr.press/v119/badia20a.html) | [HL mean (6.3 Astra)](https://github.com/sail-sg/envpool/pull/462#user-content-sota-scores) |
+| :--- | ---: | ---: | ---: |
+| Beam Rider | 4,834 | **300,509.80** | 122,030 |
+| Breakout | 435 | 790.40 | **864** |
+| Enduro | 138 | 2,367.71 | **2,372** |
+| Pong | 21 | 20.67 | **21** |
+| Q*bert | 29,525 | **580,328.14** | 146,528 |
+| Seaquest | 760 | **999,997.63** | 632,103 |
+| Space Invaders | 2,270 | 48,680.86 | **70,345** |
+| Montezuma’s Revenge | 400 | 9,352.01 | **389,348** |
 
 The first seven games come from the [2013 DQN paper](https://arxiv.org/pdf/1312.5602#page=6). I added the last one. Comparing mean scores with Agent57 across all 57 games, I got 19 wins, 1 tie and 37 losses.
 
@@ -198,19 +198,19 @@ For each MuJoCo task, I ran a [Minari neural policy](https://trinkle23897.github
 
 **MuJoCo results**
 
-MuJoCo v5 | [LBG mean](https://trinkle23897.github.io/learning-beyond-gradients/#en-ant-and-halfcheetah) | NN mean | [HL mean (6.3 Astra)](https://github.com/sail-sg/envpool/blob/v1.4.0/examples/heuristic/README.md#gymnasium-mujoco)
-
-- [Ant](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L520) | 6,006 | [SAC](https://proceedings.mlr.press/v80/haarnoja18b.html) 5,829 | **6,573**
-- [HalfCheetah](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L683) | 11,837 | [TQC](https://proceedings.mlr.press/v119/kuznetsov20a.html) **17,634** | 14,720
-- [Hopper](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L465) | — | [SAC](https://proceedings.mlr.press/v80/haarnoja18b.html) **4,108** | 3,794
-- [Humanoid](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L39) | — | [TQC](https://proceedings.mlr.press/v119/kuznetsov20a.html) **10,370** | 9,717
-- [HumanoidStandup](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L332) | — | [SAC](https://proceedings.mlr.press/v80/haarnoja18b.html) 391,702 | **393,579**
-- [InvertedDoublePendulum](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L143) | — | [SAC](https://proceedings.mlr.press/v80/haarnoja18b.html) 9,355.980 | **9,359.875**
-- [InvertedPendulum](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L131) | — | [SAC](https://proceedings.mlr.press/v80/haarnoja18b.html) 1,000 | 1,000
-- [Pusher](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L224) | — | [SAC](https://proceedings.mlr.press/v80/haarnoja18b.html) −24.847 | **−24.747**
-- [Reacher](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L158) | — | [SAC](https://proceedings.mlr.press/v80/haarnoja18b.html) −3.297 | **−3.290**
-- [Swimmer](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L193) | — | [SAC](https://proceedings.mlr.press/v80/haarnoja18b.html) 316.08 | **378.99**
-- [Walker2d](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L807) | — | [SAC](https://proceedings.mlr.press/v80/haarnoja18b.html) 6,956 | **7,406**
+| MuJoCo v5 | [LBG mean](https://trinkle23897.github.io/learning-beyond-gradients/#en-ant-and-halfcheetah) | NN mean | [HL mean (6.3 Astra)](https://github.com/sail-sg/envpool/blob/v1.4.0/examples/heuristic/README.md#gymnasium-mujoco) |
+| :--- | ---: | ---: | ---: |
+| [Ant](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L520) | 6,006 | [SAC](https://proceedings.mlr.press/v80/haarnoja18b.html) 5,829 | **6,573** |
+| [HalfCheetah](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L683) | 11,837 | [TQC](https://proceedings.mlr.press/v119/kuznetsov20a.html) **17,634** | 14,720 |
+| [Hopper](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L465) | — | [SAC](https://proceedings.mlr.press/v80/haarnoja18b.html) **4,108** | 3,794 |
+| [Humanoid](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L39) | — | [TQC](https://proceedings.mlr.press/v119/kuznetsov20a.html) **10,370** | 9,717 |
+| [HumanoidStandup](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L332) | — | [SAC](https://proceedings.mlr.press/v80/haarnoja18b.html) 391,702 | **393,579** |
+| [InvertedDoublePendulum](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L143) | — | [SAC](https://proceedings.mlr.press/v80/haarnoja18b.html) 9,355.980 | **9,359.875** |
+| [InvertedPendulum](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L131) | — | [SAC](https://proceedings.mlr.press/v80/haarnoja18b.html) 1,000 | 1,000 |
+| [Pusher](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L224) | — | [SAC](https://proceedings.mlr.press/v80/haarnoja18b.html) −24.847 | **−24.747** |
+| [Reacher](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L158) | — | [SAC](https://proceedings.mlr.press/v80/haarnoja18b.html) −3.297 | **−3.290** |
+| [Swimmer](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L193) | — | [SAC](https://proceedings.mlr.press/v80/haarnoja18b.html) 316.08 | **378.99** |
+| [Walker2d](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L807) | — | [SAC](https://proceedings.mlr.press/v80/haarnoja18b.html) 6,956 | **7,406** |
 
 LBG reported just Ant and HalfCheetah, each averaged over five episodes with online planning. On HalfCheetah I got 11,837 back then. This time I took out the extra simulator. The policy just looks at pose and velocity. I [ran it again](https://trinkle23897.github.io/beating-neural-nets/results/halfcheetah.csv) from [the original five starts](https://trinkle23897.github.io/learning-beyond-gradients/#en-halfcheetah-staged-tree-mpc) and got **14,921**. The 14,720 in the table is the average over 256 episodes.
 
@@ -283,12 +283,12 @@ for c in range(1000):
 
 6.3 写的是用于复核预测的代码；而程序从 ImageNet 里自己学到的是：认波斯猫的时候，顺便看看有没有兔子很有帮助。
 
-ImageNet-1K | Top-1 | Top-5 | 权重（MiB） | H200 单图 p95（ms）
-
-- [AlexNet](https://proceedings.neurips.cc/paper_files/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html) · [TorchVision](https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.alexnet.html) | 56.5% | 79.1% | 233.09 | 17.38
-- HL (6.2 Astra) | 59.3% | 79.5% | 62.28 | 21.54
-- HL (6.3 Astra) | 66.0% | 83.9% | 62.18 | 20.77
-- [ResNet-18](https://arxiv.org/abs/1512.03385) · [TorchVision](https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.resnet18.html) | 69.8% | 89.1% | 44.66 | 20.98
+| ImageNet-1K | Top-1 | Top-5 | 权重（MiB） | H200 单图 p95（ms） |
+| :--- | ---: | ---: | ---: | ---: |
+| [AlexNet](https://proceedings.neurips.cc/paper_files/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html) · [TorchVision](https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.alexnet.html) | 56.5% | 79.1% | 233.09 | 17.38 |
+| HL (6.2 Astra) | 59.3% | 79.5% | 62.28 | 21.54 |
+| HL (6.3 Astra) | 66.0% | 83.9% | 62.18 | 20.77 |
+| [ResNet-18](https://arxiv.org/abs/1512.03385) · [TorchVision](https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.resnet18.html) | 69.8% | 89.1% | 44.66 | 20.98 |
 
 两个 HL 策略在 top-1 和 top-5 上都击败了 AlexNet。
 
@@ -331,12 +331,12 @@ The program uses all 512 scores together to decide whether the pattern looks mor
 
 6.3 wrote the code for double-checking a prediction. The program learned from ImageNet that it helps to check for rabbits when you’re trying to spot a Persian cat.
 
-ImageNet-1K | Top-1 | Top-5 | Weights (MiB) | H200 single-image p95 (ms)
-
-- [AlexNet](https://proceedings.neurips.cc/paper_files/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html) · [TorchVision](https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.alexnet.html) | 56.5% | 79.1% | 233.09 | 17.38
-- HL (6.2 Astra) | 59.3% | 79.5% | 62.28 | 21.54
-- HL (6.3 Astra) | 66.0% | 83.9% | 62.18 | 20.77
-- [ResNet-18](https://arxiv.org/abs/1512.03385) · [TorchVision](https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.resnet18.html) | 69.8% | 89.1% | 44.66 | 20.98
+| ImageNet-1K | Top-1 | Top-5 | Weights (MiB) | H200 single-image p95 (ms) |
+| :--- | ---: | ---: | ---: | ---: |
+| [AlexNet](https://proceedings.neurips.cc/paper_files/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html) · [TorchVision](https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.alexnet.html) | 56.5% | 79.1% | 233.09 | 17.38 |
+| HL (6.2 Astra) | 59.3% | 79.5% | 62.28 | 21.54 |
+| HL (6.3 Astra) | 66.0% | 83.9% | 62.18 | 20.77 |
+| [ResNet-18](https://arxiv.org/abs/1512.03385) · [TorchVision](https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.resnet18.html) | 69.8% | 89.1% | 44.66 | 20.98 |
 
 Both HL policies beat AlexNet on both top-1 and top-5.
 
@@ -344,12 +344,12 @@ Both HL policies beat AlexNet on both top-1 and top-5.
 
 Fisher + ridge 会不会只是碰巧在 ImageNet 上好使的小花招？我在另外四个视觉任务上，把 6.3 的代码拿去跟卷积神经网络（CNN）比了一场。双方都在相同的数据上从零开始训练。
 
-任务 | 指标 | Fisher + ridge | CNN
-
-- [Fashion-MNIST](https://github.com/zalandoresearch/fashion-mnist) · 服饰分类 | 准确率 ↑ | 93.61% | 94.77%
-- [Omniglot](https://github.com/brendenlake/omniglot) · 单样本字符识别（20 类） | 准确率 ↑ | 90.00% | 93.25%
-- [CamVid](https://mi.eng.cam.ac.uk/research/projects/VideoRec/CamVid/) · 街景分割（未见过的视频） | mIoU ↑ | 45.1 | 55.2
-- [NYU Depth V2](https://cs.nyu.edu/~fergus/datasets/nyu_depth_v2.html) · 单目深度估计 | 单图平均 RMSE（m）↓ | 0.83 | 0.71
+| 任务 | 指标 | Fisher + ridge | CNN |
+| :--- | :--- | ---: | ---: |
+| [Fashion-MNIST](https://github.com/zalandoresearch/fashion-mnist) · 服饰分类 | 准确率 ↑ | 93.61% | 94.77% |
+| [Omniglot](https://github.com/brendenlake/omniglot) · 单样本字符识别（20 类） | 准确率 ↑ | 90.00% | 93.25% |
+| [CamVid](https://mi.eng.cam.ac.uk/research/projects/VideoRec/CamVid/) · 街景分割（未见过的视频） | mIoU ↑ | 45.1 | 55.2 |
+| [NYU Depth V2](https://cs.nyu.edu/~fergus/datasets/nyu_depth_v2.html) · 单目深度估计 | 单图平均 RMSE（m）↓ | 0.83 | 0.71 |
 
 半年前，我把“我想不出”白纸黑字写了下来。这一次我来做个预测，大家可以记着来验货。
 
@@ -357,12 +357,12 @@ Fisher + ridge 会不会只是碰巧在 ImageNet 上好使的小花招？我在�
 
 Could Fisher + ridge be a trick that only works on ImageNet? I tested 6.3’s code against convolutional neural networks (CNNs) on four more vision tasks. Both sides trained from scratch on the same data.
 
-Task | Metric | Fisher + ridge | CNN
-
-- [Fashion-MNIST](https://github.com/zalandoresearch/fashion-mnist) · Clothing classification | Accuracy ↑ | 93.61% | 94.77%
-- [Omniglot](https://github.com/brendenlake/omniglot) · One-shot character recognition (20-way) | Accuracy ↑ | 90.00% | 93.25%
-- [CamVid](https://mi.eng.cam.ac.uk/research/projects/VideoRec/CamVid/) · Street segmentation (unseen video) | mIoU ↑ | 45.1 | 55.2
-- [NYU Depth V2](https://cs.nyu.edu/~fergus/datasets/nyu_depth_v2.html) · Monocular depth | Mean per-image RMSE (m) ↓ | 0.83 | 0.71
+| Task | Metric | Fisher + ridge | CNN |
+| :--- | :--- | ---: | ---: |
+| [Fashion-MNIST](https://github.com/zalandoresearch/fashion-mnist) · Clothing classification | Accuracy ↑ | 93.61% | 94.77% |
+| [Omniglot](https://github.com/brendenlake/omniglot) · One-shot character recognition (20-way) | Accuracy ↑ | 90.00% | 93.25% |
+| [CamVid](https://mi.eng.cam.ac.uk/research/projects/VideoRec/CamVid/) · Street segmentation (unseen video) | mIoU ↑ | 45.1 | 55.2 |
+| [NYU Depth V2](https://cs.nyu.edu/~fergus/datasets/nyu_depth_v2.html) · Monocular depth | Mean per-image RMSE (m) ↓ | 0.83 | 0.71 |
 
 Six months ago, I put “I cannot imagine” in writing. This time I’ll make a prediction you can hold me to.
 
@@ -414,12 +414,12 @@ I gave 6.2 Astra the same prompt. Both ran for 300 iterations. Blue and orange s
 
 那对其他对手的表现呢？选定最终版本后，我独立测试了两个棋手的初始版本和最终选定版本，每组对阵各下 512 盘。每个单元格显示的是胜率（胜场/总局数）。
 
-19×19 棋手 | Pachi 500 | [GNU Go](https://www.gnu.org/software/gnugo/) 10 | [KataGo](https://github.com/lightvector/KataGo) S65M（1 visit）
-
-- 6.2 Astra · 初始版 | 0% (0/512) | 0% (0/512) | 0% (0/512)
-- 6.2 Astra · 选定版 | 15.6% (80/512) | 15.8% (81/512) | 0.6% (3/512)
-- 6.3 Astra · 初始版 | 0.2% (1/512) | 0.6% (3/512) | 0.2% (1/512)
-- 6.3 Astra · 选定版 | **75.0%** (384/512) | **54.5%** (279/512) | **12.5%** (64/512)
+| 19×19 棋手 | Pachi 500 | [GNU Go](https://www.gnu.org/software/gnugo/) 10 | [KataGo](https://github.com/lightvector/KataGo) S65M（1 visit） |
+| :--- | ---: | ---: | ---: |
+| 6.2 Astra · 初始版 | 0% (0/512) | 0% (0/512) | 0% (0/512) |
+| 6.2 Astra · 选定版 | 15.6% (80/512) | 15.8% (81/512) | 0.6% (3/512) |
+| 6.3 Astra · 初始版 | 0.2% (1/512) | 0.6% (3/512) | 0.2% (1/512) |
+| 6.3 Astra · 选定版 | **75.0%** (384/512) | **54.5%** (279/512) | **12.5%** (64/512) |
 
 折算成 Elo 是多少？我用了两个版本的 [Leela Zero](https://github.com/leela-zero/leela-zero) 给[三个对手定级](https://trinkle23897.github.io/beating-neural-nets/#en-appendix-elo)，再由胜率反推出评分。综合三个对手来看，6.3 Astra 直接下棋大约是 920 Elo，而它写出来的程序在留出测试集上达到了大约 1,290 Elo。
 
@@ -433,12 +433,12 @@ Including MCTS, the player is about 2,000 lines of C++. What it learned from sel
 
 How about the other opponents? Once the selections were final, I tested the first and selected versions of both players independently, 512 games per matchup. Each cell shows the win rate (wins/games).
 
-19×19 player | Pachi 500 | [GNU Go](https://www.gnu.org/software/gnugo/) 10 | [KataGo](https://github.com/lightvector/KataGo) S65M (1 visit)
-
-- 6.2 Astra · Initial | 0% (0/512) | 0% (0/512) | 0% (0/512)
-- 6.2 Astra · Selected | 15.6% (80/512) | 15.8% (81/512) | 0.6% (3/512)
-- 6.3 Astra · Initial | 0.2% (1/512) | 0.6% (3/512) | 0.2% (1/512)
-- 6.3 Astra · Selected | **75.0%** (384/512) | **54.5%** (279/512) | **12.5%** (64/512)
+| 19×19 player | Pachi 500 | [GNU Go](https://www.gnu.org/software/gnugo/) 10 | [KataGo](https://github.com/lightvector/KataGo) S65M (1 visit) |
+| :--- | ---: | ---: | ---: |
+| 6.2 Astra · Initial | 0% (0/512) | 0% (0/512) | 0% (0/512) |
+| 6.2 Astra · Selected | 15.6% (80/512) | 15.8% (81/512) | 0.6% (3/512) |
+| 6.3 Astra · Initial | 0.2% (1/512) | 0.6% (3/512) | 0.2% (1/512) |
+| 6.3 Astra · Selected | **75.0%** (384/512) | **54.5%** (279/512) | **12.5%** (64/512) |
 
 What does that work out to in Elo? I used two versions of [Leela Zero](https://github.com/leela-zero/leela-zero) to [rate the three opponents](https://trinkle23897.github.io/beating-neural-nets/#en-appendix-elo), then worked backward from the win rates. Across all three, 6.3 Astra scored about 920 Elo playing directly. The program it wrote scored about 1,290 on the held-out test.
 
@@ -556,21 +556,21 @@ What if we dropped the requirement that it be a neural net at all? Suppose we wr
 
 **CIFAR-100 实验结果**
 
-[CIFAR-100](https://trinkle23897.github.io/beating-neural-nets/#en-appendix-cifar100) | 验证集 Top-1 | 测试集 Top-1
-
-- HL · [758 B](https://github.com/Trinkle23897/beating-neural-nets/blob/main/cifar100/no-imports/python/triples.py) | 12.30% | 11.90%
-- HL · [1,696 B](https://github.com/Trinkle23897/beating-neural-nets/blob/main/cifar100/no-imports/wasm/predict.c) | 21.88% | 21.85%
-- HL · [4,079 B](https://github.com/Trinkle23897/beating-neural-nets/blob/main/cifar100/no-imports/python/patches.py) | 31.36% | 31.99%
-- HL · [16,380 B](https://github.com/Trinkle23897/beating-neural-nets/blob/main/cifar100/no-imports/python/cooccur.py) | 42.24% | 43.47%
-- HL · [21,192 B](https://github.com/Trinkle23897/beating-neural-nets/blob/main/cifar100/no-imports/native/pairs.s) | 48.12% | 50.09%
-- HL · [69,240 B](https://github.com/Trinkle23897/beating-neural-nets/blob/main/cifar100/no-imports/native/pairs.s) | 54.44% | 56.96%
-- [ResNet-20](https://arxiv.org/pdf/1910.10699#page=6) | — | 69.06%
-- HL · [1,624,148 B](https://github.com/Trinkle23897/beating-neural-nets/blob/main/cifar100/no-imports/native/rules.c) | 72.02% | 72.07%
-- [ResNet-164](https://arxiv.org/pdf/1603.05027#page=10) · Pre-activation | — | 75.67%
-- HL · [79,925,292 B](https://github.com/Trinkle23897/beating-neural-nets/blob/main/cifar100/no-imports/native/photos.c) | 79.32% | 79.66%
-- [Wide ResNet-28-10](https://arxiv.org/pdf/1605.07146#page=10) · Dropout | — | 81.15%
-- [Wide ResNet-28-10](https://arxiv.org/pdf/2010.01412#page=6) · AutoAugment + SAM | — | 87.2%
-- [PyramidNet + ShakeDrop](https://arxiv.org/pdf/2010.01412#page=6) · AutoAugment + SAM | — | 89.7%
+| [CIFAR-100](https://trinkle23897.github.io/beating-neural-nets/#en-appendix-cifar100) | 验证集 Top-1 | 测试集 Top-1 |
+| :--- | ---: | ---: |
+| HL · [758 B](https://github.com/Trinkle23897/beating-neural-nets/blob/main/cifar100/no-imports/python/triples.py) | 12.30% | 11.90% |
+| HL · [1,696 B](https://github.com/Trinkle23897/beating-neural-nets/blob/main/cifar100/no-imports/wasm/predict.c) | 21.88% | 21.85% |
+| HL · [4,079 B](https://github.com/Trinkle23897/beating-neural-nets/blob/main/cifar100/no-imports/python/patches.py) | 31.36% | 31.99% |
+| HL · [16,380 B](https://github.com/Trinkle23897/beating-neural-nets/blob/main/cifar100/no-imports/python/cooccur.py) | 42.24% | 43.47% |
+| HL · [21,192 B](https://github.com/Trinkle23897/beating-neural-nets/blob/main/cifar100/no-imports/native/pairs.s) | 48.12% | 50.09% |
+| HL · [69,240 B](https://github.com/Trinkle23897/beating-neural-nets/blob/main/cifar100/no-imports/native/pairs.s) | 54.44% | 56.96% |
+| [ResNet-20](https://arxiv.org/pdf/1910.10699#page=6) | — | 69.06% |
+| HL · [1,624,148 B](https://github.com/Trinkle23897/beating-neural-nets/blob/main/cifar100/no-imports/native/rules.c) | 72.02% | 72.07% |
+| [ResNet-164](https://arxiv.org/pdf/1603.05027#page=10) · Pre-activation | — | 75.67% |
+| HL · [79,925,292 B](https://github.com/Trinkle23897/beating-neural-nets/blob/main/cifar100/no-imports/native/photos.c) | 79.32% | 79.66% |
+| [Wide ResNet-28-10](https://arxiv.org/pdf/1605.07146#page=10) · Dropout | — | 81.15% |
+| [Wide ResNet-28-10](https://arxiv.org/pdf/2010.01412#page=6) · AutoAugment + SAM | — | 87.2% |
+| [PyramidNet + ShakeDrop](https://arxiv.org/pdf/2010.01412#page=6) · AutoAugment + SAM | — | 89.7% |
 
 保存训练图片的版本在验证集上占 71,921,900 字节，在测试集上占 79,925,292 字节。
 
@@ -580,21 +580,21 @@ Inspired by [Dmitry](https://x.com/DmitryRybin1/status/2136751578006909082), I u
 
 **CIFAR-100 results**
 
-[CIFAR-100](https://trinkle23897.github.io/beating-neural-nets/#en-appendix-cifar100) | Val Top-1 | Test Top-1
-
-- HL · [758 B](https://github.com/Trinkle23897/beating-neural-nets/blob/main/cifar100/no-imports/python/triples.py) | 12.30% | 11.90%
-- HL · [1,696 B](https://github.com/Trinkle23897/beating-neural-nets/blob/main/cifar100/no-imports/wasm/predict.c) | 21.88% | 21.85%
-- HL · [4,079 B](https://github.com/Trinkle23897/beating-neural-nets/blob/main/cifar100/no-imports/python/patches.py) | 31.36% | 31.99%
-- HL · [16,380 B](https://github.com/Trinkle23897/beating-neural-nets/blob/main/cifar100/no-imports/python/cooccur.py) | 42.24% | 43.47%
-- HL · [21,192 B](https://github.com/Trinkle23897/beating-neural-nets/blob/main/cifar100/no-imports/native/pairs.s) | 48.12% | 50.09%
-- HL · [69,240 B](https://github.com/Trinkle23897/beating-neural-nets/blob/main/cifar100/no-imports/native/pairs.s) | 54.44% | 56.96%
-- [ResNet-20](https://arxiv.org/pdf/1910.10699#page=6) | — | 69.06%
-- HL · [1,624,148 B](https://github.com/Trinkle23897/beating-neural-nets/blob/main/cifar100/no-imports/native/rules.c) | 72.02% | 72.07%
-- [ResNet-164](https://arxiv.org/pdf/1603.05027#page=10) · Pre-activation | — | 75.67%
-- HL · [79,925,292 B](https://github.com/Trinkle23897/beating-neural-nets/blob/main/cifar100/no-imports/native/photos.c) | 79.32% | 79.66%
-- [Wide ResNet-28-10](https://arxiv.org/pdf/1605.07146#page=10) · Dropout | — | 81.15%
-- [Wide ResNet-28-10](https://arxiv.org/pdf/2010.01412#page=6) · AutoAugment + SAM | — | 87.2%
-- [PyramidNet + ShakeDrop](https://arxiv.org/pdf/2010.01412#page=6) · AutoAugment + SAM | — | 89.7%
+| [CIFAR-100](https://trinkle23897.github.io/beating-neural-nets/#en-appendix-cifar100) | Val Top-1 | Test Top-1 |
+| :--- | ---: | ---: |
+| HL · [758 B](https://github.com/Trinkle23897/beating-neural-nets/blob/main/cifar100/no-imports/python/triples.py) | 12.30% | 11.90% |
+| HL · [1,696 B](https://github.com/Trinkle23897/beating-neural-nets/blob/main/cifar100/no-imports/wasm/predict.c) | 21.88% | 21.85% |
+| HL · [4,079 B](https://github.com/Trinkle23897/beating-neural-nets/blob/main/cifar100/no-imports/python/patches.py) | 31.36% | 31.99% |
+| HL · [16,380 B](https://github.com/Trinkle23897/beating-neural-nets/blob/main/cifar100/no-imports/python/cooccur.py) | 42.24% | 43.47% |
+| HL · [21,192 B](https://github.com/Trinkle23897/beating-neural-nets/blob/main/cifar100/no-imports/native/pairs.s) | 48.12% | 50.09% |
+| HL · [69,240 B](https://github.com/Trinkle23897/beating-neural-nets/blob/main/cifar100/no-imports/native/pairs.s) | 54.44% | 56.96% |
+| [ResNet-20](https://arxiv.org/pdf/1910.10699#page=6) | — | 69.06% |
+| HL · [1,624,148 B](https://github.com/Trinkle23897/beating-neural-nets/blob/main/cifar100/no-imports/native/rules.c) | 72.02% | 72.07% |
+| [ResNet-164](https://arxiv.org/pdf/1603.05027#page=10) · Pre-activation | — | 75.67% |
+| HL · [79,925,292 B](https://github.com/Trinkle23897/beating-neural-nets/blob/main/cifar100/no-imports/native/photos.c) | 79.32% | 79.66% |
+| [Wide ResNet-28-10](https://arxiv.org/pdf/1605.07146#page=10) · Dropout | — | 81.15% |
+| [Wide ResNet-28-10](https://arxiv.org/pdf/2010.01412#page=6) · AutoAugment + SAM | — | 87.2% |
+| [PyramidNet + ShakeDrop](https://arxiv.org/pdf/2010.01412#page=6) · AutoAugment + SAM | — | 89.7% |
 
 The version that stores training images takes 71,921,900 bytes for validation and 79,925,292 bytes for the test.
 
@@ -720,29 +720,29 @@ Start with the data for [Atari](https://trinkle23897.github.io/beating-neural-ne
 
 如果要让 Astra 写一个新程序，请为每个字母分别开启一个独立会话。6.3 Astra 从零写出了最初的 ImageNet 分类器；Z 赢下了第一轮并成为第二轮的起点；U 赢下了第二轮，也就是文中取得 66.0% 的版本。
 
-实验 | Prompt | Skill | 其他输入
-
-- ImageNet 6.2 Astra · 59.3% | [从零开始](https://trinkle23897.github.io/beating-neural-nets/prompts/imagenet/6.2/prompt.txt) | 无 | [task.md](https://trinkle23897.github.io/beating-neural-nets/prompts/imagenet/6.2/task.md)
-- ImageNet 6.3 Astra · Seed | [从零开始](https://trinkle23897.github.io/beating-neural-nets/prompts/imagenet/6.3/seed.md) | [原版](https://trinkle23897.github.io/beating-neural-nets/prompts/imagenet/6.3/original/explore-policy/SKILL.md) | [完整 LBG](https://raw.githubusercontent.com/Trinkle23897/learning-beyond-gradients/01505855120ba5fe801fc0f701b42b7c4594ff81/learning-beyond-gradient.md)
-- 6.3 Astra · 第一轮 | [W, Z](https://trinkle23897.github.io/beating-neural-nets/prompts/imagenet/6.3/base.md) / [X, Y](https://trinkle23897.github.io/beating-neural-nets/prompts/imagenet/6.3/extended.md) | [原版](https://trinkle23897.github.io/beating-neural-nets/prompts/imagenet/6.3/original/explore-policy/SKILL.md) | [task.md](https://trinkle23897.github.io/beating-neural-nets/prompts/imagenet/6.3/round-1/task.md) · [LBG 节选](https://trinkle23897.github.io/beating-neural-nets/prompts/imagenet/6.3/lbg.md)
-- 6.3 Astra · 第二轮 | [S, T](https://trinkle23897.github.io/beating-neural-nets/prompts/imagenet/6.3/base.md) | [原版](https://trinkle23897.github.io/beating-neural-nets/prompts/imagenet/6.3/original/explore-policy/SKILL.md) | [task.md](https://trinkle23897.github.io/beating-neural-nets/prompts/imagenet/6.3/round-2/task.md) · [LBG 节选](https://trinkle23897.github.io/beating-neural-nets/prompts/imagenet/6.3/lbg.md)
-- 6.3 Astra · 第二轮 | [R, U](https://trinkle23897.github.io/beating-neural-nets/prompts/imagenet/6.3/revised.md) | [修订版](https://trinkle23897.github.io/beating-neural-nets/prompts/imagenet/6.3/revised/explore-policy/SKILL.md) | [task.md](https://trinkle23897.github.io/beating-neural-nets/prompts/imagenet/6.3/round-2/task.md) · [LBG 节选](https://trinkle23897.github.io/beating-neural-nets/prompts/imagenet/6.3/lbg.md)
-- 转笔 · 独立运行 | [初始 prompt](https://trinkle23897.github.io/beating-neural-nets/prompts/unitree/prompt.txt) · [后续指令](https://trinkle23897.github.io/beating-neural-nets/prompts/unitree/followup.txt) | 无任务专用 skill | [Task](https://trinkle23897.github.io/beating-neural-nets/prompts/unitree/TASK.md) · [模拟器](https://trinkle23897.github.io/beating-neural-nets/prompts/unitree/arena.py) · [环境搭建](https://trinkle23897.github.io/beating-neural-nets/#en-appendix-unitree)
-- 19×19 围棋 · 两个版本 | [从零开始](https://trinkle23897.github.io/beating-neural-nets/prompts/go/prompt.txt) | [skill.md](https://trinkle23897.github.io/beating-neural-nets/prompts/go/skill.md) | [API.md](https://trinkle23897.github.io/beating-neural-nets/prompts/go/API.md)
+| 实验 | Prompt | Skill | 其他输入 |
+| :--- | :--- | :--- | :--- |
+| ImageNet 6.2 Astra · 59.3% | [从零开始](https://trinkle23897.github.io/beating-neural-nets/prompts/imagenet/6.2/prompt.txt) | 无 | [task.md](https://trinkle23897.github.io/beating-neural-nets/prompts/imagenet/6.2/task.md) |
+| ImageNet 6.3 Astra · Seed | [从零开始](https://trinkle23897.github.io/beating-neural-nets/prompts/imagenet/6.3/seed.md) | [原版](https://trinkle23897.github.io/beating-neural-nets/prompts/imagenet/6.3/original/explore-policy/SKILL.md) | [完整 LBG](https://raw.githubusercontent.com/Trinkle23897/learning-beyond-gradients/01505855120ba5fe801fc0f701b42b7c4594ff81/learning-beyond-gradient.md) |
+| 6.3 Astra · 第一轮 | [W, Z](https://trinkle23897.github.io/beating-neural-nets/prompts/imagenet/6.3/base.md) / [X, Y](https://trinkle23897.github.io/beating-neural-nets/prompts/imagenet/6.3/extended.md) | [原版](https://trinkle23897.github.io/beating-neural-nets/prompts/imagenet/6.3/original/explore-policy/SKILL.md) | [task.md](https://trinkle23897.github.io/beating-neural-nets/prompts/imagenet/6.3/round-1/task.md) · [LBG 节选](https://trinkle23897.github.io/beating-neural-nets/prompts/imagenet/6.3/lbg.md) |
+| 6.3 Astra · 第二轮 | [S, T](https://trinkle23897.github.io/beating-neural-nets/prompts/imagenet/6.3/base.md) | [原版](https://trinkle23897.github.io/beating-neural-nets/prompts/imagenet/6.3/original/explore-policy/SKILL.md) | [task.md](https://trinkle23897.github.io/beating-neural-nets/prompts/imagenet/6.3/round-2/task.md) · [LBG 节选](https://trinkle23897.github.io/beating-neural-nets/prompts/imagenet/6.3/lbg.md) |
+| 6.3 Astra · 第二轮 | [R, U](https://trinkle23897.github.io/beating-neural-nets/prompts/imagenet/6.3/revised.md) | [修订版](https://trinkle23897.github.io/beating-neural-nets/prompts/imagenet/6.3/revised/explore-policy/SKILL.md) | [task.md](https://trinkle23897.github.io/beating-neural-nets/prompts/imagenet/6.3/round-2/task.md) · [LBG 节选](https://trinkle23897.github.io/beating-neural-nets/prompts/imagenet/6.3/lbg.md) |
+| 转笔 · 独立运行 | [初始 prompt](https://trinkle23897.github.io/beating-neural-nets/prompts/unitree/prompt.txt) · [后续指令](https://trinkle23897.github.io/beating-neural-nets/prompts/unitree/followup.txt) | 无任务专用 skill | [Task](https://trinkle23897.github.io/beating-neural-nets/prompts/unitree/TASK.md) · [模拟器](https://trinkle23897.github.io/beating-neural-nets/prompts/unitree/arena.py) · [环境搭建](https://trinkle23897.github.io/beating-neural-nets/#en-appendix-unitree) |
+| 19×19 围棋 · 两个版本 | [从零开始](https://trinkle23897.github.io/beating-neural-nets/prompts/go/prompt.txt) | [skill.md](https://trinkle23897.github.io/beating-neural-nets/prompts/go/skill.md) | [API.md](https://trinkle23897.github.io/beating-neural-nets/prompts/go/API.md) |
 
 围棋 prompt、全部 skill 以及 LBG 阅读材料都是原始中文输入。较长的 ImageNet prompt 和任务文件保留了搜索指令、约束条件与交付要求，移除了机器和调度细节。围棋 API 描述了公开的运行器。环境配置见 [ImageNet](https://trinkle23897.github.io/beating-neural-nets/#en-appendix-imagenet) 和[围棋](https://trinkle23897.github.io/beating-neural-nets/#en-appendix-go)。重新搜索可能会得到不同的程序；如需核对已公布的分数，请[检查记录的结果](https://trinkle23897.github.io/beating-neural-nets/#en-appendix-verify)。
 
 To have Astra write a new program, start a separate session for each letter. 6.3 Astra wrote the initial ImageNet classifier from scratch. Z won the first round and became the starting point for the second. U won the second round and scored 66.0% in the article.
 
-Experiment | Prompt | Skill | Other inputs
-
-- ImageNet 6.2 Astra · 59.3% | [From scratch](https://trinkle23897.github.io/beating-neural-nets/prompts/imagenet/6.2/prompt.txt) | None | [task.md](https://trinkle23897.github.io/beating-neural-nets/prompts/imagenet/6.2/task.md)
-- ImageNet 6.3 Astra · Seed | [From scratch](https://trinkle23897.github.io/beating-neural-nets/prompts/imagenet/6.3/seed.md) | [Original](https://trinkle23897.github.io/beating-neural-nets/prompts/imagenet/6.3/original/explore-policy/SKILL.md) | [Full LBG](https://raw.githubusercontent.com/Trinkle23897/learning-beyond-gradients/01505855120ba5fe801fc0f701b42b7c4594ff81/learning-beyond-gradient.md)
-- 6.3 Astra · Round 1 | [W, Z](https://trinkle23897.github.io/beating-neural-nets/prompts/imagenet/6.3/base.md) / [X, Y](https://trinkle23897.github.io/beating-neural-nets/prompts/imagenet/6.3/extended.md) | [Original](https://trinkle23897.github.io/beating-neural-nets/prompts/imagenet/6.3/original/explore-policy/SKILL.md) | [task.md](https://trinkle23897.github.io/beating-neural-nets/prompts/imagenet/6.3/round-1/task.md) · [LBG excerpt](https://trinkle23897.github.io/beating-neural-nets/prompts/imagenet/6.3/lbg.md)
-- 6.3 Astra · Round 2 | [S, T](https://trinkle23897.github.io/beating-neural-nets/prompts/imagenet/6.3/base.md) | [Original](https://trinkle23897.github.io/beating-neural-nets/prompts/imagenet/6.3/original/explore-policy/SKILL.md) | [task.md](https://trinkle23897.github.io/beating-neural-nets/prompts/imagenet/6.3/round-2/task.md) · [LBG excerpt](https://trinkle23897.github.io/beating-neural-nets/prompts/imagenet/6.3/lbg.md)
-- 6.3 Astra · Round 2 | [R, U](https://trinkle23897.github.io/beating-neural-nets/prompts/imagenet/6.3/revised.md) | [Revised](https://trinkle23897.github.io/beating-neural-nets/prompts/imagenet/6.3/revised/explore-policy/SKILL.md) | [task.md](https://trinkle23897.github.io/beating-neural-nets/prompts/imagenet/6.3/round-2/task.md) · [LBG excerpt](https://trinkle23897.github.io/beating-neural-nets/prompts/imagenet/6.3/lbg.md)
-- Pen spinning · Independent run | [Initial prompt](https://trinkle23897.github.io/beating-neural-nets/prompts/unitree/prompt.txt) · [Follow-up](https://trinkle23897.github.io/beating-neural-nets/prompts/unitree/followup.txt) | No task-specific skill | [Task](https://trinkle23897.github.io/beating-neural-nets/prompts/unitree/TASK.md) · [Simulator](https://trinkle23897.github.io/beating-neural-nets/prompts/unitree/arena.py) · [Setup](https://trinkle23897.github.io/beating-neural-nets/#en-appendix-unitree)
-- 19×19 Go · Both versions | [From scratch](https://trinkle23897.github.io/beating-neural-nets/prompts/go/prompt.txt) | [skill.md](https://trinkle23897.github.io/beating-neural-nets/prompts/go/skill.md) | [API.md](https://trinkle23897.github.io/beating-neural-nets/prompts/go/API.md)
+| Experiment | Prompt | Skill | Other inputs |
+| :--- | :--- | :--- | :--- |
+| ImageNet 6.2 Astra · 59.3% | [From scratch](https://trinkle23897.github.io/beating-neural-nets/prompts/imagenet/6.2/prompt.txt) | None | [task.md](https://trinkle23897.github.io/beating-neural-nets/prompts/imagenet/6.2/task.md) |
+| ImageNet 6.3 Astra · Seed | [From scratch](https://trinkle23897.github.io/beating-neural-nets/prompts/imagenet/6.3/seed.md) | [Original](https://trinkle23897.github.io/beating-neural-nets/prompts/imagenet/6.3/original/explore-policy/SKILL.md) | [Full LBG](https://raw.githubusercontent.com/Trinkle23897/learning-beyond-gradients/01505855120ba5fe801fc0f701b42b7c4594ff81/learning-beyond-gradient.md) |
+| 6.3 Astra · Round 1 | [W, Z](https://trinkle23897.github.io/beating-neural-nets/prompts/imagenet/6.3/base.md) / [X, Y](https://trinkle23897.github.io/beating-neural-nets/prompts/imagenet/6.3/extended.md) | [Original](https://trinkle23897.github.io/beating-neural-nets/prompts/imagenet/6.3/original/explore-policy/SKILL.md) | [task.md](https://trinkle23897.github.io/beating-neural-nets/prompts/imagenet/6.3/round-1/task.md) · [LBG excerpt](https://trinkle23897.github.io/beating-neural-nets/prompts/imagenet/6.3/lbg.md) |
+| 6.3 Astra · Round 2 | [S, T](https://trinkle23897.github.io/beating-neural-nets/prompts/imagenet/6.3/base.md) | [Original](https://trinkle23897.github.io/beating-neural-nets/prompts/imagenet/6.3/original/explore-policy/SKILL.md) | [task.md](https://trinkle23897.github.io/beating-neural-nets/prompts/imagenet/6.3/round-2/task.md) · [LBG excerpt](https://trinkle23897.github.io/beating-neural-nets/prompts/imagenet/6.3/lbg.md) |
+| 6.3 Astra · Round 2 | [R, U](https://trinkle23897.github.io/beating-neural-nets/prompts/imagenet/6.3/revised.md) | [Revised](https://trinkle23897.github.io/beating-neural-nets/prompts/imagenet/6.3/revised/explore-policy/SKILL.md) | [task.md](https://trinkle23897.github.io/beating-neural-nets/prompts/imagenet/6.3/round-2/task.md) · [LBG excerpt](https://trinkle23897.github.io/beating-neural-nets/prompts/imagenet/6.3/lbg.md) |
+| Pen spinning · Independent run | [Initial prompt](https://trinkle23897.github.io/beating-neural-nets/prompts/unitree/prompt.txt) · [Follow-up](https://trinkle23897.github.io/beating-neural-nets/prompts/unitree/followup.txt) | No task-specific skill | [Task](https://trinkle23897.github.io/beating-neural-nets/prompts/unitree/TASK.md) · [Simulator](https://trinkle23897.github.io/beating-neural-nets/prompts/unitree/arena.py) · [Setup](https://trinkle23897.github.io/beating-neural-nets/#en-appendix-unitree) |
+| 19×19 Go · Both versions | [From scratch](https://trinkle23897.github.io/beating-neural-nets/prompts/go/prompt.txt) | [skill.md](https://trinkle23897.github.io/beating-neural-nets/prompts/go/skill.md) | [API.md](https://trinkle23897.github.io/beating-neural-nets/prompts/go/API.md) |
 
 The Go prompt, all skills and the LBG readings are the original Chinese inputs. The longer ImageNet prompts and task files retain the search instructions, constraints and deliverables with machine and scheduling details removed. The Go API describes the public runner. See [ImageNet](https://trinkle23897.github.io/beating-neural-nets/#en-appendix-imagenet) and [Go](https://trinkle23897.github.io/beating-neural-nets/#en-appendix-go) for the setup. A new search can produce a different program. To verify the published scores, [check the recorded results](https://trinkle23897.github.io/beating-neural-nets/#en-appendix-verify).
 
@@ -858,19 +858,19 @@ export NPY_DISABLE_CPU_FEATURES=AVX512F
 python3 env/mujoco_eval.py all11
 ```
 
-策略 | 命令
-
-- [Ant-v5](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L520) | `python3 env/mujoco_eval.py Ant-v5`
-- [HalfCheetah-v5](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L683) | `python3 env/mujoco_eval.py HalfCheetah-v5`
-- [Hopper-v5](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L465) | `python3 env/mujoco_eval.py Hopper-v5`
-- [Humanoid-v5](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L39) | `python3 env/mujoco_eval.py Humanoid-v5`
-- [HumanoidStandup-v5](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L332) | `python3 env/mujoco_eval.py HumanoidStandup-v5`
-- [InvertedDoublePendulum-v5](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L143) | `python3 env/mujoco_eval.py InvertedDoublePendulum-v5`
-- [InvertedPendulum-v5](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L131) | `python3 env/mujoco_eval.py InvertedPendulum-v5`
-- [Pusher-v5](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L224) | `python3 env/mujoco_eval.py Pusher-v5`
-- [Reacher-v5](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L158) | `python3 env/mujoco_eval.py Reacher-v5`
-- [Swimmer-v5](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L193) | `python3 env/mujoco_eval.py Swimmer-v5`
-- [Walker2d-v5](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L807) | `python3 env/mujoco_eval.py Walker2d-v5`
+| 策略 | 命令 |
+| :--- | :--- |
+| [Ant-v5](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L520) | `python3 env/mujoco_eval.py Ant-v5` |
+| [HalfCheetah-v5](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L683) | `python3 env/mujoco_eval.py HalfCheetah-v5` |
+| [Hopper-v5](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L465) | `python3 env/mujoco_eval.py Hopper-v5` |
+| [Humanoid-v5](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L39) | `python3 env/mujoco_eval.py Humanoid-v5` |
+| [HumanoidStandup-v5](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L332) | `python3 env/mujoco_eval.py HumanoidStandup-v5` |
+| [InvertedDoublePendulum-v5](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L143) | `python3 env/mujoco_eval.py InvertedDoublePendulum-v5` |
+| [InvertedPendulum-v5](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L131) | `python3 env/mujoco_eval.py InvertedPendulum-v5` |
+| [Pusher-v5](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L224) | `python3 env/mujoco_eval.py Pusher-v5` |
+| [Reacher-v5](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L158) | `python3 env/mujoco_eval.py Reacher-v5` |
+| [Swimmer-v5](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L193) | `python3 env/mujoco_eval.py Swimmer-v5` |
+| [Walker2d-v5](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L807) | `python3 env/mujoco_eval.py Walker2d-v5` |
 
 在同一台机器上，Ant 默认平均分为 6,546.49，在 NumPy 中禁用 AVX-512 后为 6,572.79。加上该设置后，全部 [2,816 个回合](https://trinkle23897.github.io/beating-neural-nets/results/mujoco-episodes.csv)的回报、步数和结果都与原始记录完全一致。
 
@@ -900,19 +900,19 @@ export NPY_DISABLE_CPU_FEATURES=AVX512F
 python3 env/mujoco_eval.py all11
 ```
 
-Policy | Command
-
-- [Ant-v5](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L520) | `python3 env/mujoco_eval.py Ant-v5`
-- [HalfCheetah-v5](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L683) | `python3 env/mujoco_eval.py HalfCheetah-v5`
-- [Hopper-v5](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L465) | `python3 env/mujoco_eval.py Hopper-v5`
-- [Humanoid-v5](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L39) | `python3 env/mujoco_eval.py Humanoid-v5`
-- [HumanoidStandup-v5](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L332) | `python3 env/mujoco_eval.py HumanoidStandup-v5`
-- [InvertedDoublePendulum-v5](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L143) | `python3 env/mujoco_eval.py InvertedDoublePendulum-v5`
-- [InvertedPendulum-v5](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L131) | `python3 env/mujoco_eval.py InvertedPendulum-v5`
-- [Pusher-v5](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L224) | `python3 env/mujoco_eval.py Pusher-v5`
-- [Reacher-v5](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L158) | `python3 env/mujoco_eval.py Reacher-v5`
-- [Swimmer-v5](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L193) | `python3 env/mujoco_eval.py Swimmer-v5`
-- [Walker2d-v5](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L807) | `python3 env/mujoco_eval.py Walker2d-v5`
+| Policy | Command |
+| :--- | :--- |
+| [Ant-v5](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L520) | `python3 env/mujoco_eval.py Ant-v5` |
+| [HalfCheetah-v5](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L683) | `python3 env/mujoco_eval.py HalfCheetah-v5` |
+| [Hopper-v5](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L465) | `python3 env/mujoco_eval.py Hopper-v5` |
+| [Humanoid-v5](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L39) | `python3 env/mujoco_eval.py Humanoid-v5` |
+| [HumanoidStandup-v5](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L332) | `python3 env/mujoco_eval.py HumanoidStandup-v5` |
+| [InvertedDoublePendulum-v5](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L143) | `python3 env/mujoco_eval.py InvertedDoublePendulum-v5` |
+| [InvertedPendulum-v5](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L131) | `python3 env/mujoco_eval.py InvertedPendulum-v5` |
+| [Pusher-v5](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L224) | `python3 env/mujoco_eval.py Pusher-v5` |
+| [Reacher-v5](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L158) | `python3 env/mujoco_eval.py Reacher-v5` |
+| [Swimmer-v5](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L193) | `python3 env/mujoco_eval.py Swimmer-v5` |
+| [Walker2d-v5](https://github.com/sail-sg/envpool/blob/v1.4.0/envpool/mujoco/gym/heuristic.py#L807) | `python3 env/mujoco_eval.py Walker2d-v5` |
 
 On the same machine, Ant averaged 6,546.49 by default and 6,572.79 with AVX-512 disabled in NumPy. With that setting, the return, step count and outcome matched the original records for all [2,816 episodes](https://trinkle23897.github.io/beating-neural-nets/results/mujoco-episodes.csv).
 
@@ -1190,10 +1190,10 @@ go/6.3/selected/player --policy go/6.3/selected/policy.bin --selfplay 1 --seed 1
 
 ## 33. 与外部引擎对弈
 
-对局记录 | 初始版 | 选定版
-
-- 6.2 Astra | [1,536 盘](https://trinkle23897.github.io/beating-neural-nets/go/6.2/cold.csv.gz) | [1,536 盘](https://trinkle23897.github.io/beating-neural-nets/go/6.2/endpoint.csv.gz)
-- 6.3 Astra | [1,536 盘](https://trinkle23897.github.io/beating-neural-nets/go/6.3/cold.csv.gz) | [1,536 盘](https://trinkle23897.github.io/beating-neural-nets/go/6.3/endpoint.csv.gz)
+| 对局记录 | 初始版 | 选定版 |
+| :--- | ---: | ---: |
+| 6.2 Astra | [1,536 盘](https://trinkle23897.github.io/beating-neural-nets/go/6.2/cold.csv.gz) | [1,536 盘](https://trinkle23897.github.io/beating-neural-nets/go/6.2/endpoint.csv.gz) |
+| 6.3 Astra | [1,536 盘](https://trinkle23897.github.io/beating-neural-nets/go/6.3/cold.csv.gz) | [1,536 盘](https://trinkle23897.github.io/beating-neural-nets/go/6.3/endpoint.csv.gz) |
 
 每轮开发评估对每个对手各下 32 盘，coding agent 只收到三个胜率。胜率图中的细线代表单轮结果，粗线代表最多最近十轮的平均值，初始棋手单独绘制，菱形表示 512 盘新对局。[6.3 Astra 直接下棋](https://trinkle23897.github.io/beating-neural-nets/results/go-direct.csv)对 Pachi 赢了 6/32，对 GNU Go 赢了 6/32，对 KataGo 赢了 0/32；直接下棋只有汇总计数。
 
@@ -1208,10 +1208,10 @@ python3 go/match.py 6.3 selected pachi --pairs 256 > matches.jsonl
 
 棋盘为 19×19，贴目 7.5，数子计分，全盘同形禁着，禁止自杀。连续两次停一手结束对局，步数上限为 1,536 手。对阵 Pachi 500、GNU Go 10 级或 1 visit 的 KataGo 时，己方棋手每步最多 3,072 visits。每组对阵使用 256 个种子，每种颜色各下一盘。未完成的对局和胜负判定不一致的对局都留在分母里并计为零胜。引擎编译与浮点差异可能会改变新对局的结果。
 
-Game records | Initial | Selected
-
-- 6.2 Astra | [1,536 games](https://trinkle23897.github.io/beating-neural-nets/go/6.2/cold.csv.gz) | [1,536 games](https://trinkle23897.github.io/beating-neural-nets/go/6.2/endpoint.csv.gz)
-- 6.3 Astra | [1,536 games](https://trinkle23897.github.io/beating-neural-nets/go/6.3/cold.csv.gz) | [1,536 games](https://trinkle23897.github.io/beating-neural-nets/go/6.3/endpoint.csv.gz)
+| Game records | Initial | Selected |
+| :--- | ---: | ---: |
+| 6.2 Astra | [1,536 games](https://trinkle23897.github.io/beating-neural-nets/go/6.2/cold.csv.gz) | [1,536 games](https://trinkle23897.github.io/beating-neural-nets/go/6.2/endpoint.csv.gz) |
+| 6.3 Astra | [1,536 games](https://trinkle23897.github.io/beating-neural-nets/go/6.3/cold.csv.gz) | [1,536 games](https://trinkle23897.github.io/beating-neural-nets/go/6.3/endpoint.csv.gz) |
 
 Each development round used 32 games against each opponent. The coding agent received only the three win rates. On the win-rate chart, faint lines show individual rounds. The heavier lines average up to ten recent rounds, with the initial player plotted separately. Diamonds show 512 new games. [6.3 Astra playing directly](https://trinkle23897.github.io/beating-neural-nets/results/go-direct.csv) won 6/32 against Pachi, 6/32 against GNU Go and 0/32 against KataGo. Only aggregate counts are available for direct play.
 
@@ -1244,10 +1244,10 @@ diff -u results/go-elo.csv runs/go-elo.csv
 
 选定版本后，每个程序又分别与两个 Leela Zero 网络各下了 64 盘。最后一列仅根据这 128 盘计算。
 
-选定棋手 | Leela Zero #43 | Leela Zero #57 | 综合 Elo
-
-- 6.3 Astra | 21/64 | 10/64 | 1,364
-- 6.2 Astra | 2/64 | 3/64 | 972
+| 选定棋手 | Leela Zero #43 | Leela Zero #57 | 综合 Elo |
+| :--- | ---: | ---: | ---: |
+| 6.3 Astra | 21/64 | 10/64 | 1,364 |
+| 6.2 Astra | 2/64 | 3/64 | 972 |
 
 从 [Leela Zero 0.17](https://github.com/leela-zero/leela-zero/releases/tag/v0.17) 安装 `leelaz`，并将权重保存为 [L43.gz](https://zero.sjeng.org/networks/7fcf3c160712c9b83837688171d623a269b0485702a04d821afb5ed31ac09a98.gz) 和 [L57.gz](https://zero.sjeng.org/networks/c83e1b6e0ffbf8e684f2d8f6261853f14c553b29ee0e70ff6c34e87d28009c43.gz)。Leela Zero 使用每步 100 playouts、单 CPU 线程和默认认输设置。程序使用相同种子并交换黑白。把 `6.3` 换成 `6.2` 即可测试另一个程序。
 
@@ -1272,10 +1272,10 @@ diff -u results/go-elo.csv runs/go-elo.csv
 
 After selection, each program played 64 games against each Leela Zero network. The last column uses only those 128 games.
 
-Selected player | Leela Zero #43 | Leela Zero #57 | Combined Elo
-
-- 6.3 Astra | 21/64 | 10/64 | 1,364
-- 6.2 Astra | 2/64 | 3/64 | 972
+| Selected player | Leela Zero #43 | Leela Zero #57 | Combined Elo |
+| :--- | ---: | ---: | ---: |
+| 6.3 Astra | 21/64 | 10/64 | 1,364 |
+| 6.2 Astra | 2/64 | 3/64 | 972 |
 
 Install `leelaz` from [Leela Zero 0.17](https://github.com/leela-zero/leela-zero/releases/tag/v0.17) and save the weights as [L43.gz](https://zero.sjeng.org/networks/7fcf3c160712c9b83837688171d623a269b0485702a04d821afb5ed31ac09a98.gz) and [L57.gz](https://zero.sjeng.org/networks/c83e1b6e0ffbf8e684f2d8f6261853f14c553b29ee0e70ff6c34e87d28009c43.gz). Use 100 playouts per move, one CPU thread and default resignation for Leela Zero. The programs share the same seeds and switch colors. Substitute `6.2` for `6.3` to test the other program.
 
