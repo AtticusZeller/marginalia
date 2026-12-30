@@ -470,18 +470,17 @@
       if (!catalogGrid) return;
       const cards = Array.from(catalogGrid.querySelectorAll('.talk-card'));
       if (cards.length <= 1) return;
-      const mode = activeSort;
       const items = cards.map(cardSortMeta);
 
       items.sort(function (a, b) {
-        if (mode === 'added') {
+        if (activeSort === 'added') {
           return (
             cmpStrDesc(a.addedAt, b.addedAt) ||
             cmpStrDesc(a.publishedAt, b.publishedAt) ||
             cmpSlugAsc(a.slug, b.slug)
           );
         }
-        if (mode === 'recent_read') {
+        if (activeSort === 'recent_read') {
           if (a.hasReadHistory !== b.hasReadHistory) {
             return a.hasReadHistory ? -1 : 1;
           }
@@ -490,7 +489,7 @@
           }
           return cmpPublished(a, b);
         }
-        if (mode === 'unread_first') {
+        if (activeSort === 'unread_first') {
           const rank = function (st) {
             if (st === 'reading') return 0;
             if (st === 'unread') return 1;
@@ -883,18 +882,17 @@
     const articleEl = document.querySelector('.editorial-article');
     let cachedBarHeight = readerBarEl ? readerBarEl.offsetHeight || 56 : 56;
 
-    function getTrackableSections() {
-      if (isBookChapter) {
-        const blocks = Array.from(
-          document.querySelectorAll('.book-prose .book-block[id], .book-prose .book-subheading[id]')
-        );
-        if (blocks.length) return blocks;
-        return Array.from(document.querySelectorAll('.book-prose .book-section[id]'));
+    let trackableSections;
+    if (isBookChapter) {
+      trackableSections = Array.from(
+        document.querySelectorAll('.book-prose .book-block[id], .book-prose .book-subheading[id]')
+      );
+      if (!trackableSections.length) {
+        trackableSections = Array.from(document.querySelectorAll('.book-prose .book-section[id]'));
       }
-      return Array.from(document.querySelectorAll('.editorial-article section.entry[id]'));
+    } else {
+      trackableSections = Array.from(document.querySelectorAll('.editorial-article section.entry[id]'));
     }
-
-    const trackableSections = getTrackableSections();
 
     function detectVisibleSectionId() {
       if (!trackableSections.length) return '';
@@ -1221,30 +1219,10 @@
       if (currentStatus !== 'reading') return;
       if (isBookChapter && entry.status === 'read') return;
 
-      let savedSectionId = '';
-      let savedScrollPct = 0;
-      if (isBookChapter) {
-        if (entry.last_chapter_slug === chapterSlug) {
-          savedSectionId =
-            typeof entry.last_section_id === 'string' ? entry.last_section_id.trim() : '';
-          savedScrollPct =
-            typeof entry.scroll_pct === 'number' && Number.isFinite(entry.scroll_pct)
-              ? entry.scroll_pct
-              : currentProgress / 100;
-        } else {
-          savedScrollPct = currentProgress / 100;
-        }
-      } else {
-        savedSectionId =
-          typeof entry.last_section_id === 'string' ? entry.last_section_id.trim() : '';
-        savedScrollPct =
-          typeof entry.scroll_pct === 'number' && Number.isFinite(entry.scroll_pct)
-            ? entry.scroll_pct
-            : currentProgress / 100;
-      }
+      const savedSectionId = currentSectionId;
+      const savedScrollPct = currentScrollPct;
 
-      const sections = getTrackableSections();
-      const firstSectionId = sections.length ? sections[0].id : '';
+      const firstSectionId = trackableSections.length ? trackableSections[0].id : '';
       const targetEl = savedSectionId ? document.getElementById(savedSectionId) : null;
       const hasSectionBeyondFirst = Boolean(
         targetEl && savedSectionId && savedSectionId !== firstSectionId
@@ -1261,14 +1239,13 @@
             Math.round(targetEl.getBoundingClientRect().top + window.scrollY - barHeight - 20)
           );
         } else {
-          const article = document.querySelector('.editorial-article');
-          if (!article) return;
-          const rect = article.getBoundingClientRect();
+          if (!articleEl) return;
+          const rect = articleEl.getBoundingClientRect();
           const articleTop = rect.top + window.scrollY;
           const startY = Math.max(0, articleTop - 80);
           const endY = Math.max(
             startY + 1,
-            articleTop + article.offsetHeight - window.innerHeight
+            articleTop + articleEl.offsetHeight - window.innerHeight
           );
           targetY = Math.max(
             0,
@@ -1306,6 +1283,7 @@
               ? entry.scroll_pct
               : currentProgress / 100;
         } else {
+          currentSectionId = '';
           currentScrollPct = currentProgress / 100;
         }
       } else {

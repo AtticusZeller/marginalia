@@ -6,6 +6,7 @@ Public URL pattern: `https://marginalia-b37.pages.dev/talks/<slug>.md`
 
 ## AI & Agents
 - [2026 年全球经济：油价、利率与 AI 投资如何拉开各国差距 (一口气了解2026全球经济)](talks/xiaolin-global-economy-2026.md): 2026 年全球经济被霍尔木兹海峡封锁引发的能源飙升与 AI 资本狂潮硬生生劈成两半：占住「芯片」或「原油」任一红利尚能稳住账面增长，但高通胀迫使主要央行集体加息、长端利率飙升，正把依靠举债托底或两头不靠的经济体推向更剧烈的债务与结构分化。
+- [用代码击败神经网络 (Beating Neural Nets with Code)](talks/trinkle-beating-neural-nets.md): 神经网络或许只是人类智力稀缺时的权宜之计：作者用前沿编程智能体（6.3 Astra）通过启发式学习（HL）直接迭代程序代码，在不依赖神经网络与梯度下降的条件下在 ImageNet、CIFAR-100、Atari/MuJoCo、19×19 围棋与灵巧手转笔中交出可复现的强基线，并由此提出用第一代神经 AGI 合成可验证、快迭代的「Heuristic AGI」。
 - [经得起「苦涩的教训」检验的基元：如何构建值得信赖的智能体 (Bitter Lesson-proof primitives for building trustworthy agents)](talks/douwem-trustworthy-agent-primitives.md): 随着「苦涩的教训」逐步吞噬繁复的上下文管理与人工审批流，2027 年智能体框架与 SDK 真正不可替代的核心职责，是把消息来源、权威分级与只追加时序编码为难用错的类型原语，从而守住智能体的「世界模型」与规模化执行的信任底线。
 - [大实验室要吞掉机器人领域了吗？｜Sergey Levine (Are the big labs about to eat robotics? – Sergey Levine)](talks/levine-robotics.md): 前沿大模型与高保真仿真并不会自动「吞并」机器人：现实物理世界既缺乏代码的干净抽象，又无法靠纯旁观或代理目标绕开真实结果优化，真正决定机器人能否跨越「锯齿状能力前沿」的，是连接语言常识与底层运动控制、并靠已部署设备持续自我改进的数据飞轮。
 - [2027 年 AI 十倍加速：指数能力、智能体集群与时间错位 (AI 10X Acceleration in 2027)](talks/ai-10x-acceleration-in-2027.md): AI 底层能力按指数复利，而认知传播与组织部署仍呈线性爬行——这种速率错配正把世界切分为 99% / 1% / 0.0001% 三条平行时间线，并将在 2027 年借由默认智能体集群、弱 RSI 与网安攻防迎来集中爆发。

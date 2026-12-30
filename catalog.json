@@ -29,6 +29,34 @@
     "cover": "assets/xiaolin-global-economy-2026/slide-01.webp"
   },
   {
+    "slug": "trinkle-beating-neural-nets",
+    "title": "Beating Neural Nets with Code",
+    "title_zh": "用代码击败神经网络",
+    "speaker": "Jiayi Weng",
+    "kicker": "Heuristic Learning",
+    "duration": "约 36 分钟阅读",
+    "source_type": "article",
+    "source_name": "n+e's blog",
+    "source_url": "https://trinkle23897.github.io/beating-neural-nets/",
+    "visibility": "public",
+    "published_at": "2026-12-24",
+    "added_at": "2026-12-30",
+    "tags": [
+      "machine-learning",
+      "ai-agents",
+      "reinforcement-learning",
+      "robotics"
+    ],
+    "topics": [
+      "ai-agents"
+    ],
+    "visual_kind": "节",
+    "slides": 36,
+    "has_ai_guide": true,
+    "page": "talks/trinkle-beating-neural-nets.html",
+    "cover": "assets/trinkle-beating-neural-nets/cover.webp"
+  },
+  {
     "slug": "douwem-trustworthy-agent-primitives",
     "title": "Bitter Lesson-proof primitives for building trustworthy agents",
     "title_zh": "经得起「苦涩的教训」检验的基元：如何构建值得信赖的智能体",
