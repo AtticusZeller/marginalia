@@ -1,4 +1,4 @@
-const CACHE_NAME = 'marginalia-v15';
+const CACHE_NAME = 'marginalia-v16';
 const IMMUTABLE_ASSET_RE = /\.(?:webp|svg|png|jpe?g|ico|woff2)$/i;
 const PREFETCH_TTL_MS = 15000;
 const recentPrefetches = new Map();

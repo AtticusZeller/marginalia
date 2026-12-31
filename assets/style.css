@@ -24,6 +24,18 @@
   --shadow-card-hover: 0 10px 26px rgba(43, 39, 35, 0.075), 0 2px 6px rgba(43, 39, 35, 0.035);
   --shadow-shot-hover: 0 8px 24px rgba(43, 39, 35, 0.09);
   --shadow-popover: 0 12px 32px rgba(43, 39, 35, 0.12), 0 2px 6px rgba(43, 39, 35, 0.04);
+  --syn-comment: #6c6358;
+  --syn-keyword: #8c3228;
+  --syn-string: #355e3b;
+  --syn-number: #8a4f16;
+  --syn-builtin: #285c66;
+  --syn-func: #424d78;
+  --syn-operator: #685e53;
+  --syn-var: #7a4328;
+  --syn-del: #963228;
+  --syn-del-bg: rgba(150, 50, 40, 0.09);
+  --syn-ins: #2f5e39;
+  --syn-ins-bg: rgba(47, 94, 57, 0.09);
 }
 
 html[data-theme="dark"] {
@@ -43,6 +55,18 @@ html[data-theme="dark"] {
   --shadow-card-hover: 0 12px 30px rgba(0, 0, 0, 0.36), 0 2px 8px rgba(0, 0, 0, 0.22);
   --shadow-shot-hover: 0 10px 28px rgba(0, 0, 0, 0.42);
   --shadow-popover: 0 16px 40px rgba(0, 0, 0, 0.52), 0 2px 8px rgba(0, 0, 0, 0.28);
+  --syn-comment: #9b9286;
+  --syn-keyword: #e09080;
+  --syn-string: #96bc8a;
+  --syn-number: #dfb276;
+  --syn-builtin: #84bac2;
+  --syn-func: #adb7dc;
+  --syn-operator: #a89f93;
+  --syn-var: #d8a684;
+  --syn-del: #e5877b;
+  --syn-del-bg: rgba(229, 135, 123, 0.14);
+  --syn-ins: #94be8b;
+  --syn-ins-bg: rgba(148, 190, 139, 0.14);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -1658,6 +1682,116 @@ html[data-theme="dark"] .code-block {
   white-space: pre;
   overflow-wrap: normal;
   word-break: normal;
+}
+
+.code-block .tok-c,
+.code-block .tok-c1,
+.code-block .tok-ch,
+.code-block .tok-cm,
+.code-block .tok-cs,
+.code-block .tok-sd {
+  color: var(--syn-comment);
+  font-style: italic;
+}
+
+.code-block .tok-k,
+.code-block .tok-kc,
+.code-block .tok-kd,
+.code-block .tok-kn,
+.code-block .tok-kp,
+.code-block .tok-kr,
+.code-block .tok-ow,
+.code-block .tok-nt,
+.code-block .tok-cp {
+  color: var(--syn-keyword);
+  font-weight: 500;
+}
+
+.code-block .tok-s,
+.code-block .tok-s1,
+.code-block .tok-s2,
+.code-block .tok-sa,
+.code-block .tok-sb,
+.code-block .tok-sc,
+.code-block .tok-sh,
+.code-block .tok-sr,
+.code-block .tok-ss,
+.code-block .tok-sx,
+.code-block .tok-dl,
+.code-block .tok-cpf {
+  color: var(--syn-string);
+}
+
+.code-block .tok-m,
+.code-block .tok-mb,
+.code-block .tok-mf,
+.code-block .tok-mh,
+.code-block .tok-mi,
+.code-block .tok-mo,
+.code-block .tok-il,
+.code-block .tok-no,
+.code-block .tok-ld,
+.code-block .tok-se {
+  color: var(--syn-number);
+}
+
+.code-block .tok-nb,
+.code-block .tok-bp,
+.code-block .tok-kt,
+.code-block .tok-nc,
+.code-block .tok-ne,
+.code-block .tok-nn,
+.code-block .tok-nd {
+  color: var(--syn-builtin);
+}
+
+.code-block .tok-nf,
+.code-block .tok-fm,
+.code-block .tok-na,
+.code-block .tok-nl,
+.code-block .tok-py {
+  color: var(--syn-func);
+}
+
+.code-block .tok-nv,
+.code-block .tok-vc,
+.code-block .tok-vg,
+.code-block .tok-vi,
+.code-block .tok-vm,
+.code-block .tok-si {
+  color: var(--syn-var);
+}
+
+.code-block .tok-o,
+.code-block .tok-p,
+.code-block .tok-pm,
+.code-block .tok-gp {
+  color: var(--syn-operator);
+}
+
+.code-block .tok-gh,
+.code-block .tok-gu,
+.code-block .tok-gs {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.code-block .tok-ge {
+  font-style: italic;
+}
+
+.code-block .tok-gd,
+.code-block .tok-gr,
+.code-block .tok-err {
+  color: var(--syn-del);
+  background: var(--syn-del-bg);
+  border-radius: 2px;
+}
+
+.code-block .tok-gi {
+  color: var(--syn-ins);
+  background: var(--syn-ins-bg);
+  border-radius: 2px;
 }
 
 /* GFM Booktabs Tables */
